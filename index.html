@@ -141,11 +141,12 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/site.css?v=34">
 <link rel="stylesheet" href="assets/booking.css?v=10">
+<link rel="stylesheet" href="assets/epoque.css?v=1">
 <style>
   img.hero-logo{width:148px!important;height:148px!important;max-width:148px!important;max-height:148px!important;object-fit:contain!important}
   @media(min-width:760px){img.hero-logo{width:176px!important;height:176px!important;max-width:176px!important;max-height:176px!important}}
@@ -160,34 +161,44 @@
   .hero-cta svg{width:16px;height:16px}
 </style>
 </head>
-<body class="page-doc page-home">
+<body class="page-doc page-home theme-epoque">
 <div class="app doc">
 
   <div class="scroll" id="main-scroll">
     <section class="page active">
 
-      <div class="hero" id="hero">
-        <div class="bg"><img src="assets/aix-aerial.jpg" onerror="this.onerror=null;this.src='assets/placeholder.svg'" alt="Aix-les-Bains — lac du Bourget et montagnes"></div>
-        <div class="wash"></div>
-        <div class="hero-top-bar">
-          <a class="edge-link edge-light edge-in-hero" href="mon-compte.html" data-i18n="nav.account">Mon espace</a>
-        </div>
-        <div class="inner">
-          <img class="hero-logo hero-in" style="--hi:0" src="assets/logo-white.png" width="176" height="176" alt="La Bonne Aventure">
-          <div class="kick hero-in" style="--hi:1" data-i18n="hero.kick">Maison d'hôtes · Aix-les-Bains</div>
-          <h1 class="hero-in" style="--hi:2"><span class="b" data-i18n="hero.h1.a">Un studio</span><span class="a" data-i18n="hero.h1.b">au cœur d'Aix</span></h1>
-          <div class="rule hero-in" style="--hi:3"></div>
-          <p class="hero-in" style="--hi:4" data-i18n="hero.p">Face au lac du Bourget, aux thermes et à la ville — un cocon ~25&nbsp;m² pour se sentir chez soi.</p>
-          <div class="hero-cta hero-in" style="--hi:5">
-            <a class="primary" href="#booking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span data-i18n="hero.cta.book">Voir les disponibilités</span></a>
+      <div class="ep-banner" data-i18n="ep.banner">Réservation directe · 0 % de frais · −10 % au retour</div>
+      <header class="ep-mast" id="hero">
+        <div class="ep-place">Aix-les-Bains · Savoie</div>
+        <a class="ep-name" href="/"><img src="assets/logo-navy.svg" width="52" height="52" alt="">La Bonne Aventure</a>
+        <nav class="ep-nav" aria-label="Menu">
+          <a href="#logement" data-i18n="ep.nav.studio">Le studio</a>
+          <a href="#alentours" data-i18n="ep.nav.city">La ville</a>
+          <a href="#avis" data-i18n="ep.nav.reviews">Avis</a>
+          <a href="mon-compte.html" data-i18n="nav.account">Mon espace</a>
+          <a class="ep-nav-book" href="#booking" data-i18n="ep.nav.book">Réserver</a>
+        </nav>
+      </header>
+
+      <section class="ep-hero">
+        <figure class="ep-polaroid hero-in">
+          <img src="assets/studio-1.jpg" width="900" height="990" alt="Le coin nuit du studio, lit Queen">
+          <figcaption data-i18n="cap.night">Le coin nuit</figcaption>
+        </figure>
+        <div class="ep-hero-txt">
+          <div class="ep-kick hero-in" style="--hi:1" data-i18n="hero.kick">Maison d'hôtes · Aix-les-Bains</div>
+          <h1 class="hero-in" style="--hi:2"><span data-i18n="hero.h1.a">Un studio</span> <em data-i18n="hero.h1.b">au cœur d'Aix</em></h1>
+          <p class="hero-in" style="--hi:3" data-i18n="hero.p">Face au lac du Bourget, aux thermes et à la ville — un cocon ~25&nbsp;m² pour se sentir chez soi.</p>
+          <div class="ep-cta hero-in" style="--hi:4">
+            <a class="ep-btn" href="#booking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span data-i18n="hero.cta.book">Voir les disponibilités</span></a>
+            <span class="ep-price" data-i18n-html="ep.price">dès <b>54 €</b> / nuit</span>
           </div>
         </div>
-        <a class="scrollcue" href="#logement" aria-label="Découvrir le logement"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></a>
-      </div>
+      </section>
 
 
       <div class="sec sec-logement body" id="logement">
-        <div class="section-head reveal" style="--i:0"><span class="no">01</span><span class="kicker" data-i18n="sec.logement.kicker">Le logement</span></div>
+        <div class="section-head reveal" style="--i:0"><span class="no">I</span><span class="kicker" data-i18n="sec.logement.kicker">Le logement</span></div>
         <h2 class="reveal" style="--i:0" data-i18n-html="sec.logement.h2">Un studio <span class="it">entièrement rénové</span></h2>
         <p class="pull reveal" style="--i:0" data-i18n="sec.logement.pull">25 m² en plein hypercentre d'Aix-les-Bains, refait à neuf. Lit queen size, kitchenette complète, clim réversible, et un patio privé rien qu'à vous pour le café du matin. Commerces, restaurants et gare à pied — le lac du Bourget à 5 min en voiture.</p>
 
@@ -277,11 +288,21 @@
       <div class="sec sec-aix" id="alentours" data-gallery-section>
         <div class="sec-inner">
           <div class="sec-aix-head reveal" style="--i:0">
-            <span class="sec-aix-no">02</span>
+            <span class="sec-aix-no">II</span>
             <div>
               <span class="kicker" data-i18n="sec.aix.kicker">Aux alentours</span>
               <h2 data-i18n-html="sec.aix.h2">Aix-les-Bains, <span class="it">à vivre</span></h2>
               <p class="lede" data-i18n="sec.aix.lede">Lac du Bourget, abbaye d’Hautecombe, thermes et montagnes — le meilleur d’Aix à portée de main.</p>
+            </div>
+            <div>
+              <p class="ep-carnet-title" data-i18n="ep.carnet">Carnet de voyage</p>
+              <ul class="ep-carnet">
+                <li><span data-i18n="ep.c.spa">Les thermes et les spas</span><span data-i18n="ep.c.spa.d">à pied</span></li>
+                <li><span data-i18n="ep.c.market">Le marché, mercredi et samedi matin</span><span>place Clemenceau</span></li>
+                <li><span data-i18n="ep.c.lake">Le lac du Bourget</span><span data-i18n="ep.c.lake.d">5 min en voiture</span></li>
+                <li><span data-i18n="ep.c.abbey">L'abbaye d'Hautecombe</span><span data-i18n="ep.c.abbey.d">en bateau</span></li>
+                <li><span data-i18n="ep.c.revard">Le Revard, ski et rando</span><span>30 min</span></li>
+              </ul>
             </div>
           </div>
           <div class="gallery gallery-trio">
@@ -293,11 +314,11 @@
       </div>
 
       <!-- Avis — mise en avant typographique -->
-      <div class="sec sec-avis">
+      <div class="sec sec-avis" id="avis">
         <div class="sec-inner">
           <div class="sec-avis-head reveal" style="--i:0">
             <span class="sec-avis-mark" aria-hidden="true">”</span>
-            <div class="kicker" data-i18n="sec.avis.kicker">Avis des voyageurs</div>
+            <div class="kicker"><span aria-hidden="true">III · </span><span data-i18n="sec.avis.kicker">Avis des voyageurs</span></div>
             <h2 data-i18n-html="sec.avis.h2">Ils ont <span class="it">adoré</span></h2>
             <div class="rev-summary"><span class="rev-stars" aria-label="5 sur 5">★★★★★</span> <b>5,0</b> · <span data-i18n="sec.avis.summary">5 avis vérifiés</span></div>
           </div>
@@ -355,7 +376,7 @@
 
       <div class="sec sec-book body" id="booking">
         <div class="sec-book-head reveal" style="--i:0">
-          <div class="section-head"><span class="no">04</span><span class="kicker" data-i18n="sec.book.kicker">Disponibilités &amp; réservation</span></div>
+          <div class="section-head"><span class="no">IV</span><span class="kicker" data-i18n="sec.book.kicker">Disponibilités &amp; réservation</span></div>
           <h2 data-i18n-html="sec.book.h2">Choisissez vos <span class="it">dates</span></h2>
           <p class="lede" data-i18n="sec.book.lede">Réservation en direct, sans frais de plateforme — cumulez des points fidélité pour une réduction sur votre prochain séjour.</p>
         </div>
@@ -387,7 +408,7 @@
 
 </div>
 
-<script src="assets/i18n.js?v=16"></script>
+<script src="assets/i18n.js?v=17"></script>
 <script src="assets/reveal.js" defer></script>
 <script src="assets/gallery.js?v=5" defer></script>
 <script src="assets/reviews.js?v=2" defer></script>

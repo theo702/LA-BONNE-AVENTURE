@@ -1,0 +1,199 @@
+/* ==========================================================================
+   Thème « Belle Époque » — page d'accueil (index.html, body.theme-epoque)
+   Carte postale de ville thermale : crème, bleu marine, or bruni, Playfair.
+   Se charge APRÈS site.css et booking.css et ne touche que l'accueil.
+   ========================================================================== */
+
+.theme-epoque{
+  --ep-paper:#F2E8D5;
+  --ep-card:#FFFBF2;
+  --ep-navy:#0F2A4A;
+  --ep-gold:#8A5A0B;      /* or bruni, lisible sur crème (contraste > 5:1) */
+  --ep-gold-lt:#E0B762;   /* or clair, sur fond marine */
+  --ep-ink:#1E2433;
+  --ep-soft:#474D5C;
+  --ep-line:#DCCAA6;
+  --ep-serif:'Playfair Display',Georgia,serif;
+  --ink:var(--ep-ink);
+  --ink-soft:var(--ep-soft);
+  --line:var(--ep-line);
+  --cream:var(--ep-paper);
+  --cream2:#EADDC4;
+  background:var(--ep-paper) !important;
+}
+.theme-epoque .app.doc{background:var(--ep-paper) !important;max-width:none;box-shadow:none;width:100%}
+.theme-epoque h1,.theme-epoque h2,.theme-epoque h3,.theme-epoque h4{font-family:var(--ep-serif);color:var(--ep-navy)}
+.theme-epoque .it{font-family:var(--ep-serif);color:var(--ep-gold);font-weight:400}
+.theme-epoque .kicker{color:var(--ep-gold);letter-spacing:.32em;font-size:12px}
+
+/* ---------- Bandeau + en-tête ---------- */
+.ep-banner{
+  background:var(--ep-navy);color:var(--ep-paper);text-align:center;
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:9px 14px;line-height:1.5;
+}
+.ep-mast{max-width:1200px;margin:0 auto;padding:26px 20px 0;text-align:center}
+.ep-place{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--ep-gold)}
+.ep-name{
+  display:inline-flex;align-items:center;gap:12px;margin-top:6px;text-decoration:none;
+  font-family:var(--ep-serif);font-weight:600;font-size:clamp(30px,6vw,44px);color:var(--ep-navy);line-height:1.15;
+}
+.ep-name img{width:52px;height:52px;object-fit:contain}
+.ep-nav{
+  margin:18px auto 0;padding:12px 0;
+  border-top:1px solid var(--ep-navy);border-bottom:1px solid var(--ep-navy);
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px clamp(18px,3.4vw,40px);
+  font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+}
+.ep-nav a{color:var(--ep-navy);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+.ep-nav a:hover{border-bottom-color:var(--ep-gold);color:var(--ep-gold)}
+.ep-nav .ep-nav-book{color:var(--ep-gold);font-weight:600}
+
+/* ---------- Héro : polaroid + texte ---------- */
+.ep-hero{
+  max-width:1200px;margin:0 auto;padding:40px 20px 72px;
+  display:flex;flex-wrap:wrap;gap:44px 56px;align-items:center;
+}
+.ep-polaroid{
+  flex:1 1 420px;min-width:0;margin:0;padding:12px 12px 4px;background:var(--ep-card);
+  box-shadow:0 22px 50px rgba(15,42,74,.18);transform:rotate(-1.5deg);
+}
+.ep-polaroid.hero-in{animation:epDrop 1s var(--ease) forwards;animation-delay:.2s}
+@keyframes epDrop{from{opacity:0;transform:translateY(24px) rotate(-4deg)}to{opacity:1;transform:rotate(-1.5deg)}}
+.ep-polaroid img{width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover}
+.ep-polaroid figcaption{font-family:var(--ep-serif);font-style:italic;font-size:17px;color:var(--ep-soft);padding:12px 4px 8px}
+.ep-hero-txt{flex:1 1 440px;min-width:0}
+.ep-kick{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--ep-gold);margin-bottom:16px}
+.ep-hero h1{
+  margin:0;font-weight:500;font-size:clamp(46px,6vw,82px);line-height:1.02;letter-spacing:-.01em;color:var(--ep-navy);
+}
+.ep-hero h1 em{display:block;font-style:italic;color:var(--ep-gold)}
+.ep-hero p{margin:24px 0 0;font-size:clamp(17px,1.4vw,19px);line-height:1.65;color:var(--ep-soft);max-width:44ch;font-weight:400}
+.ep-cta{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px}
+.ep-btn{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  background:var(--ep-gold);color:var(--ep-card);padding:17px 30px;
+  font-weight:600;font-size:14px;letter-spacing:.1em;text-transform:uppercase;
+  transition:background .2s,transform .12s;
+}
+.ep-btn:hover{background:var(--ep-navy)}
+.ep-btn:active{transform:scale(.97)}
+.ep-btn svg{width:17px;height:17px}
+.ep-price{font-family:var(--ep-serif);font-size:18px;color:var(--ep-soft)}
+.ep-price b{font-size:26px;font-weight:500;color:var(--ep-navy)}
+
+/* ---------- Numéros de section en chiffres romains ---------- */
+.theme-epoque .section-head{gap:14px}
+.theme-epoque .section-head .no{font-family:var(--ep-serif);font-style:normal;font-size:34px;color:var(--ep-gold);font-weight:400}
+.theme-epoque h2{font-weight:500;letter-spacing:-.005em}
+
+/* ---------- I · Le studio ---------- */
+.theme-epoque .sec-logement{
+  background:var(--ep-card);border-top:1px solid var(--ep-line);border-bottom:1px solid var(--ep-line);
+}
+.theme-epoque .page-doc .body,.theme-epoque .body{background:transparent}
+.theme-epoque .sec-logement{width:100%;max-width:none !important;padding-left:0 !important;padding-right:0 !important}
+.theme-epoque .sec-logement > *{max-width:1200px;margin-left:auto;margin-right:auto;padding-left:20px;padding-right:20px}
+.theme-epoque .facts{border-top-color:var(--ep-line)}
+.theme-epoque .facts li{border-left-color:var(--ep-gold)}
+.theme-epoque .facts b{font-family:var(--ep-serif);color:var(--ep-navy)}
+.theme-epoque .pull{color:var(--ep-soft)}
+.theme-epoque .amenities-title{font-size:30px}
+.theme-epoque .amen-group h4{font-size:22px;font-weight:500;padding-bottom:8px;border-bottom:1px dashed #B9A47A}
+.theme-epoque .amenities-grid li{
+  background:transparent;box-shadow:none;border-radius:0;padding:10px 2px;
+  border-bottom:1px solid rgba(185,164,122,.35);font-weight:400;
+}
+.theme-epoque .amenities-grid li:hover{transform:none}
+.theme-epoque .amenities-grid .obj{
+  width:36px;height:36px;border-radius:50%;animation:none;box-shadow:none;
+  background:var(--ep-paper);color:var(--ep-gold);border:1px solid var(--ep-line);
+}
+.theme-epoque .divider .lab{color:var(--ep-gold);letter-spacing:.28em}
+.theme-epoque .divider .ln{background:var(--ep-line)}
+
+/* Galerie façon tirages photo */
+.theme-epoque .gallery-mosaic{background:transparent;box-shadow:none;border-radius:0;overflow:visible;gap:18px !important}
+.theme-epoque .gallery-mosaic .g-item{
+  background:#fff;padding:8px;border-radius:0 !important;
+  box-shadow:0 10px 26px rgba(15,42,74,.14) !important;
+}
+.theme-epoque .gallery-mosaic .g-item img{animation:none !important}
+.theme-epoque .gallery-mosaic .g-item.reveal.in:nth-child(odd){transform:rotate(-.8deg)}
+.theme-epoque .gallery-mosaic .g-item.reveal.in:nth-child(even){transform:rotate(.8deg)}
+.theme-epoque .gallery-mosaic .g-item.reveal.in:hover{transform:rotate(0) translateY(-4px);z-index:2}
+
+/* Pourquoi réserver en direct : encadré marine à filet or */
+.theme-epoque .sec-logement > .why{width:calc(100% - 40px);max-width:1120px;padding:28px 22px}
+.theme-epoque .why{
+  border-radius:0;background:var(--ep-navy);
+  outline:1px solid var(--ep-gold-lt);outline-offset:-10px;
+}
+.theme-epoque .why .frond{display:none}
+.theme-epoque .why h3{font-family:var(--ep-serif);color:var(--ep-paper);font-weight:500}
+.theme-epoque .why h3 .it,.theme-epoque .why-cta a{color:var(--ep-gold-lt)}
+.theme-epoque .why .pts b{font-family:var(--ep-serif);color:var(--ep-paper)}
+.theme-epoque .why .pts li{border-left-color:var(--ep-gold-lt)}
+
+/* ---------- II · Aux alentours ---------- */
+.theme-epoque .sec-aix{background:var(--ep-paper);color:var(--ep-ink);margin:0}
+.theme-epoque .sec-aix-no{font-family:var(--ep-serif);font-style:normal;color:var(--ep-gold);opacity:1;font-weight:400}
+.theme-epoque .sec-aix .kicker{color:var(--ep-gold)}
+.theme-epoque .sec-aix h2{color:var(--ep-navy)}
+.theme-epoque .sec-aix h2 .it{color:var(--ep-gold)}
+.theme-epoque .sec-aix .lede{color:var(--ep-soft)}
+.ep-carnet{list-style:none;margin:6px 0 0;padding:0;font-size:16px}
+.ep-carnet-title{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--ep-gold);margin:0 0 6px}
+.ep-carnet li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed #B9A47A}
+.ep-carnet li:last-child{border-bottom:0}
+.ep-carnet li span:last-child{color:var(--ep-soft);text-align:right;white-space:nowrap}
+.theme-epoque .sec-aix .g-item{border-radius:0;background:#fff;padding:8px;box-shadow:0 12px 30px rgba(15,42,74,.16)}
+.theme-epoque .sec-aix .g-item:first-child{border-radius:999px 999px 0 0;padding:0}
+.theme-epoque .sec-aix .g-cap{font-family:var(--ep-serif)}
+
+/* ---------- III · Avis (bandeau marine) ---------- */
+.theme-epoque .sec-avis{background:var(--ep-navy);color:var(--ep-paper)}
+.theme-epoque .sec-avis-mark{color:var(--ep-gold-lt);opacity:.6;font-family:var(--ep-serif)}
+.theme-epoque .sec-avis .kicker{color:var(--ep-gold-lt)}
+.theme-epoque .sec-avis h2{color:var(--ep-paper)}
+.theme-epoque .sec-avis h2 .it{color:var(--ep-gold-lt)}
+.theme-epoque .sec-avis .rev-summary{color:#C9D2E0}
+.theme-epoque .sec-avis .rev-summary b{color:var(--ep-paper);font-family:var(--ep-serif)}
+.theme-epoque .sec-avis .rev-stars{color:var(--ep-gold-lt)}
+.theme-epoque .sec-avis .review{background:rgba(255,251,242,.06);box-shadow:inset 0 0 0 1px rgba(224,183,98,.3);border-radius:0}
+.theme-epoque .sec-avis .review blockquote{font-family:var(--ep-serif);color:var(--ep-paper)}
+.theme-epoque .sec-avis .review figcaption b{color:var(--ep-paper)}
+.theme-epoque .sec-avis .review figcaption span{color:#C9D2E0}
+.theme-epoque .sec-avis .review .quote-mark{color:var(--ep-gold-lt)}
+.theme-epoque .reviews-prev,.theme-epoque .reviews-next{border-radius:0}
+.theme-epoque .btn-review{border-radius:0}
+
+/* ---------- IV · Réservation ---------- */
+.theme-epoque .sec-book{background:var(--ep-paper)}
+.theme-epoque .book-card{border-radius:0;background:var(--ep-card);box-shadow:0 18px 44px rgba(15,42,74,.12),inset 0 0 0 1px var(--ep-line)}
+.theme-epoque .cta{border-radius:0;background:var(--ep-gold);text-transform:uppercase;letter-spacing:.08em;font-size:13.5px;box-shadow:none}
+.theme-epoque .cta:hover{background:var(--ep-navy)}
+.theme-epoque .cta.ghost{background:transparent;color:var(--ep-navy);border:1px solid var(--ep-navy)}
+.theme-epoque .cta.ghost:hover{background:var(--ep-navy);color:var(--ep-paper)}
+.theme-epoque .footer-credit{font-family:var(--ep-serif);color:var(--ep-navy);border-top:1px solid var(--ep-navy);padding-top:22px}
+
+/* ---------- Grand écran ---------- */
+@media(min-width:760px){
+  .ep-mast{padding-top:34px}
+  .ep-hero{padding:56px 40px 96px}
+  .theme-epoque .sec-logement > *{padding-left:40px;padding-right:40px}
+  .theme-epoque .sec-logement{padding-top:88px;padding-bottom:96px}
+  .theme-epoque .sec-logement > .why{width:calc(100% - 80px);padding:40px 44px}
+  .theme-epoque .sec-aix-head{grid-template-columns:auto minmax(0,1.1fr) minmax(0,1fr);align-items:end}
+  .theme-epoque .sec-aix{padding:96px 0}
+  .theme-epoque .sec-avis{padding:96px 0}
+}
+@media(max-width:759px){
+  .ep-nav{letter-spacing:.1em;font-size:12px}
+  .ep-polaroid img{aspect-ratio:4/3.4}
+  .ep-hero{padding-bottom:56px}
+  .theme-epoque .sec-aix-head{grid-template-columns:1fr}
+  .theme-epoque .gallery-mosaic{gap:12px !important}
+}
+@media (prefers-reduced-motion:reduce){
+  .ep-polaroid.hero-in{animation:none;opacity:1}
+}
