@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Thèmes de saison — styles (activés par saisons.js via html[data-saison])
+   ========================================================================== */
+
+/* ---------- Petites animations (neige, confettis, cœurs, feuilles, pétales) ---------- */
+.saison-fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden;opacity:.85;transition:opacity 3s ease}
+.saison-fx--fin{opacity:0}
+.saison-fx span{position:absolute;top:-6%;left:var(--x);width:var(--s);height:var(--s);animation:sfFall var(--d) linear var(--w) infinite;will-change:transform}
+.saison-fx span i{display:block;width:100%;height:100%;animation:sfSway 3.4s ease-in-out infinite alternate}
+.saison-fx svg{display:block;width:100%;height:100%;transform:rotate(var(--r));overflow:visible}
+@keyframes sfFall{to{transform:translateY(112vh)}}
+@keyframes sfSway{from{transform:translateX(calc(var(--sw) * -1)) rotate(-18deg)}to{transform:translateX(var(--sw)) rotate(22deg)}}
+.saison-fx--saint-valentin span{top:auto;bottom:-6%;animation-name:sfRise}
+@keyframes sfRise{to{transform:translateY(-112vh)}}
+.saison-fx--nouvel-an span i{animation:sfSpin 1.8s linear infinite}
+@keyframes sfSpin{to{transform:rotate3d(1,.6,.2,360deg)}}
+.saison-fx--noel svg{filter:drop-shadow(0 0 1px rgba(15,42,74,.25))}
+@media (prefers-reduced-motion:reduce){.saison-fx{display:none}}
+
+/* ---------- Message de saison ---------- */
+.saison-hello[hidden],.saison-chip[hidden]{display:none !important}
+.saison-hello{font-weight:600}
+.saison-hello::after{content:" · ";font-weight:400}
+.saison-chip{
+  display:inline-block;margin:6px auto 10px;padding:6px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.55);background:rgba(15,42,74,.35);color:#fff;
+  font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+
+/* ---------- Accueil Belle Époque : couleur d'accent + petit autocollant sur le polaroid ---------- */
+html[data-saison="noel"] .theme-epoque{--ep-gold:#A3122A}
+html[data-saison="saint-valentin"] .theme-epoque{--ep-gold:#A8234A}
+html[data-saison="halloween"] .theme-epoque{--ep-gold:#A84A06}
+html[data-saison="paques"] .theme-epoque{--ep-gold:#356B31}
+
+html[data-saison] .ep-polaroid{position:relative}
+html[data-saison] .ep-polaroid::before{
+  content:"";position:absolute;z-index:2;top:-26px;right:-22px;width:86px;height:86px;
+  background:center/contain no-repeat;transform:rotate(12deg);filter:drop-shadow(0 6px 10px rgba(15,42,74,.25));
+}
+html[data-saison="noel"] .ep-polaroid::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg stroke='%230f2a4a' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M40 42 C 30 30, 14 34, 6 26 C 10 36, 8 44, 14 50 C 20 48, 30 50, 40 42Z' fill='%232E7D4F'/%3E%3Cpath d='M40 42 C 50 30, 66 34, 74 26 C 70 36, 72 44, 66 50 C 60 48, 50 50, 40 42Z' fill='%232E7D4F'/%3E%3Ccircle cx='34' cy='47' r='6.5' fill='%23C8102E'/%3E%3Ccircle cx='46' cy='47' r='6.5' fill='%23C8102E'/%3E%3Ccircle cx='40' cy='38' r='6.5' fill='%23C8102E'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-saison="saint-valentin"] .ep-polaroid::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='M40 70 C 10 50, 6 26, 24 16 C 32 12, 38 16, 40 22 C 42 16, 48 12, 56 16 C 74 26, 70 50, 40 70Z' fill='%23D6336C' stroke='%230f2a4a' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html[data-saison="nouvel-an"] .ep-polaroid::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='M40 8 L46 30 L68 24 L52 40 L68 56 L46 50 L40 72 L34 50 L12 56 L28 40 L12 24 L34 30Z' fill='%23D9971A' stroke='%230f2a4a' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html[data-saison="halloween"] .ep-polaroid::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='M40 22 C44 14 48 12 53 11' stroke='%234F7A28' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='40' cy='46' rx='30' ry='24' fill='%23E8700F' stroke='%230f2a4a' stroke-width='2.5'/%3E%3Cpath d='M29 24 C21 36 21 56 29 68 M51 24 C59 36 59 56 51 68' stroke='%230f2a4a' stroke-width='2' fill='none'/%3E%3Cpath d='M28 42 l5-7 5 7z M42 42 l5-7 5 7z' fill='%230f2a4a'/%3E%3Cpath d='M27 53 l5 5 5-4 6 4 5-4 5 4 4-5' stroke='%230f2a4a' stroke-width='2.5' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html[data-saison="paques"] .ep-polaroid::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath d='M40 8 C58 8 68 34 68 48 C68 64 56 74 40 74 C24 74 12 64 12 48 C12 34 22 8 40 8Z' fill='%23F2C14E' stroke='%230f2a4a' stroke-width='2.5'/%3E%3Cpath d='M13 44 l7-7 7 7 7-7 6 7 7-7 7 7 7-7 6 7' stroke='%234F9A55' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='30' cy='58' r='3.5' fill='%23D6336C'/%3E%3Ccircle cx='50' cy='60' r='3.5' fill='%23D6336C'/%3E%3Ccircle cx='40' cy='26' r='3.5' fill='%23D6336C'/%3E%3C/svg%3E")}
+
+/* Guirlande lumineuse sous le bandeau du haut (Noël et Nouvel An) */
+html[data-saison="noel"] .ep-banner,
+html[data-saison="nouvel-an"] .ep-banner{position:relative;padding-bottom:20px}
+html[data-saison="noel"] .ep-banner::after,
+html[data-saison="nouvel-an"] .ep-banner::after{
+  content:"";position:absolute;left:0;right:0;bottom:3px;height:12px;
+  background:
+    radial-gradient(circle at 9px 6px,#E8403A 3.2px,transparent 3.9px) 0 0/54px 12px repeat-x,
+    radial-gradient(circle at 27px 6px,#F2C14E 3.2px,transparent 3.9px) 0 0/54px 12px repeat-x,
+    radial-gradient(circle at 45px 6px,#4FB37A 3.2px,transparent 3.9px) 0 0/54px 12px repeat-x;
+  animation:sfTwinkle 1.6s ease-in-out infinite alternate;
+}
+html[data-saison="nouvel-an"] .ep-banner::after{
+  background:
+    radial-gradient(circle at 9px 6px,#E0B762 3px,transparent 3.7px) 0 0/36px 12px repeat-x,
+    radial-gradient(circle at 27px 6px,#FFFBF2 2.4px,transparent 3.1px) 0 0/36px 12px repeat-x;
+}
+@keyframes sfTwinkle{from{opacity:.55}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ep-banner::after{animation:none !important}}
+
+/* Logo du haut un peu plus grand pendant les fêtes, pour voir le bonnet */
+html[data-saison] .ep-name img{width:60px;height:60px}
+@media(max-width:759px){html[data-saison] .ep-polaroid::before{right:-6px;top:-22px;width:70px;height:70px}}
