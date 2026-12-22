@@ -55,7 +55,7 @@ html[data-saison="noel"] .accueil,html[data-saison="nouvel-an"] .accueil{--bande
 .projo h1{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(26px,5vw,64px);line-height:1.06;color:inherit;letter-spacing:-.01em;
   text-shadow:0 0 .5em rgba(255,236,200,.42)}
 .projo h1 em{display:block;font-style:italic;color:#FFE3AC}
-.theme-seance .projo p{color:inherit;font-weight:400;margin:.7em 0 0;font-size:.42em;line-height:1.3}
+.theme-seance .projo p{color:inherit;font-weight:400;margin:.7em 0 0;font-size:max(15px,.42em);line-height:1.3}
 .projo.cale{left:0;top:0;width:840px;height:470px;padding:0 60px;font-size:86px}
 .projo.cale h1{font-size:1em}
 .js .projo{opacity:0}
@@ -182,6 +182,9 @@ html[data-saison="noel"] .accueil,html[data-saison="nouvel-an"] .accueil{--bande
 .theme-seance .avis figcaption b{color:var(--creme);font-weight:500}
 .theme-seance .avis figcaption span{color:var(--creme-2);font-weight:400}
 .avis .reviews-controls{margin-top:30px;gap:8px}
+html:not(.js) .avis .reviews-track{display:block}
+html:not(.js) .avis .review{margin-bottom:56px}
+html:not(.js) .avis .reviews-controls{display:none}
 .theme-seance .avis .reviews-prev,.theme-seance .avis .reviews-next{width:48px;height:48px;border-radius:50%;background:none;border:1px solid rgba(224,183,98,.6);color:var(--or);box-shadow:none;font-size:26px;padding-bottom:4px}
 [dir=rtl] .avis .reviews-controls{direction:ltr}
 [dir=rtl] .avis .reviews-viewport{direction:ltr}
