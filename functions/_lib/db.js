@@ -89,7 +89,7 @@ export async function seedPackCuristeOnce(env) {
     const copy = {
       title: 'Pack curiste : ménage + linge hebdo',
       description: 'Ménage complet et renouvellement du linge une fois par semaine (par samedi de séjour) — idéal pour les cures.',
-      condition: 'Facturé 1 à 4 sem. selon le nombre de samedis entre arrivée et départ · sous réserve de planning',
+      condition: 'Pour les séjours de plus de 14 jours · facturé par samedi, 4 au maximum · sous réserve de planning',
       price_cents: 4500,
       kind: 'weekly',
       active: 1,
@@ -228,7 +228,7 @@ export async function cancelExtraOrder(env, id) {
 export async function listExtraOrders(env, limit = 100) {
   await expireStalePendingExtras(env);
   const { results } = await env.DB.prepare(
-    `SELECT * FROM extra_orders ORDER BY created_at DESC LIMIT ?1`
+    `SELECT * FROM extra_orders WHERE status != 'panier' ORDER BY created_at DESC LIMIT ?1`
   ).bind(limit).all();
   return results || [];
 }
@@ -254,7 +254,7 @@ export async function expireStalePendingExtras(env) {
             )
           )
           OR (
-            status = 'pending'
+            status IN ('pending', 'panier')
             AND datetime(created_at) <= datetime('now', '-2 days')
             AND (
               (service_date IS NOT NULL AND service_date != ''
@@ -741,6 +741,16 @@ export async function deleteExtraPromotion(env, id) {
 }
 
 /** Confirme toutes les commandes extras liées à une session Stripe (ex. pack = 2 lignes). */
+// Options cochées pendant la réservation : statut « panier » jusqu'au paiement du séjour
+// (invisibles dans l'admin et l'espace ménage), puis confirmées avec lui.
+export async function confirmBookingAddons(env, bookingId) {
+  try {
+    await env.DB.prepare(`UPDATE extra_orders SET status = 'confirmed' WHERE group_id = ?1 AND status = 'panier'`).bind(bookingId).run();
+    const { results } = await env.DB.prepare(`SELECT kind FROM extra_orders WHERE group_id = ?1 AND status = 'confirmed'`).bind(bookingId).all();
+    const k = new Set((results || []).map((r) => r.kind));
+    return { early: k.has('early_checkin'), late: k.has('late_checkout'), weekly: k.has('weekly') };
+  } catch (e) { return { early: false, late: false, weekly: false }; }
+}
 export async function confirmExtraOrdersBySession(env, sessionId) {
   if (!sessionId) return [];
   const { results } = await env.DB.prepare(

@@ -1,7 +1,8 @@
 // POST /api/checkout — re-synchro live, blocage temporaire, session de paiement Stripe.
 import { loadSettings, validatePromo, computeQuote, loadEventRates } from '../_lib/pricing.js';
 import { fetchExternalRanges } from '../_lib/ical.js';
-import { getBusyRanges, overlaps, createPendingBooking, attachSession } from '../_lib/db.js';
+import { getBusyRanges, overlaps, createPendingBooking, attachSession, createExtraOrder } from '../_lib/db.js';
+import { loadAddonPrices, addonAvailability, applyAddons, addonOrders } from '../_lib/addons.js';
 import { stripeSecret, stripeRequest } from '../_lib/stripe.js';
 
 function isEmail(s) { return typeof s === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
@@ -28,8 +29,8 @@ async function handleCheckout({ env, request }) {
   const promoRes = await validatePromo(env, body.promo, { nights, checkin: body.checkin, checkout: body.checkout });
   if (!promoRes.ok) return Response.json({ ok: false, error: 'promo', message: promoRes.message }, { status: 400 });
 
-  const quote = computeQuote(body, { settings, promo: promoRes.promo, eventRates: await loadEventRates(env) });
-  if (!quote.ok) return Response.json(quote, { status: 400 });
+  const base = computeQuote(body, { settings, promo: promoRes.promo, eventRates: await loadEventRates(env) });
+  if (!base.ok) return Response.json(base, { status: 400 });
 
   const name = (body.name || '').toString().trim();
   const email = (body.email || '').toString().trim();
@@ -46,9 +47,21 @@ async function handleCheckout({ env, request }) {
     fetchExternalRanges(env, { bypassCache: true }),
     getBusyRanges(env),
   ]);
-  const conflict = [...external, ...busy].some((r) => overlaps(quote.checkin, quote.checkout, r.from, r.to));
+  const conflict = [...external, ...busy].some((r) => overlaps(base.checkin, base.checkout, r.from, r.to));
   if (conflict) {
     return Response.json({ ok: false, error: 'unavailable', message: 'Ces dates viennent d’être réservées ailleurs.' }, { status: 409 });
+  }
+
+  // Options cochées : revérifiées avec le planning à jour. Jamais de surprise au paiement.
+  const [prices, avail] = await Promise.all([
+    loadAddonPrices(env), addonAvailability(env, base.checkin, base.checkout, [...external, ...busy]),
+  ]);
+  const quote = applyAddons(base, body, prices, avail);
+  if ((body.early && !quote.early) || (body.late && !quote.late) || (body.weekly && !quote.weekly)) {
+    return Response.json({
+      ok: false, error: 'options',
+      message: 'Un des horaires choisis n’est plus possible ce jour-là. Vérifiez le total avant de payer.',
+    }, { status: 409 });
   }
 
   // Blocage temporaire (hold 3 h) — après quoi le calendrier se libère,
@@ -59,6 +72,10 @@ async function handleCheckout({ env, request }) {
     amountCents: quote.totalCents, taxeCents: quote.taxeCents,
     discountCents: quote.discountCents, promoCode: quote.promoCode, currency: quote.currency,
   });
+
+  for (const o of addonOrders(quote)) {
+    await createExtraOrder(env, { ...o, extra_id: null, amount_cents: 0, currency: quote.currency, guest_name: name, email, status: 'panier', group_id: id });
+  }
 
   // Session Stripe Checkout.
   const origin = env.SITE_URL || new URL(request.url).origin;
@@ -81,7 +98,7 @@ async function handleCheckout({ env, request }) {
   form.set('line_items[0][price_data][unit_amount]', String(quote.totalCents));
   form.set('line_items[0][price_data][product_data][name]', 'Séjour · La Bonne Aventure');
   form.set('line_items[0][price_data][product_data][description]',
-    `${quote.checkin} → ${quote.checkout} · ${quote.nights} nuits · ménage inclus`);
+    `${quote.checkin} → ${quote.checkout} · ${quote.nights} nuits · ménage inclus${quote.early ? ' · arrivée dès 12 h' : ''}${quote.late ? ' · départ jusqu’à 14 h' : ''}${quote.weekly ? ' · ménage + linge chaque semaine' : ''}`);
   form.set('expires_at', String(Math.floor(Date.now() / 1000) + 3 * 60 * 60));
 
   const stripe = await stripeRequest(env, '/v1/checkout/sessions', { method: 'POST', body: form });

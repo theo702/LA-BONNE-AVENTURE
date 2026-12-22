@@ -2,6 +2,7 @@
 import { loadSettings, validatePromo, computeQuote, loadEventRates } from '../_lib/pricing.js';
 import { fetchExternalRanges } from '../_lib/ical.js';
 import { getBusyRanges, overlaps } from '../_lib/db.js';
+import { loadAddonPrices, addonAvailability, applyAddons } from '../_lib/addons.js';
 import { clientIp, isLimited, hit, tooMany } from '../_lib/ratelimit.js';
 
 export async function onRequestPost({ env, request }) {
@@ -36,5 +37,7 @@ export async function onRequestPost({ env, request }) {
     return Response.json({ ok: false, error: 'unavailable', message: 'Ces dates ne sont plus disponibles.' }, { status: 409 });
   }
 
-  return Response.json(quote, { headers: { 'cache-control': 'no-store' } });
+  // Options (arrivée 12 h, départ 14 h, ménage hebdo) : prix de l'admin + planning du jour.
+  const [prices, avail] = await Promise.all([loadAddonPrices(env), addonAvailability(env, quote.checkin, quote.checkout, blocked)]);
+  return Response.json(applyAddons(quote, body, prices, avail), { headers: { 'cache-control': 'no-store' } });
 }

@@ -1,5 +1,5 @@
 // Confirmation d'une réservation + emails (partagé par le webhook et le retour de paiement).
-import { getBooking, confirmBooking, incrementPromoUse, getExtraOrder, confirmExtraOrder, confirmExtraOrdersBySession, getSettings, attachStripeCustomer } from './db.js';
+import { confirmBookingAddons, getBooking, confirmBooking, incrementPromoUse, getExtraOrder, confirmExtraOrder, confirmExtraOrdersBySession, getSettings, attachStripeCustomer } from './db.js';
 
 function euros(cents, currency = 'eur') {
   return new Intl.NumberFormat('fr-FR', { style: 'currency', currency }).format((cents || 0) / 100);
@@ -163,9 +163,10 @@ async function sendEmails(env, booking) {
     body: P(`Bonjour ${firstName(booking.guest_name)},`) +
       P('Votre réservation à La Bonne Aventure est confirmée. Voici le récapitulatif :') +
       details([
-        ['Arrivée', frDate(booking.checkin) + '<br><span style="font-weight:400;color:' + C.mute + '">à partir de 16 h</span>'],
-        ['Départ', frDate(booking.checkout) + '<br><span style="font-weight:400;color:' + C.mute + '">avant 10 h</span>'],
+        ['Arrivée', frDate(booking.checkin) + '<br><span style="font-weight:400;color:' + C.mute + '">' + (booking.early ? 'dès 12 h' : 'à partir de 16 h') + '</span>'],
+        ['Départ', frDate(booking.checkout) + '<br><span style="font-weight:400;color:' + C.mute + '">' + (booking.late ? 'jusqu’à 14 h' : 'avant 10 h') + '</span>'],
         ['Séjour', nights + ' · ' + voyageurs],
+        ...(booking.weekly ? [['Ménage + linge', 'chaque samedi de votre séjour']] : []),
         ['Total réglé', total],
       ]) +
       (cautionCents > 0 ? note(`<b>Caution :</b> une empreinte bancaire de ${euros(cautionCents, booking.currency)} est enregistrée. Rien n’est prélevé, sauf en cas de dégât constaté après votre séjour.`) : '') +
@@ -181,6 +182,8 @@ async function sendEmails(env, booking) {
     body: details([
       ['Dates', frDate(booking.checkin, true) + ' → ' + frDate(booking.checkout, true) + ' (' + nights + ')'],
       ['Voyageurs', voyageurs],
+      ...(booking.early || booking.late ? [['Horaires', [booking.early ? '<b>arrivée dès 12 h</b>' : '', booking.late ? '<b>départ jusqu’à 14 h</b>' : ''].filter(Boolean).join(' · ')]] : []),
+      ...(booking.weekly ? [['Pack curiste', 'ménage + linge chaque samedi']] : []),
       ['Montant', total],
       ['Email', escH(booking.email || '—')],
       ['Téléphone', escH(booking.phone || '—')],
@@ -199,15 +202,17 @@ async function sendEmails(env, booking) {
     if (list.length) {
       const cleanHtml = layout({
         audience: 'team',
-        preheader: `Ménage le ${frDate(booking.checkout)} après 10 h.`,
+        preheader: `Ménage le ${frDate(booking.checkout)} après ${booking.late ? '14 h' : '10 h'}.`,
         kicker: 'Ménage à prévoir',
         title: 'Ménage le ' + frDate(booking.checkout, true),
         body: P('Une nouvelle réservation vient d’être confirmée :') +
           details([
-            ['Arrivée', frDate(booking.checkin) + ' · dès 16 h'],
-            ['Départ', frDate(booking.checkout) + ' · avant 10 h'],
+            ['Arrivée', frDate(booking.checkin) + (booking.early ? ' · <b>dès 12 h</b>' : ' · dès 16 h')],
+            ['Départ', frDate(booking.checkout) + (booking.late ? ' · <b>jusqu’à 14 h</b>' : ' · avant 10 h')],
             ['Séjour', nights + ' · ' + voyageurs],
-          ]) + P('Merci de prévoir le ménage le jour du départ, entre 10 h et 16 h.'),
+            ...(booking.weekly ? [['En plus', '<b>ménage + linge chaque samedi du séjour</b>']] : []),
+          ]) + P(`Merci de prévoir le ménage le jour du départ, ${booking.late ? 'à partir de 14 h' : 'entre 10 h et 16 h'}.`) +
+          (booking.early ? P('Le studio doit être prêt <b>à 12 h</b> le jour de l’arrivée.') : ''),
       });
       await Promise.all(list.map((to) => send(to, `Ménage à prévoir · ${frDate(booking.checkout, true)}`, cleanHtml)));
     }
@@ -408,8 +413,10 @@ export async function confirmAndNotify(env, bookingId, stripeInfo) {
     booking.stripe_customer_id = stripeInfo.customerId || booking.stripe_customer_id;
     booking.stripe_payment_method = stripeInfo.paymentMethod || booking.stripe_payment_method;
   }
-  if (booking.status === 'confirmed') return booking; // déjà fait (idempotent)
+  const addons = await confirmBookingAddons(env, bookingId); // horaires et ménage choisis à la réservation
+  if (booking.status === 'confirmed') return { ...booking, ...addons }; // déjà fait (idempotent)
   await confirmBooking(env, bookingId);
+  Object.assign(booking, addons);
   if (booking.promo_code) await incrementPromoUse(env, booking.promo_code);
   await sendEmails(env, { ...booking, status: 'confirmed' });
   return { ...booking, status: 'confirmed' };

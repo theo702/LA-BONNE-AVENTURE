@@ -18,7 +18,7 @@ export async function extraAvailable(env, kind, date) {
         WHERE service_date = ?1 AND kind = ?2
           AND (
             status IN ('confirmed', 'requested', 'approved')
-            OR (status = 'pending' AND created_at > ?3)
+            OR (status IN ('pending', 'panier') AND created_at > ?3)
           )
         LIMIT 1`
     ).bind(date, OPPOSITE[kind], cutoff).first();

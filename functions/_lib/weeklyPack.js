@@ -1,6 +1,7 @@
 // Pack curiste : 1 ménage+linge par semaine = 1 samedi dans le séjour.
 // On compte les samedis dans [arrivée, départ) (départ exclus), plafonné à 4.
 
+export const WEEKLY_MIN_NIGHTS = 14; // « plus de 14 jours » : 14 nuits = 15 jours sur place
 const YMD = /^\d{4}-\d{2}-\d{2}$/;
 
 function parseYmd(s) {
@@ -25,6 +26,9 @@ export function countWeeklyServices(arrival, departure) {
   }
   if (end <= start) {
     return { weeks: 0, ok: false, message: 'La date de départ doit être après l’arrivée.' };
+  }
+  if (Math.round((end - start) / 86400000) < WEEKLY_MIN_NIGHTS) {
+    return { weeks: 0, ok: false, message: 'Le pack curiste est réservé aux séjours de plus de 14 jours.' };
   }
   let count = 0;
   const cur = new Date(start.getTime());

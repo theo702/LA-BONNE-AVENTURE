@@ -39,6 +39,9 @@ export async function onRequestGet({ env, request }) {
       nights: booking.nights,
       amount_total_cents: booking.amount_total_cents,
       currency: booking.currency,
+      early: !!booking.early,
+      late: !!booking.late,
+      weekly: !!booking.weekly,
     },
   }, { headers: { 'cache-control': 'no-store' } });
 }
