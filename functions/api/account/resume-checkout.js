@@ -3,6 +3,7 @@ import { getGuestEmail } from '../../_lib/guestAuth.js';
 import { getBooking, getBusyRanges, overlaps, attachSession, renewPendingHold } from '../../_lib/db.js';
 import { fetchExternalRanges } from '../../_lib/ical.js';
 import { loadSettings } from '../../_lib/pricing.js';
+import { addonAvailability } from '../../_lib/addons.js';
 
 export async function onRequestPost({ env, request }) {
   const email = await getGuestEmail(env, request);
@@ -58,6 +59,21 @@ export async function onRequestPost({ env, request }) {
       error: 'unavailable',
       message: 'Ces dates ne sont plus disponibles. Choisissez d’autres dates pour réserver.',
     }, { status: 409 });
+  }
+
+  // Horaires cochés à la réservation : toujours possibles ?
+  let chosen = [];
+  try {
+    chosen = ((await env.DB.prepare(`SELECT kind FROM extra_orders WHERE group_id = ?1 AND status = 'panier'`).bind(booking.id).all()).results || []).map((r) => r.kind);
+  } catch (e) { chosen = []; }
+  if (chosen.length) {
+    const avail = await addonAvailability(env, booking.checkin, booking.checkout, [...external, ...busy]);
+    if ((chosen.includes('early_checkin') && !avail.early) || (chosen.includes('late_checkout') && !avail.late)) {
+      return Response.json({
+        ok: false, error: 'unavailable',
+        message: 'L’horaire choisi n’est plus possible à ces dates. Refaites la réservation sans cette option.',
+      }, { status: 409 });
+    }
   }
 
   await renewPendingHold(env, booking.id);

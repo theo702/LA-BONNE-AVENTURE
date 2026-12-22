@@ -50,6 +50,14 @@
 .bw-date-box .val{font-family:'Fraunces',serif;font-size:16px;color:var(--ink);margin-top:2px}
 .bw-date-box .val.empty{color:#B9B1A0}
 .bw-arrow{color:var(--clay)}
+.bw-opts{border:0;margin:0 0 12px;padding:0;min-width:0}
+.bw-opts legend{padding:0;margin-bottom:4px;font-size:13px;font-weight:600;color:var(--ink)}
+.bw-opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer;font-size:14px;line-height:1.3;color:var(--ink)}
+.bw-opt input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--green,#0f2a4a);cursor:inherit}
+.bw-opt span{flex:1;min-width:0}
+.bw-opt small{display:block;font-size:.86em;color:var(--ink-soft)}
+.bw-opt b{font-weight:600;white-space:nowrap}
+.bw-opt.non{cursor:default;opacity:.62}
 .bw-line{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft);padding:5px 0}
 .bw-line b{color:var(--ink);font-weight:500}
 .bw-line.discount span,.bw-line.discount b{color:var(--sage);font-weight:600}

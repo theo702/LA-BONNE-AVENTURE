@@ -43,6 +43,9 @@
     quote: null,
     promo: '',
     dog: false,
+    want: { early:false, late:false, weekly:false }, // cases cochées
+    opts: null,                 // options possibles à ces dates (prix du serveur)
+    payErr: '',
     promoError: '',
     form: { name: '', email: '', phone: '' },
     submitting: false,
@@ -188,13 +191,15 @@
       '<div class="bw-arrow">'+icon('arrow')+'</div>'+
       '<div class="bw-date-box"><div class="lab">'+T('bw.departure')+'</div><div class="val'+(co?'':' empty')+'">'+(co?fmtLong(co):'—')+'</div></div></div>';
 
+    if(q && q.ok && state.opts) box += optsHtml();
+
     if(q && q.ok && state.pending){
       // le serveur confirme le total (taxe, événements, remises) : pas de prix qui saute
       box += '<div class="bw-calcul" role="status">'+T('bw.calc')+'<i></i><i></i></div>';
     } else if(q && q.ok && q.lines){
       q.lines.forEach(function(l){
         var neg = l.cents < 0;
-        box += '<div class="bw-line'+(neg?' discount':'')+'"><span>'+l.label+'</span><b>'+(neg?'−':'')+euros(Math.abs(l.cents),q.currency)+'</b></div>';
+        box += '<div class="bw-line'+(neg?' discount':'')+'"><span>'+(l.key ? T(l.key) : l.label)+'</span><b>'+(neg?'−':'')+euros(Math.abs(l.cents),q.currency)+'</b></div>';
       });
       box += '<div class="bw-total"><span class="t">'+T('bw.total')+'</span><span class="v">'+euros(q.totalCents,q.currency)+'</span></div>';
       if(q.cautionCents && q.cautionCents > 0){
@@ -225,7 +230,7 @@
           '<div class="bw-field"><label for="bwDog">'+dogTxt('label')+'</label><select id="bwDog"><option value="0"'+(state.dog?'':' selected')+'>'+dogTxt('no')+'</option><option value="1"'+(state.dog?' selected':'')+'>'+dogTxt('yes')+'</option></select></div>'+
         '</div>'+
         '<button class="bw-pay" id="bwPay"'+(state.submitting||state.pending?' disabled':'')+'>'+icon('card')+(state.submitting?T('bw.redirect'):(T('bw.pay')+(state.pending?'':' '+euros(q.totalCents,q.currency))))+'</button>'+
-        '<div class="bw-err" id="bwErr" role="alert"></div>'+
+        '<div class="bw-err" id="bwErr" role="alert">'+esc(state.payErr)+'</div>'+
         '<div class="bw-secure">'+icon('lock')+T('bw.secure')+'</div>'+
       '</div>';
     }
@@ -233,6 +238,21 @@
     box += '</div>';
     s.appendChild(el(box));
     return s.firstChild;
+  }
+
+  // Horaires et ménage hebdo : à cocher, avec le prix à côté (montants et disponibilité du serveur).
+  function optsHtml(){
+    function prix(c){ return '+ '+euros(c, state.quote.currency).replace(/[.,]00(?=\D*$)/,''); }
+    function ligne(k, sous){
+      var o = state.opts[k];
+      if(!o) return '';
+      return '<label class="bw-opt'+(o.available?'':' non')+'"><input type="checkbox" id="bwOpt-'+k+'" data-opt="'+k+'"'+(state.want[k]?' checked':'')+(o.available?'':' disabled')+'>'+
+        '<span>'+T('bw.opt.'+k)+'<small>'+(o.available ? sous : T('bw.opt.no'))+'</small></span>'+(o.available ? '<b>'+prix(o.cents)+'</b>' : '')+'</label>';
+    }
+    var w = state.opts.weekly;
+    var h = ligne('early', T('bw.opt.earlyS')) + ligne('late', T('bw.opt.lateS')) +
+      ligne('weekly', w ? w.weeks+' × '+euros(w.unit_cents, state.quote.currency).replace(/[.,]00(?=\D*$)/,'') : '');
+    return h ? '<fieldset class="bw-opts"><legend>'+T('bw.opt.title')+'</legend>'+h+'</fieldset>' : '';
   }
 
   // Chien : 1 maximum, forfait par séjour (montant calculé par le serveur).
@@ -256,6 +276,9 @@
     if(guests) guests.addEventListener('change', function(){ refreshQuote(); });
     var dogSel = document.getElementById('bwDog');
     if(dogSel) dogSel.addEventListener('change', function(){ state.dog = dogSel.value === '1'; refreshQuote(); });
+    MOUNT.querySelectorAll('[data-opt]').forEach(function(c){
+      c.addEventListener('change', function(){ state.want[c.getAttribute('data-opt')] = c.checked; refreshQuote(); });
+    });
     var pay = document.getElementById('bwPay');
     if(pay) pay.addEventListener('click', pay_);
 
@@ -284,10 +307,10 @@
   function pickDay(ds){
     if(!state.checkin || state.checkout){
       // (re)commencer : arrivée
-      state.checkin = ds; state.checkout = null; state.quote = null; state.pending = false; tour++;
+      state.checkin = ds; state.checkout = null; state.quote = null; state.opts = null; state.payErr = ''; state.pending = false; tour++;
       render();
     } else {
-      if(ds <= state.checkin){ state.checkin = ds; state.checkout = null; state.quote=null; state.pending = false; tour++; render(); return; }
+      if(ds <= state.checkin){ state.checkin = ds; state.checkout = null; state.quote=null; state.opts = null; state.payErr = ''; state.pending = false; tour++; render(); return; }
       if(!rangeFree(state.checkin, ds)){ return; }
       state.checkout = ds;
       refreshQuote();
@@ -327,12 +350,13 @@
 
     // devis serveur : remises, taxe de séjour, code promo, disponibilité
     fetch(API+'/api/quote', { method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ checkin:state.checkin, checkout:state.checkout, guests:guests, dog:!!state.dog, promo:state.promo||'' }) })
+      body: JSON.stringify({ checkin:state.checkin, checkout:state.checkout, guests:guests, dog:!!state.dog, promo:state.promo||'',
+        early:state.want.early, late:state.want.late, weekly:state.want.weekly }) })
       .then(function(r){ return r.json(); })
       .then(function(j){
         if(moi !== tour) return;
         state.pending = false;
-        if(j && j.ok){ state.promoError=''; state.quote=j; render(); }
+        if(j && j.ok){ state.promoError=''; state.quote=j; state.opts=j.options||null; state.want={ early:!!j.early, late:!!j.late, weekly:!!j.weekly }; render(); }
         else if(j && j.error==='promo'){ state.promoError=j.message||'Code promo invalide.'; state.promo=''; render(); refreshQuote(); }
         else if(j){ state.quote=j; render(); }
       }).catch(function(){ if(moi === tour){ state.pending = false; render(); } /* on garde l'estimation locale */ });
@@ -352,17 +376,18 @@
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())){ fautif('bwEmail', T('bw.err.email')); return; }
 
     state.form = { name:name.trim(), email:email.trim(), phone:phone.trim() };
-    state.submitting = true; render();
+    state.submitting = true; state.payErr = ''; render();
 
     fetch(API+'/api/checkout', { method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ checkin:state.checkin, checkout:state.checkout, guests:guests, dog:!!state.dog,
-        name:name.trim(), email:email.trim(), phone:phone.trim(), promo:state.promo||'' }) })
+        name:name.trim(), email:email.trim(), phone:phone.trim(), promo:state.promo||'',
+        early:state.want.early, late:state.want.late, weekly:state.want.weekly }) })
       .then(function(r){ return r.json(); })
       .then(function(j){
         if(j && j.ok && j.url){ window.location.href = j.url; return; }
-        state.submitting = false; render();
-        var e2 = document.getElementById('bwErr');
-        if(e2) e2.textContent = (j && j.message) || 'Une erreur est survenue. Réessayez.';
+        state.submitting = false;
+        state.payErr = (j && j.error==='options') ? T('bw.opt.gone') : ((j && j.message) || 'Une erreur est survenue. Réessayez.');
+        if(j && j.error==='options') refreshQuote(); else render(); // options : on réaffiche le total à jour
       })
       .catch(function(){
         state.submitting = false; render();
@@ -431,6 +456,8 @@
   }
 
   function showThankYou(b){
+    // livret (horaires) et page extras : ne plus proposer ce qui est déjà pris
+    try{ localStorage.setItem('lba_flex_hours', JSON.stringify({ early:!!b.early, late:!!b.late, weekly:!!b.weekly, nights:b.nights, until:b.checkout })); }catch(e){}
     var first = (b.guest_name || '').trim().split(' ')[0] || '';
     var html = '<div class="bw-modal" id="bwModal"><div class="bw-modal-card">'
       + '<button class="bw-modal-x" aria-label="Fermer">&times;</button>'
@@ -438,8 +465,9 @@
       + '<h3>Merci'+(first ? ', '+esc(first) : '')+'&nbsp;!</h3>'
       + '<p class="bw-modal-sub">Votre réservation est confirmée 🌴</p>'
       + '<div class="bw-modal-recap">'
-      +   '<div><span>Arrivée</span><b>'+fmtLong(b.checkin)+'</b></div>'
-      +   '<div><span>Départ</span><b>'+fmtLong(b.checkout)+'</b></div>'
+      +   '<div><span>Arrivée</span><b>'+fmtLong(b.checkin)+(b.early ? ' dès 12 h' : ' dès 16 h')+'</b></div>'
+      +   '<div><span>Départ</span><b>'+fmtLong(b.checkout)+(b.late ? ' jusqu’à 14 h' : ' avant 10 h')+'</b></div>'
+      +   (b.weekly ? '<div><span>Ménage + linge</span><b>chaque samedi</b></div>' : '')
       +   '<div><span>Nuits</span><b>'+b.nights+'</b></div>'
       +   '<div><span>Total réglé</span><b>'+euros(b.amount_total_cents, b.currency)+'</b></div>'
       + '</div>'

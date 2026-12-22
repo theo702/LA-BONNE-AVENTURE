@@ -230,7 +230,25 @@
     return node;
   }
 
+  // Séjour réservé sur le site : on ne repropose pas ce qui est déjà pris,
+  // et le pack curiste seulement pour plus de 14 jours.
+  function resteAProposer(items) {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem('lba_flex_hours') || 'null'); } catch (e) {}
+    if (!s || !s.until || s.until < new Date().toISOString().slice(0, 10)) return items;
+    return items.filter(function (x) {
+      if (x.kind === 'both' || x.kind === 'flex_pack') return !s.early && !s.late;
+      if (x.kind === 'early_checkin') return !s.early;
+      if (x.kind === 'late_checkout') return !s.late;
+      if (x.kind === 'weekly') return !s.weekly && s.nights >= 14;
+      return true;
+    });
+  }
+
   function render(items) {
+    var tous = (items || []).length;
+    items = resteAProposer(items);
+    if (tous && !items.length) { MOUNT.innerHTML = '<div class="book-fallback">Vos options sont déjà réservées avec votre séjour.</div>'; return; }
     if (!items.length) { MOUNT.innerHTML = '<div class="book-fallback">Aucun extra disponible pour le moment.</div>'; return; }
     MOUNT.innerHTML = '';
     var idx = 0;
@@ -317,7 +335,7 @@
       datesHtml =
         dateFieldHtml('exArrive', 'Date d’arrivée') +
         dateFieldHtml('exDepart', 'Date de départ') +
-        '<p class="bw-modal-msg" style="margin:0 0 8px;font-size:12.5px">1 ménage + linge par <b>samedi</b> de votre séjour (1 à 4 semaines).</p>' +
+        '<p class="bw-modal-msg" style="margin:0 0 8px;font-size:12.5px">Pour les séjours de plus de 14 jours : 1 ménage + linge par <b>samedi</b> (4 au maximum).</p>' +
         '<div class="bw-promo-err" id="exAvail"></div>';
     } else if (dated) {
       datesHtml = dateFieldHtml('exDate', dateLabel) + '<div class="bw-promo-err" id="exAvail"></div>';
@@ -557,6 +575,7 @@
         localStorage.setItem('lba_flex_hours', JSON.stringify({
           early: !!(prev.early || j.early),
           late: !!(prev.late || j.late),
+          weekly: !!prev.weekly, nights: prev.nights, until: prev.until,
           email: j.email || prev.email || '',
         }));
       } catch (e) {}

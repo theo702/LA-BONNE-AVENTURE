@@ -40,7 +40,9 @@
     try {
       var raw = localStorage.getItem(KEY);
       if (!raw) return null;
-      return JSON.parse(raw);
+      var h = JSON.parse(raw);
+      if (h && h.until && h.until < new Date().toISOString().slice(0, 10)) { localStorage.removeItem(KEY); return null; }
+      return h;
     } catch (e) { return null; }
   }
 
@@ -51,7 +53,7 @@
     .then(function (j) {
       if (!j) return;
       if (j.early || j.late) {
-        try { localStorage.setItem(KEY, JSON.stringify({ early: !!j.early, late: !!j.late })); } catch (e) {}
+        try { var g = fromStorage() || {}; g.early = !!j.early; g.late = !!j.late; localStorage.setItem(KEY, JSON.stringify(g)); } catch (e) {}
       }
       // Fusionne API + localStorage (le plus permissif gagne).
       var s = fromStorage() || {};

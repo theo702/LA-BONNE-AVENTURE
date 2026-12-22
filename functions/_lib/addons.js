@@ -50,19 +50,19 @@ export function applyAddons(quote, want, prices, avail) {
 
   const lines = quote.lines.slice();
   const flex = sum(early, late);
-  if (early && late) lines.push({ label: 'Arrivée dès 12 h et départ jusqu’à 14 h', cents: flex });
-  else if (early) lines.push({ label: 'Arrivée dès 12 h', cents: flex });
-  else if (late) lines.push({ label: 'Départ jusqu’à 14 h', cents: flex });
-  if (weekly) lines.push({ label: `Ménage + linge × ${w.weeks} semaine${w.weeks > 1 ? 's' : ''}`, cents: w.amount_cents });
+  if (early && late) lines.push({ key: 'bw.opt.both', label: 'Arrivée dès 12 h et départ jusqu’à 14 h', cents: flex });
+  else if (early) lines.push({ key: 'bw.opt.lineEarly', label: 'Arrivée dès 12 h', cents: flex });
+  else if (late) lines.push({ key: 'bw.opt.lineLate', label: 'Départ jusqu’à 14 h', cents: flex });
+  if (weekly) lines.push({ key: 'bw.opt.weekly', label: `Ménage + linge × ${w.weeks} semaine${w.weeks > 1 ? 's' : ''}`, cents: w.amount_cents });
   const addonsCents = flex + (weekly ? w.amount_cents : 0);
 
   return {
     ...quote, lines, early, late, weekly, addonsCents,
     totalCents: quote.totalCents + addonsCents,
-    // ce que coûte chaque case, compte tenu de l'autre (les deux ensemble = prix duo)
+    // prix affiché à côté de chaque case : la seconde coûte moins (les deux ensemble = prix duo)
     options: {
-      early: prices.early == null ? null : { available: avail.early, cents: sum(true, late) - sum(false, late) },
-      late: prices.late == null ? null : { available: avail.late, cents: sum(early, true) - sum(early, false) },
+      early: prices.early == null ? null : { available: avail.early, cents: late && !early ? prices.both - prices.late : prices.early },
+      late: prices.late == null ? null : { available: avail.late, cents: early ? prices.both - prices.early : prices.late },
       weekly: w && w.ok ? { available: true, cents: w.amount_cents, weeks: w.weeks, unit_cents: w.unit_cents } : null,
     },
   };
