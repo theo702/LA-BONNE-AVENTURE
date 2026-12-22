@@ -46,6 +46,7 @@
     promoError: '',
     form: { name: '', email: '', phone: '' },
     submitting: false,
+    pending: false,             // total en cours de confirmation par le serveur
   };
 
   function buildBlockedSet(ranges){
@@ -73,13 +74,14 @@
   function el(html){ var t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstChild; }
 
   function skeleton(msg){
-    MOUNT.innerHTML = '<div class="bw"><div class="bw-skeleton"><div class="bw-spin"></div>'+(msg||'Chargement du calendrier…')+'</div></div>';
+    var cases=''; for(var i=0;i<35;i++) cases+='<i></i>';
+    MOUNT.innerHTML = '<div class="bw"><div class="bw-attente" role="status"><span>'+(msg||T('bw.loading'))+'</span><div class="bw-cases" aria-hidden="true">'+cases+'</div></div></div>';
   }
 
   function banner(){
     var q = new URLSearchParams(location.search).get('reservation');
-    if(q==='confirmee') return '<div class="bw-banner ok">'+icon('check')+'Merci ! Votre réservation est confirmée — un email vient de vous être envoyé.</div>';
-    if(q==='annulee') return '<div class="bw-banner warn">'+icon('info')+'Paiement annulé — vos dates n’ont pas été réservées. Vous pouvez réessayer.</div>';
+    if(q==='confirmee') return '<div class="bw-banner ok">'+icon('check')+T('bw.confirmed')+'</div>';
+    if(q==='annulee') return '<div class="bw-banner warn">'+icon('info')+T('bw.cancelled')+'</div>';
     return '';
   }
 
@@ -95,6 +97,9 @@
 
   function render(){
     if(!state.view) return;
+    // garder le clavier au même endroit entre deux affichages
+    var act = document.activeElement, repere = null;
+    if(act && MOUNT.contains(act)) repere = act.id ? '#'+act.id : act.getAttribute('data-day') ? '[data-day="'+act.getAttribute('data-day')+'"]' : act.getAttribute('data-nav') ? '[data-nav="'+act.getAttribute('data-nav')+'"]' : null;
     MONTHS = months(); DOW = dow();
     var wrap = document.createElement('div');
     wrap.className = 'bw';
@@ -134,6 +139,7 @@
     MOUNT.innerHTML = '';
     MOUNT.appendChild(wrap);
     bind();
+    if(repere){ var suite = MOUNT.querySelector(repere); if(suite) suite.focus({preventScroll:true}); }
   }
 
   function dayCell(ds, day){
@@ -166,7 +172,11 @@
       cls += ' end-start single';
     }
 
-    return el('<button class="'+cls+'" data-day="'+ds+'"><span class="bw-daynum">'+day+'</span></button>');
+    if(!past && !blockedNight && !selectable) cls += ' off';
+    var p = parse(ds), choisi = ds === state.checkin || ds === state.checkout;
+    var dit = p.getUTCDate()+' '+MONTHS[p.getUTCMonth()]+' '+p.getUTCFullYear()+(blockedNight ? ', '+T('bw.busy') : '')+
+      (ds === state.checkin ? ', '+T('bw.arrival') : ds === state.checkout ? ', '+T('bw.departure') : '');
+    return el('<button type="button" class="'+cls+'" data-day="'+ds+'" aria-label="'+esc(dit)+'" aria-pressed="'+choisi+'"'+(selectable ? '' : ' disabled')+'><span class="bw-daynum">'+day+'</span></button>');
   }
 
   function summaryNode(){
@@ -178,7 +188,10 @@
       '<div class="bw-arrow">'+icon('arrow')+'</div>'+
       '<div class="bw-date-box"><div class="lab">'+T('bw.departure')+'</div><div class="val'+(co?'':' empty')+'">'+(co?fmtLong(co):'—')+'</div></div></div>';
 
-    if(q && q.ok && q.lines){
+    if(q && q.ok && state.pending){
+      // le serveur confirme le total (taxe, événements, remises) : pas de prix qui saute
+      box += '<div class="bw-calcul" role="status">'+T('bw.calc')+'<i></i><i></i></div>';
+    } else if(q && q.ok && q.lines){
       q.lines.forEach(function(l){
         var neg = l.cents < 0;
         box += '<div class="bw-line'+(neg?' discount':'')+'"><span>'+l.label+'</span><b>'+(neg?'−':'')+euros(Math.abs(l.cents),q.currency)+'</b></div>';
@@ -188,33 +201,31 @@
         box += '<div class="bw-caution">'+icon('lock')+'<span>'+T('bw.caution',{amount:euros(q.cautionCents,q.currency)})+'</span></div>';
       }
     } else {
-      var hint = 'Sélectionnez vos dates.';
-      var minN = state.cfg && state.cfg.minNights;
-      if(minN && minN > 1) hint = 'Sélectionnez vos dates (min. '+minN+' nuits).';
+      var hint = T(ci && !co ? 'bw.pickOut' : 'bw.pick');
       if(q && !q.ok) hint = q.message || hint;
-      box += '<div class="bw-line" style="justify-content:center;color:var(--ink-soft)">'+hint+'</div>';
+      box += '<p class="bw-aide'+(q && !q.ok ? ' alerte' : '')+'" role="status">'+hint+'</p>';
     }
 
     // code promo + formulaire (visibles quand un devis valide existe)
     if(q && q.ok){
-      box += '<div class="bw-promo"><input id="bwPromo" type="text" placeholder="'+T('bw.promo')+'" value="'+(state.promo||'')+'"><button type="button" id="bwPromoBtn">'+T('bw.apply')+'</button></div>';
+      box += '<div class="bw-promo"><input id="bwPromo" type="text" aria-label="'+T('bw.promo')+'" placeholder="'+T('bw.promo')+'" value="'+(state.promo||'')+'"><button type="button" id="bwPromoBtn">'+T('bw.apply')+'</button></div>';
       if(state.promoError) box += '<div class="bw-promo-err">'+state.promoError+'</div>';
 
       var f = state.form || {};
       var maxG = state.cfg ? state.cfg.maxGuests : 2;
       var opts=''; for(var g=1; g<=maxG; g++){ opts += '<option value="'+g+'"'+(g===q.guests?' selected':'')+'>'+g+'</option>'; }
       box += '<div class="bw-form">'+
-        '<div class="bw-field"><label>'+T('bw.name')+'</label><input id="bwName" type="text" value="'+esc(f.name)+'" placeholder="Camille Dupont" autocomplete="name"></div>'+
+        '<div class="bw-field"><label for="bwName">'+T('bw.name')+'</label><input id="bwName" type="text" value="'+esc(f.name)+'" placeholder="Camille Dupont" autocomplete="name"></div>'+
         '<div class="bw-row2">'+
-          '<div class="bw-field"><label>'+T('bw.email')+'</label><input id="bwEmail" type="email" value="'+esc(f.email)+'" placeholder="vous@email.com" autocomplete="email"></div>'+
-          '<div class="bw-field"><label>'+T('bw.phone')+'</label><input id="bwPhone" type="tel" value="'+esc(f.phone)+'" placeholder="06 12 34 56 78" autocomplete="tel"></div>'+
+          '<div class="bw-field"><label for="bwEmail">'+T('bw.email')+'</label><input id="bwEmail" type="email" value="'+esc(f.email)+'" placeholder="vous@email.com" autocomplete="email"></div>'+
+          '<div class="bw-field"><label for="bwPhone">'+T('bw.phone')+'</label><input id="bwPhone" type="tel" value="'+esc(f.phone)+'" placeholder="06 12 34 56 78" autocomplete="tel"></div>'+
         '</div>'+
         '<div class="bw-row2">'+
-          '<div class="bw-field"><label>'+T('bw.guests')+'</label><select id="bwGuests">'+opts+'</select></div>'+
-          '<div class="bw-field"><label>'+dogTxt('label')+'</label><select id="bwDog"><option value="0"'+(state.dog?'':' selected')+'>'+dogTxt('no')+'</option><option value="1"'+(state.dog?' selected':'')+'>'+dogTxt('yes')+'</option></select></div>'+
+          '<div class="bw-field"><label for="bwGuests">'+T('bw.guests')+'</label><select id="bwGuests">'+opts+'</select></div>'+
+          '<div class="bw-field"><label for="bwDog">'+dogTxt('label')+'</label><select id="bwDog"><option value="0"'+(state.dog?'':' selected')+'>'+dogTxt('no')+'</option><option value="1"'+(state.dog?' selected':'')+'>'+dogTxt('yes')+'</option></select></div>'+
         '</div>'+
-        '<button class="bw-pay" id="bwPay"'+(state.submitting?' disabled':'')+'>'+icon('card')+(state.submitting?T('bw.redirect'):(T('bw.pay')+' '+euros(q.totalCents,q.currency)))+'</button>'+
-        '<div class="bw-err" id="bwErr"></div>'+
+        '<button class="bw-pay" id="bwPay"'+(state.submitting||state.pending?' disabled':'')+'>'+icon('card')+(state.submitting?T('bw.redirect'):(T('bw.pay')+(state.pending?'':' '+euros(q.totalCents,q.currency))))+'</button>'+
+        '<div class="bw-err" id="bwErr" role="alert"></div>'+
         '<div class="bw-secure">'+icon('lock')+T('bw.secure')+'</div>'+
       '</div>';
     }
@@ -273,18 +284,20 @@
   function pickDay(ds){
     if(!state.checkin || state.checkout){
       // (re)commencer : arrivée
-      state.checkin = ds; state.checkout = null; state.quote = null;
+      state.checkin = ds; state.checkout = null; state.quote = null; state.pending = false; tour++;
       render();
     } else {
-      if(ds <= state.checkin){ state.checkin = ds; state.checkout = null; state.quote=null; render(); return; }
+      if(ds <= state.checkin){ state.checkin = ds; state.checkout = null; state.quote=null; state.pending = false; tour++; render(); return; }
       if(!rangeFree(state.checkin, ds)){ return; }
       state.checkout = ds;
       refreshQuote();
     }
   }
 
+  var tour = 0; // seule la dernière demande de prix compte
   function refreshQuote(){
-    if(!state.checkin || !state.checkout){ render(); return; }
+    if(!state.checkin || !state.checkout){ state.pending = false; render(); return; }
+    var moi = ++tour;
     var guestsSel = document.getElementById('bwGuests');
     var guests = guestsSel ? parseInt(guestsSel.value,10) : ((state.quote && state.quote.guests) || 1);
     var cfg = state.cfg;
@@ -309,6 +322,7 @@
       if(state.dog){ lines.push({label:'Chien (forfait séjour)', cents:2000}); }
       state.quote = { ok:true, guests:guests, currency:cfg.currency, totalCents:lodging + clean + (state.dog?2000:0), lines:lines };
     }
+    state.pending = !!state.quote.ok;
     render();
 
     // devis serveur : remises, taxe de séjour, code promo, disponibilité
@@ -316,10 +330,12 @@
       body: JSON.stringify({ checkin:state.checkin, checkout:state.checkout, guests:guests, dog:!!state.dog, promo:state.promo||'' }) })
       .then(function(r){ return r.json(); })
       .then(function(j){
+        if(moi !== tour) return;
+        state.pending = false;
         if(j && j.ok){ state.promoError=''; state.quote=j; render(); }
         else if(j && j.error==='promo'){ state.promoError=j.message||'Code promo invalide.'; state.promo=''; render(); refreshQuote(); }
         else if(j){ state.quote=j; render(); }
-      }).catch(function(){ /* on garde l'estimation locale */ });
+      }).catch(function(){ if(moi === tour){ state.pending = false; render(); } /* on garde l'estimation locale */ });
   }
 
   function pay_(){
@@ -330,8 +346,10 @@
     var err = document.getElementById('bwErr');
     err.textContent = '';
 
-    if(!name.trim()){ err.textContent=T('bw.err.name'); return; }
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())){ err.textContent='Email invalide.'; return; }
+    function fautif(id, msg){ var c = document.getElementById(id); err.textContent = msg; c.setAttribute('aria-invalid','true'); c.setAttribute('aria-describedby','bwErr'); c.focus(); }
+    ['bwName','bwEmail'].forEach(function(id){ document.getElementById(id).removeAttribute('aria-invalid'); });
+    if(!name.trim()){ fautif('bwName', T('bw.err.name')); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())){ fautif('bwEmail', T('bw.err.email')); return; }
 
     state.form = { name:name.trim(), email:email.trim(), phone:phone.trim() };
     state.submitting = true; render();
@@ -348,7 +366,7 @@
       })
       .catch(function(){
         state.submitting = false; render();
-        var e2 = document.getElementById('bwErr'); if(e2) e2.textContent='Connexion impossible. Réessayez.';
+        var e2 = document.getElementById('bwErr'); if(e2) e2.textContent=T('bw.netErr');
       });
   }
 

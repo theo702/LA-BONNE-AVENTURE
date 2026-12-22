@@ -24,6 +24,7 @@
   var timer = null;
 
   function visibleCount() {
+    if (root.hasAttribute('data-un')) return 1;
     return mq.matches ? Math.min(3, n) : 1;
   }
 
@@ -68,7 +69,7 @@
 
   function layout() {
     perView = visibleCount();
-    var gap = mq.matches ? 28 : 0;
+    var gap = mq.matches && perView > 1 ? 28 : 0;
     var vw = viewport.clientWidth;
     var cardW = perView === 1 ? vw : (vw - gap * (perView - 1)) / perView;
     var slides = track.querySelectorAll('.review');
@@ -83,13 +84,15 @@
   }
 
   function apply(animate) {
-    var gap = mq.matches ? 28 : 0;
+    var gap = mq.matches && perView > 1 ? 28 : 0;
     var vw = viewport.clientWidth;
     var cardW = perView === 1 ? vw : (vw - gap * (perView - 1)) / perView;
     var offset = index * (cardW + gap);
     track.style.transition = animate && !reduce ? 'transform .7s cubic-bezier(.22,.7,.2,1)' : 'none';
     track.style.transform = 'translate3d(' + (-offset) + 'px,0,0)';
     syncDots();
+    // seul l'avis affiché est lu et atteignable
+    Array.prototype.forEach.call(track.children, function (c, k) { c.setAttribute('aria-hidden', k < index || k >= index + perView ? 'true' : 'false'); });
   }
 
   function go(i) {
@@ -113,7 +116,7 @@
 
   function start() {
     stop();
-    if (reduce || maxIndex() === 0) return;
+    if (reduce || root.hasAttribute('data-un') || maxIndex() === 0) return;
     timer = setInterval(next, INTERVAL);
   }
 

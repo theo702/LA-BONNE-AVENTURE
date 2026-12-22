@@ -107,7 +107,49 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && barre.classList.contains('ouvert')) { ouvrir(false); b.focus(); } });
   }
 
-  projeter(); mesurer(); observer(); menu();
+  /* ---- 4. La ville : la photo suit le lieu choisi ---- */
+  function ville() {
+    var l = Array.prototype.slice.call(document.querySelectorAll('.lieu'));
+    function choisir(li) {
+      if (li.classList.contains('on')) return;
+      l.forEach(function (x) { x.classList.toggle('avant', x.classList.contains('on')); x.classList.remove('on'); x.firstElementChild.removeAttribute('aria-current'); });
+      li.classList.add('on'); li.firstElementChild.setAttribute('aria-current', 'true');
+    }
+    l.forEach(function (li) {
+      var b = li.firstElementChild, t;
+      if (li.classList.contains('on')) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', function () { choisir(li); });
+      b.addEventListener('focus', function () { choisir(li); });
+      b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') t = setTimeout(function () { choisir(li); }, 90); });
+      b.addEventListener('pointerleave', function () { clearTimeout(t); });
+    });
+  }
+
+  /* ---- 5. Comparaison Airbnb / direct : le prix d'ici est redemandé au site ---- */
+  function comparer() {
+    var c = $('.cmp'); if (!c) return;
+    var du = c.getAttribute('data-du'), airbnb = +c.getAttribute('data-airbnb'), ici = 22100;
+    if (new Date().toISOString().slice(0, 10) >= du) { c.hidden = true; return; } // exemple périmé
+    function euros(v) { return Math.round(v / 100) + ' €'; }
+    function ecrire() {
+      var i18n = window.LBA_I18N;
+      c.querySelector('.cmp-prix').textContent = euros(ici);
+      c.querySelector('.ici i').style.setProperty('--p', Math.round(ici / airbnb * 100) + '%');
+      if (i18n) c.querySelector('.cmp-e').textContent = i18n.t('ls.cmp.save', { amount: euros(Math.round(airbnb / 100) * 100 - Math.round(ici / 100) * 100) });
+    }
+    ecrire(); document.addEventListener('lba:lang', ecrire);
+    function demanderPrix() {
+      fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ checkin: du, checkout: c.getAttribute('data-au'), guests: 2, dog: false, promo: '' }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (!j || !j.ok) return; ici = j.totalCents; if (ici >= airbnb) c.hidden = true; else ecrire(); })
+        .catch(function () {});
+    }
+    if (!('IntersectionObserver' in window)) return demanderPrix();
+    var o = new IntersectionObserver(function (l) { if (l[0].isIntersecting) { o.disconnect(); demanderPrix(); } }, { rootMargin: '600px' });
+    o.observe(c);
+  }
+
+  projeter(); mesurer(); observer(); menu(); ville(); comparer();
   window.addEventListener('scroll', demander, { passive: true });
   var larg = innerWidth, haut = innerHeight, t;
   window.addEventListener('resize', function () {
