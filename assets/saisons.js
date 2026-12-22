@@ -85,6 +85,7 @@
   /* ---------- Logos, photo, favicon, message ---------- */
   var LOGOS = [
     [/logo-navy\.svg/, 'mark-navy-'],
+    [/logo-white\.svg/, 'mark-white-'],
     [/logo-white\.png/, 'logo-white-'],
     [/logo-black\.png/, 'logo-black-'],
     [/logo-navy\.png/, 'logo-navy-']
@@ -103,7 +104,7 @@
         }
       }
       var alt = img.getAttribute('data-saison-' + saison);
-      if (alt) { img.setAttribute('data-saison-done', ''); img.setAttribute('src', alt); }
+      if (alt) { img.setAttribute('data-saison-done', ''); img.removeAttribute('srcset'); img.setAttribute('src', alt); }
     }
   }
   function swapFavicon() {

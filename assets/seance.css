@@ -1,0 +1,180 @@
+/* ==========================================================================
+   « La séance » — accueil + visite du studio (index.html)
+   Se charge après site.css, booking.css, epoque.css et saisons.css.
+   ========================================================================== */
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/playfair-display-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/playfair-display-latin-wght-italic.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/jost-latin-wght-normal.woff2) format('woff2')}
+/* le calendrier et les sections du bas demandent « Fraunces » : on sert la même police, sans appel à Google */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/playfair-display-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:300 900;font-display:swap;src:url(fonts/playfair-display-latin-wght-italic.woff2) format('woff2')}
+@property --r{syntax:'<percentage>';inherits:false;initial-value:150%}
+
+.theme-seance{--nuit:#0A1A2F;--marine:#0F2A4A;--creme:#F2E8D5;--creme-2:#C9CFDA;--or:#E0B762;--or-plein:#D9971A;
+  --marge:clamp(20px,5vw,88px);--serif:'Playfair Display',Georgia,serif}
+/* position:sticky a besoin de parents sans défilement propre */
+.theme-seance .app,.theme-seance .scroll{overflow:visible}
+.theme-seance .page{animation:none}
+.theme-seance :focus-visible{outline:3px solid var(--or);outline-offset:3px}
+html{scroll-padding-top:76px}
+
+/* ---------- Bandeau ---------- */
+.theme-seance .ep-banner{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:22px;letter-spacing:.01em;text-transform:none;font-size:14px;padding:8px 14px;position:relative;z-index:3}
+
+/* ---------- Barre du haut ---------- */
+.ls-bar{position:sticky;top:0;z-index:50;height:68px;margin-bottom:-68px;padding:0 var(--marge);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;color:var(--creme);transition:background .35s}
+.ls-bar.pleine{background:rgba(10,26,47,.94)}
+.ls-nom{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-family:var(--serif);font-weight:500;font-size:21px;white-space:nowrap}
+.theme-seance .ls-nom img{width:46px;height:37px;object-fit:cover!important;object-position:50% 0}
+html[data-saison] .theme-seance .ls-nom img{height:48px;object-fit:contain!important}
+.ls-nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,32px);font-size:16px}
+.ls-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;text-underline-offset:6px}
+.ls-nav a:hover{text-decoration:underline;text-decoration-color:var(--or)}
+.ls-menu{display:none}
+.ls-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;background:var(--or-plein);color:#1A1408;
+  font-weight:600;font-size:17px;text-decoration:none;border-radius:4px;transition:background .2s}
+.ls-btn:hover{background:var(--or)}
+.ls-nav .ls-btn{min-height:44px;padding:0 20px;font-size:16px}
+.ls-nav .ls-btn:hover{text-decoration:none}
+
+/* ---------- La chambre, le soir ---------- */
+.salle{position:relative;overflow:hidden;background:var(--nuit);color:var(--creme);height:100vh;height:100svh}
+.accueil{--bandeau:38px;height:calc(100vh - var(--bandeau));height:calc(100svh - var(--bandeau))}
+html[data-saison="noel"] .accueil,html[data-saison="nouvel-an"] .accueil{--bandeau:50px}
+.chambre{--L:max(100vw,86vh);position:absolute;width:var(--L);aspect-ratio:3/4;
+  left:min(0px,max(100vw - var(--L),50vw - .34*var(--L)));top:calc(17vh - .3528*var(--L));transform-origin:0 0}
+@supports(height:1svh){.chambre{--L:max(100vw,86svh);top:calc(17svh - .3528*var(--L))}}
+.chambre img{display:block;width:100%;height:100%;max-width:none}
+.salle .ombre{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,26,47,.7),rgba(10,26,47,0) 17%),linear-gradient(0deg,rgba(10,26,47,.95) 2%,rgba(10,26,47,.7) 24%,rgba(10,26,47,0) 52%)}
+
+/* Le titre, projeté sur le mur */
+.projo{position:absolute;left:12.5%;top:30%;width:44%;height:17%;transform-origin:0 0;
+  display:flex;flex-direction:column;justify-content:center;padding:0 5%;text-align:start;color:#FFF8EA}
+.projo h1{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(26px,5vw,64px);line-height:1.06;color:inherit;letter-spacing:-.01em;
+  text-shadow:0 0 .5em rgba(255,236,200,.42)}
+.projo h1 em{display:block;font-style:italic;color:#FFE3AC}
+.theme-seance .projo p{color:inherit;font-weight:400;margin:.7em 0 0;font-size:.42em;line-height:1.3}
+.projo.cale{left:0;top:0;width:840px;height:470px;padding:0 60px;font-size:86px}
+.projo.cale h1{font-size:1em}
+.js .projo{opacity:0}
+.js .projo.cale{animation:allume 1s .15s linear forwards}
+@keyframes allume{0%{opacity:0}12%{opacity:.55}20%{opacity:.12}42%{opacity:.8}50%{opacity:.62}100%{opacity:1}}
+
+.salle-txt{position:absolute;inset-inline:var(--marge);bottom:clamp(26px,5vh,56px);display:flex;align-items:flex-end;justify-content:space-between;gap:28px 60px;flex-wrap:wrap}
+.salle-txt>p{margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:33ch;text-wrap:pretty}
+.ls-resa{display:flex;align-items:center;gap:16px 26px;flex-wrap:wrap}
+.ls-prix{font-size:17px;line-height:1.3}
+.ls-prix b{font-family:var(--serif);font-weight:500;font-size:32px;color:var(--or)}
+.ls-prix small{display:block;font-size:15px;color:var(--creme-2)}
+
+/* ---------- La visite ---------- */
+.visite{background:var(--nuit);color:var(--creme);padding:clamp(72px,11vw,168px) 0 clamp(64px,9vw,130px);overflow:clip}
+.theme-seance .visite h2,.theme-seance .visite h3,.theme-seance .seance h2{color:var(--creme);font-weight:500;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.visite .it{color:var(--or)}
+.vis-intro{padding:0 var(--marge);display:grid;grid-template-columns:1.15fr 1fr;gap:24px 8vw;align-items:end;margin-bottom:clamp(56px,8vw,120px)}
+.theme-seance .vis-intro h2{font-size:clamp(38px,5.6vw,84px);line-height:1.04}
+.vis-intro p{margin:0;font-size:clamp(17px,1.3vw,20px);line-height:1.62;color:var(--creme-2);max-width:54ch}
+.piece{margin-bottom:clamp(72px,10vw,150px)}
+.theme-seance .piece h3{font-size:clamp(30px,3.3vw,50px);line-height:1.1}
+.piece .mot{margin:14px 0 0;font-size:clamp(18px,1.5vw,21px);line-height:1.45}
+.eq{list-style:none;margin:22px 0 0;padding:0;font-size:17px;line-height:1.75;color:var(--creme-2)}
+.eq li{display:inline}
+.eq li:not(:last-child)::after{content:"\00a0·\0020 ";color:var(--or)}
+
+.vis-ph{position:relative;display:block;overflow:hidden;background:#13233a;cursor:zoom-in}
+.vis-ph img{width:100%;height:100%;object-fit:cover}
+/* La lumière part du vrai point lumineux de chaque photo */
+.js .vis-ph::after{content:"";position:absolute;inset:0;pointer-events:none;--r:0%;transition:--r 1.7s cubic-bezier(.3,.1,.3,1),opacity .5s 1.3s;
+  background:radial-gradient(circle farthest-corner at var(--lx,50%) var(--ly,0%),transparent calc(var(--r) - 45%),rgba(7,16,30,.8) var(--r))}
+.js .vis-ph.on::after{--r:150%;opacity:0}
+
+.p-vivre{display:grid;grid-template-columns:minmax(260px,1fr) 2.35fr;gap:0 clamp(28px,4vw,72px);align-items:end;padding-inline-start:var(--marge)}
+.p-vivre .vis-ph{aspect-ratio:3/2}
+.p-vivre .detail{aspect-ratio:4/3;margin-bottom:34px}
+.p-nuit .vis-ph{height:min(92vh,62vw)}
+.p-nuit .vis-ph img{object-position:50% 62%}
+.p-nuit .txt{padding:32px var(--marge) 0;display:grid;grid-template-columns:1.15fr 1fr;gap:8px 8vw;align-items:start}
+.p-nuit .eq{margin-top:8px}
+.p-eau{display:grid;grid-template-columns:minmax(0,430px) minmax(0,420px);gap:clamp(32px,7vw,120px);justify-content:center;align-items:center;padding:0 var(--marge)}
+.p-eau .vis-ph{aspect-ratio:4/5}
+.p-eau .vis-ph img{object-position:50% 70%}
+.p-cour{position:relative;margin-inline:var(--marge)}
+.p-cour .vis-ph{aspect-ratio:16/9}
+.p-cour .vis-ph img{object-position:50% 78%}
+.p-cour .txt{position:absolute;inset-inline-start:clamp(20px,3.4vw,56px);top:clamp(20px,3.4vw,52px);padding:22px 28px 24px;background:rgba(10,26,47,.88);max-width:400px;pointer-events:none}
+.p-cour .eq{margin-top:10px}
+.savoir{margin:0 var(--marge);padding-top:26px;border-top:1px solid rgba(224,183,98,.4);display:grid;grid-template-columns:auto 1fr;gap:8px 5vw;align-items:baseline}
+.theme-seance .savoir h3{font-size:24px}
+.savoir .eq{margin:0}
+
+/* ---------- La séance : on entre dans l'écran ---------- */
+.seance{position:relative;background:var(--nuit);color:var(--creme)}
+.seance .salle{height:auto}
+.seance .cadre{position:relative;height:100vh;height:100svh;overflow:hidden}
+.s-lac{position:relative;width:100%;aspect-ratio:1.6}
+.s-lac img{width:100%;height:100%;object-fit:cover}
+.s-mot{position:absolute;inset-inline:var(--marge);bottom:clamp(36px,8vh,84px);z-index:2}
+.theme-seance .seance h2{font-size:clamp(38px,6vw,92px);line-height:1.04}
+.s-mot p{margin:16px 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.5;max-width:46ch}
+.s-fin{text-shadow:0 2px 26px rgba(4,18,40,.75)}
+.anime .seance{height:270vh}
+.anime .seance .salle{position:sticky;top:0;height:100vh;height:100svh}
+.anime .seance .cadre{position:absolute;inset:0;height:auto;overflow:visible}
+.anime .chambre-2{will-change:transform}
+.anime .s-lac{position:absolute;left:0;top:0;aspect-ratio:auto;transform-origin:0 0;will-change:transform;opacity:0}
+.anime .s-lac::after{content:"";position:absolute;inset:0;background:var(--nuit);opacity:var(--voile,.3)}
+.anime .s-bas{position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,20,44,.82),rgba(4,20,44,0) 46%);opacity:var(--fin,0)}
+.anime .s-fin{opacity:var(--fin,0)}
+.anime .s-ici{opacity:var(--ici,1)}
+
+/* ---------- Bouton Réserver, téléphone ---------- */
+.ls-colle{display:none}
+
+@media(max-width:899px){
+  .vis-intro,.p-nuit .txt{grid-template-columns:1fr}
+  .p-vivre{grid-template-columns:1fr;padding:0}
+  .p-vivre .vis-ph{order:-1}
+  .p-vivre .txt{padding:26px var(--marge) 0;display:flex;flex-direction:column}
+  .p-vivre .txt .detail{order:5;margin:28px 0 0}
+  .savoir{grid-template-columns:1fr}
+}
+@media(max-width:759px){
+  .theme-seance .ep-banner{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:22px;font-size:clamp(11.5px,3.3vw,13px);padding:8px 8px}
+  html[data-saison] .theme-seance .ep-banner .saison-hello{display:none}
+  .ls-bar{height:60px;margin-bottom:-60px}
+  .ls-nom{font-size:19px}
+  .js .ls-menu{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;background:none;border:0;color:inherit;font:inherit;font-size:16px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:6px}
+  .js .ls-nav{position:absolute;top:100%;inset-inline:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:6px var(--marge) 20px;background:var(--nuit)}
+  .js .ls-bar.ouvert{background:var(--nuit)}
+  .js .ls-bar.ouvert .ls-nav{display:flex}
+  .ls-nav a{min-height:52px;font-size:19px}
+  .ls-nav .ls-btn{margin-top:10px;font-size:17px}
+  html:not(.js) .ls-bar{position:relative;height:auto;margin:0;flex-wrap:wrap;background:var(--nuit)}
+  html:not(.js) .ls-nav{flex-wrap:wrap}
+  .salle-txt{bottom:22px;gap:18px}
+  .salle-txt .ls-resa{width:100%;justify-content:space-between;flex-wrap:nowrap;gap:14px}
+  .salle-txt .ls-btn{padding:0 20px;white-space:normal;text-align:center;line-height:1.2}
+  .ls-prix b{font-size:27px}
+  .p-nuit .vis-ph{height:auto;aspect-ratio:1/1}
+  .p-nuit .txt{padding-top:26px}
+  .p-eau{grid-template-columns:1fr;gap:26px}
+  .p-eau .vis-ph{width:78%;margin-inline-start:auto;margin-inline-end:calc(-1*var(--marge))}
+  .p-cour{margin-inline:0}
+  .p-cour .vis-ph{aspect-ratio:4/3}
+  .p-cour .txt{position:static;background:none;padding:26px var(--marge) 0;max-width:none}
+  .s-mot{bottom:104px}
+  .anime .seance{height:230vh}
+  .ls-colle{position:fixed;z-index:45;inset-inline:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--nuit);color:var(--creme);transition:transform .3s,visibility .3s}
+  .ls-colle .ls-prix b{font-size:24px}
+  .ls-colle .ls-btn{min-height:48px}
+  .ls-colle.cache{transform:translateY(105%);visibility:hidden}
+  .theme-seance{padding-bottom:70px}
+}
+@media(prefers-reduced-motion:reduce){
+  .js .projo.cale{animation:none;opacity:1}
+  .js .vis-ph::after{display:none}
+  .ls-bar,.ls-colle{transition:none}
+}

@@ -139,152 +139,112 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" as="image" type="image/webp" href="assets/seance/chambre-nuit-1200.webp" imagesrcset="assets/seance/chambre-nuit-800.webp 800w, assets/seance/chambre-nuit-1200.webp 1200w" imagesizes="max(100vw,86vh)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-latin-wght-normal.woff2" crossorigin>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/site.css?v=34">
 <link rel="stylesheet" href="assets/booking.css?v=10">
 <link rel="stylesheet" href="assets/epoque.css?v=1">
-<style>
-  img.hero-logo{width:148px!important;height:148px!important;max-width:148px!important;max-height:148px!important;object-fit:contain!important}
-  @media(min-width:760px){img.hero-logo{width:176px!important;height:176px!important;max-width:176px!important;max-height:176px!important}}
-  .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;position:relative;z-index:2}
-  .hero-cta a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:'Jost';font-weight:500;font-size:14px;padding:14px 28px;border-radius:800px;transition:transform .1s cubic-bezier(.2,0,0,1),background .2s ease,box-shadow .2s cubic-bezier(.2,0,0,1),filter .2s ease}
-  .hero-cta .primary{background:var(--gold);color:#1a1408;box-shadow:0 12px 28px rgba(0,0,0,.28);animation:ctaGlow 2.6s ease-in-out infinite}
-  @keyframes ctaGlow{0%,100%{box-shadow:0 12px 28px rgba(0,0,0,.28)}50%{box-shadow:0 12px 28px rgba(0,0,0,.28),0 0 0 8px rgba(217,151,26,.35)}}
-  .hero-cta .primary:hover{transform:translateY(-1px);filter:brightness(1.05)}
-  .hero-cta a:active{transform:scale(.96)}
-  .hero-cta .ghost{background:rgba(251,247,241,.08);color:var(--cream);border:1px solid rgba(251,247,241,.38)}
-  .hero-cta .ghost:hover{background:rgba(251,247,241,.16)}
-  .hero-cta svg{width:16px;height:16px}
-</style>
 <link rel="stylesheet" href="assets/saisons.css?v=1">
-<script src="assets/saisons.js?v=1"></script>
+<link rel="stylesheet" href="assets/seance.css?v=1">
+<script src="assets/saisons.js?v=2"></script>
 </head>
-<body class="page-doc page-home theme-epoque">
+<body class="page-doc page-home theme-epoque theme-seance">
 <div class="app doc">
 
   <div class="scroll" id="main-scroll">
     <section class="page active">
 
       <div class="ep-banner"><span class="saison-hello" data-saison-hello hidden></span><span data-i18n="ep.banner">Réservation directe · 0 % de frais · −10 % au retour</span></div>
-      <header class="ep-mast" id="hero">
-        <div class="ep-place">Aix-les-Bains · Savoie</div>
-        <a class="ep-name" href="/"><img src="assets/logo-navy.svg" width="52" height="52" alt="">La Bonne Aventure</a>
-        <nav class="ep-nav" aria-label="Menu">
+      <header class="ls-bar" id="hero">
+        <a class="ls-nom" href="/"><img src="assets/logo-white.svg" width="38" height="44" alt="">La Bonne Aventure</a>
+        <button type="button" class="ls-menu" aria-expanded="false" aria-controls="ls-nav" data-i18n="ls.menu">Menu</button>
+        <nav class="ls-nav" id="ls-nav" aria-label="Menu">
           <a href="#logement" data-i18n="ep.nav.studio">Le studio</a>
           <a href="#alentours" data-i18n="ep.nav.city">La ville</a>
           <a href="#avis" data-i18n="ep.nav.reviews">Avis</a>
           <a href="mon-compte.html" data-i18n="nav.account">Mon espace</a>
-          <a class="ep-nav-book" href="#booking" data-i18n="ep.nav.book">Réserver</a>
+          <a class="ls-btn" href="#booking" data-i18n="ep.nav.book">Réserver</a>
         </nav>
       </header>
 
-      <section class="ep-hero">
-        <figure class="ep-polaroid hero-in">
-          <img src="assets/studio-1.jpg" data-saison-noel="assets/saisons/studio-noel.jpg" width="900" height="990" alt="Le coin nuit du studio, lit Queen">
-          <figcaption data-i18n="cap.night">Le coin nuit</figcaption>
-        </figure>
-        <div class="ep-hero-txt">
-          <div class="ep-kick hero-in" style="--hi:1" data-i18n="hero.kick">Maison d'hôtes · Aix-les-Bains</div>
-          <h1 class="hero-in" style="--hi:2"><span data-i18n="hero.h1.a">Un studio</span> <em data-i18n="hero.h1.b">au cœur d'Aix</em></h1>
-          <p class="hero-in" style="--hi:3" data-i18n="hero.p">Face au lac du Bourget, aux thermes et à la ville — un cocon ~25&nbsp;m² pour se sentir chez soi.</p>
-          <div class="ep-cta hero-in" style="--hi:4">
-            <a class="ep-btn" href="#booking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span data-i18n="hero.cta.book">Voir les disponibilités</span></a>
-            <span class="ep-price" data-i18n-html="ep.price">dès <b>54 €</b> / nuit</span>
+      <!-- Accueil : la chambre le soir, le titre est projeté sur le mur -->
+      <section class="salle accueil">
+        <div class="chambre "><img src="assets/seance/chambre-nuit-1200.webp" srcset="assets/seance/chambre-nuit-800.webp 800w, assets/seance/chambre-nuit-1200.webp 1200w" sizes="max(100vw,86vh)" width="1200" height="1600" fetchpriority="high" alt="La chambre du studio le soir, face au grand écran du vidéoprojecteur">
+          <div class="projo">
+            <h1><span data-i18n="hero.h1.a">Un studio</span> <em data-i18n="hero.h1.b">au cœur d'Aix</em></h1>
+            <p data-i18n="ls.place">Aix-les-Bains, Savoie</p>
+          </div>
+        </div>
+        <div class="ombre" aria-hidden="true"></div>
+        <div class="salle-txt">
+          <p data-i18n="ls.hero.p">25 m² refaits à neuf, un patio privé et un grand écran au pied du lit. Le lac est à 5 min en voiture.</p>
+          <div class="ls-resa">
+            <span class="ls-prix"><span data-i18n-html="ep.price">dès <b>54 €</b> / nuit</span><small data-i18n="ls.extra">ménage et taxe de séjour en plus</small></span>
+            <a class="ls-btn" href="#booking" data-i18n="hero.cta.book">Voir les disponibilités</a>
           </div>
         </div>
       </section>
 
+      <!-- La visite : une photo par pièce, ses équipements dessous -->
+      <section class="visite" id="logement">
+        <div class="vis-intro">
+          <h2 data-i18n-html="sec.logement.h2">Un studio <span class="it">entièrement rénové</span></h2>
+          <p data-i18n="sec.logement.pull">25 m² en plein hypercentre d'Aix-les-Bains, refait à neuf. Lit queen size, kitchenette complète, clim réversible, et un patio privé rien qu'à vous pour le café du matin. Commerces, restaurants et gare à pied — le lac du Bourget à 5 min en voiture.</p>
+        </div>
 
-      <div class="sec sec-logement body" id="logement">
-        <div class="section-head reveal" style="--i:0"><span class="no">I</span><span class="kicker" data-i18n="sec.logement.kicker">Le logement</span></div>
-        <h2 class="reveal" style="--i:0" data-i18n-html="sec.logement.h2">Un studio <span class="it">entièrement rénové</span></h2>
-        <p class="pull reveal" style="--i:0" data-i18n="sec.logement.pull">25 m² en plein hypercentre d'Aix-les-Bains, refait à neuf. Lit queen size, kitchenette complète, clim réversible, et un patio privé rien qu'à vous pour le café du matin. Commerces, restaurants et gare à pied — le lac du Bourget à 5 min en voiture.</p>
-
-        <ul class="facts facts-place reveal" style="--i:1">
-          <li><b>~25 m²</b> <span data-i18n="fact.m2">Hypercentre, à pied de tout</span></li>
-          <li><b>Lac du Bourget</b> <span data-i18n="fact.lake">À 5 min en voiture</span></li>
-        </ul>
-
-        <!-- Équipements -->
-        <div class="amenities reveal" style="--i:2">
-          <h3 class="amenities-title" data-i18n="sec.amenities.h3">Équipements</h3>
-
-          <div class="amen-group">
-            <h4 data-i18n="amen.g.room">Chambre et confort</h4>
-            <ul class="amenities-grid">
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 18V9M21 18v-5a3 3 0 00-3-3H3"/><path d="M3 18h18M7 10.5a2 2 0 114 0"/></svg></i><span data-i18n="amen.bed">Lit Queen, matelas neuf</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16v3.2H4zM4 12.2h16v3.2H4z"/><path d="M7 18h10"/></svg></i><span data-i18n="amen.linen">Linge de lit en coton, cintres</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16M4 9h16M4 13h16M6 17h12"/><path d="M12 5v8"/></svg></i><span data-i18n="amen.blinds">Stores occultants</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3M12 18v3M4.5 7.5l2 2M17.5 16.5l2 2M3 12h3M18 12h3M4.5 16.5l2-2M17.5 7.5l2-2"/><circle cx="12" cy="12" r="3.2"/></svg></i><span data-i18n="amen.ac">Clim et chauffage réversibles</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12.5a7 7 0 0114 0"/><path d="M8.2 12.5a3.8 3.8 0 017.6 0"/><circle cx="12" cy="16.5" r="1.1" fill="currentColor"/></svg></i><span data-i18n="amen.wifi">Wi-Fi fibre (38 Mbps)</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="10" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M10 11l2.2 1.4L14.5 11"/></svg></i><span data-i18n="amen.screen">Vidéoprojecteur grand écran, Free TV, Netflix, YouTube, Disney+ et Prime Video</span></li>
-            </ul>
+        <div class="piece p-vivre">
+          <div class="txt">
+            <a class="vis-ph detail" style="--lx:70%;--ly:-10%" href="assets/studio-3.jpg" data-lb="Cuisine équipée"><img src="assets/studio-3.jpg" srcset="assets/seance/studio-3-640.webp 640w, assets/seance/studio-3-1000.webp 1000w" sizes="(max-width:899px) 90vw, 27vw" width="1600" height="1200" alt="Cuisine équipée" loading="lazy" decoding="async"></a>
+            <h3 data-i18n="cap.live">Pièce à vivre</h3>
+            <p class="mot" data-i18n="ls.live">Posez vos sacs, le café est offert.</p>
+            <ul class="eq"><li><span data-i18n="amen.coffee">Cafetière Nespresso, café offert</span></li><li><span data-i18n="amen.kettle">Bouilloire</span></li><li><span data-i18n="amen.hob">Plaques à induction (2 feux)</span></li><li><span data-i18n="amen.micro">Micro-ondes</span></li><li><span data-i18n="amen.fridge">Réfrigérateur-congélateur</span></li><li><span data-i18n="amen.dishes">Vaisselle, verres et ustensiles</span></li></ul>
           </div>
+          <a class="vis-ph" style="--lx:66%;--ly:9%" href="assets/studio-2.jpg" data-lb="Pièce à vivre"><img src="assets/studio-2.jpg" srcset="assets/seance/studio-2-640.webp 640w, assets/seance/studio-2-1000.webp 1000w, assets/seance/studio-2-1600.webp 1600w" sizes="(max-width:899px) 100vw, 68vw" width="1600" height="1200" alt="Pièce à vivre et coin repas" loading="lazy" decoding="async"></a>
+        </div>
 
-          <div class="amen-group">
-            <h4 data-i18n="amen.g.kitchen">Cuisine</h4>
-            <ul class="amenities-grid">
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 12h12"/></svg></i><span data-i18n="amen.fridge">Réfrigérateur-congélateur</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8.5" cy="10" r="2.2"/><circle cx="15.5" cy="10" r="2.2"/><path d="M4 17h16"/></svg></i><span data-i18n="amen.hob">Plaques à induction (2 feux)</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h6M16.5 9v6"/></svg></i><span data-i18n="amen.micro">Micro-ondes</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 9h7v7a3.5 3.5 0 01-7 0V9z"/><path d="M15 11h2.2a2 2 0 010 4H15"/><path d="M10 6.5V9"/></svg></i><span data-i18n="amen.kettle">Bouilloire</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 9h11a3 3 0 010 6H8"/><path d="M7 19h7M8 15v4"/></svg></i><span data-i18n="amen.coffee">Cafetière Nespresso, café offert</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6"/></svg></i><span data-i18n="amen.dishes">Vaisselle, verres et ustensiles</span></li>
-            </ul>
-          </div>
-
-          <div class="amen-group">
-            <h4 data-i18n="amen.g.bath">Salle d'eau</h4>
-            <ul class="amenities-grid">
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 10a6 6 0 0112 0c0 4-2 6-2 9H8c0-3-2-5-2-9z"/><path d="M9 21h6"/></svg></i><span data-i18n="amen.shower">Douche</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 14c0-3 2-6 5-6s5 3 5 6"/><path d="M8 14h8v3a2 2 0 01-2 2h-4a2 2 0 01-2-2v-3zM12 8V4"/></svg></i><span data-i18n="amen.hairdryer">Sèche-cheveux</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="8" height="11" rx="2.5"/><path d="M10 8V6.2a2 2 0 014 0V8"/></svg></i><span data-i18n="amen.soap">Gel douche, shampoing et savon</span></li>
-            </ul>
-          </div>
-
-          <div class="amen-group">
-            <h4 data-i18n="amen.g.out">Extérieur et services</h4>
-            <ul class="amenities-grid">
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.2M12 18.8V21M4.2 12H6.4M17.6 12H19.8M6.2 6.2l1.6 1.6M16.2 16.2l1.6 1.6M17.8 6.2l-1.6 1.6M7.8 16.2l-1.6 1.6"/></svg></i><span data-i18n="amen.patio">Patio privé avec mobilier</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="15" r="3"/><path d="M10.5 13.2L19 5l2 2-8.2 8.2"/></svg></i><span data-i18n="amen.checkin">Arrivée autonome, 24 h/24</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6.5" cy="15" r="2.2"/><circle cx="15.5" cy="15" r="2.2"/><path d="M8.5 13.2C9.6 10.2 12 9 15 10.2M6.5 12.8V8.5M15.5 12.8l2-4"/></svg></i><span data-i18n="amen.pets">Animaux acceptés</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v6c0 4.2-2.8 7.2-7 9-4.2-1.8-7-4.8-7-9V6l7-3z"/><path d="M12 8v5"/></svg></i><span data-i18n="amen.smoke">Détecteur de fumée et de bruit</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="3.2"/><path d="M8 6.5h.01M11 6.5h.01"/></svg></i><span data-i18n="amen.laundry">Laverie automatique à proximité</span></li>
-              <li><i class="obj" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 15h16l-1.2-4.2A2 2 0 0016.9 9H7.1a2 2 0 00-1.9 1.8L4 15z"/><circle cx="7.5" cy="16.5" r="1.3"/><circle cx="16.5" cy="16.5" r="1.3"/></svg></i><span data-i18n="amen.parking">Parking payant à proximité</span></li>
-            </ul>
+        <div class="piece p-nuit">
+          <a class="vis-ph" style="--lx:71%;--ly:2%" href="assets/studio-1.jpg" data-lb="Le coin nuit"><img src="assets/studio-1.jpg" srcset="assets/seance/studio-1-640.webp 640w, assets/seance/studio-1-1000.webp 1000w, assets/seance/studio-1-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="Chambre — lit double en rotin, linge en coton" loading="lazy" decoding="async" data-saison-noel="assets/saisons/studio-noel.jpg"></a>
+          <div class="txt">
+            <div><h3 data-i18n="cap.night">Le coin nuit</h3><p class="mot" data-i18n="ls.night">Baissez les stores, la ville s'éteint.</p></div>
+            <ul class="eq"><li><span data-i18n="amen.bed">Lit Queen, matelas neuf</span></li><li><span data-i18n="amen.linen">Linge de lit en coton, cintres</span></li><li><span data-i18n="amen.blinds">Stores occultants</span></li><li><span data-i18n="amen.ac">Clim et chauffage réversibles</span></li><li><span data-i18n="amen.wifi">Wi-Fi fibre (38 Mbps)</span></li></ul>
           </div>
         </div>
 
-        <!-- Galerie du studio (s'affiche dès que des photos studio-*.jpg sont déposées) -->
-        <div data-gallery-section>
-          <div class="divider reveal" style="--i:0"><span class="lab" data-i18n="gallery.studio">Le studio en images</span><span class="ln"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 16l5-5 4 4 3-3 4 4"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></div>
-          <div class="gallery gallery-mosaic" data-gallery>
-            <a class="g-item g-lg reveal" style="--i:0" href="assets/studio-1.jpg" data-lb="Le coin nuit"><img src="assets/studio-1.jpg" alt="Chambre — lit double en rotin, linge en coton" loading="lazy"><span class="g-cap" data-i18n="cap.night">Le coin nuit</span></a>
-            <a class="g-item reveal" style="--i:1" href="assets/studio-2.jpg" data-lb="Pièce à vivre"><img src="assets/studio-2.jpg" alt="Pièce à vivre et coin repas" loading="lazy"><span class="g-cap" data-i18n="cap.live">Pièce à vivre</span></a>
-            <a class="g-item reveal" style="--i:2" href="assets/studio-3.jpg" data-lb="Cuisine équipée"><img src="assets/studio-3.jpg" alt="Cuisine équipée" loading="lazy"><span class="g-cap" data-i18n="cap.kitchen">Cuisine équipée</span></a>
-            <a class="g-item reveal" style="--i:3" href="assets/studio-4.jpg" data-lb="La cour"><img src="assets/studio-4.jpg" alt="La cour — terrasse privée avec salon de jardin" loading="lazy"><span class="g-cap" data-i18n="cap.yard">La cour</span></a>
-            <a class="g-item g-bottom reveal" style="--i:4" href="assets/studio-5.jpg" data-lb="Salle d'eau"><img src="assets/studio-5.jpg" alt="Salle d'eau" loading="lazy"><span class="g-cap" data-i18n="cap.bath">Salle d'eau</span></a>
-            <a class="g-item g-tall reveal" style="--i:5" href="assets/studio-6.jpg" data-lb="Espace cinéma"><img src="assets/studio-6.jpg" alt="Espace cinéma — vidéoprojecteur grand écran face au lit" loading="lazy"><span class="g-cap" data-i18n="cap.cinema">Espace cinéma</span></a>
-          </div>
+        <div class="piece p-eau">
+          <a class="vis-ph" style="--lx:36%;--ly:2%" href="assets/studio-5.jpg" data-lb="Salle d'eau"><img src="assets/studio-5.jpg" srcset="assets/seance/studio-5-640.webp 640w, assets/seance/studio-5-1000.webp 1000w" sizes="(max-width:759px) 75vw, 430px" width="1200" height="1600" alt="Salle d'eau" loading="lazy" decoding="async"></a>
+          <div class="txt"><h3 data-i18n="cap.bath">Salle d'eau</h3><ul class="eq"><li><span data-i18n="amen.shower">Douche</span></li><li><span data-i18n="amen.hairdryer">Sèche-cheveux</span></li><li><span data-i18n="amen.soap">Gel douche, shampoing et savon</span></li></ul></div>
         </div>
 
-        <div class="why reveal" style="--i:2">
-          <div class="frond" aria-hidden="true"><svg viewBox="0 0 120 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M60 198 C60 150 58 95 64 8"/><path d="M61 165 C40 158 28 150 20 132"/><path d="M62 150 C84 144 96 136 104 118"/><path d="M60 132 C40 126 30 118 24 100"/><path d="M62 116 C82 110 92 102 98 86"/><path d="M61 98 C43 92 34 84 30 70"/></svg></div>
-          <h3 data-i18n-html="why.h3">Pourquoi réserver <span class="it">en direct</span> ?</h3>
-          <p data-i18n="why.p">En réservant ici, vous payez moins qu’une plateforme — et chaque nuit compte pour votre fidélité : débloquez une réduction sur un prochain séjour.</p>
-          <ul class="pts">
-            <li class="why-loyalty"><b data-i18n="why.loyalty.label">Fidélité</b> <span data-i18n="why.loyalty">−10&nbsp;% offerts après vos nuits en direct</span></li>
-            <li><b>0&nbsp;%</b> <span data-i18n="why.fees">frais de plateforme</span></li>
-            <li><b data-i18n="why.direct.label">Direct</b> <span data-i18n="why.direct">avec l'hôte</span></li>
-            <li><b data-i18n="why.flex.label">Flexible</b> <span data-i18n="why.flex">sur mesure</span></li>
-          </ul>
-          <p class="why-cta"><a href="mon-compte.html" data-i18n="why.loyalty.cta">Voir mon espace fidélité →</a></p>
+        <div class="piece p-cour">
+          <a class="vis-ph" style="--lx:50%;--ly:-30%" href="assets/studio-4.jpg" data-lb="La cour"><img src="assets/studio-4.jpg" srcset="assets/seance/studio-4-640.webp 640w, assets/seance/studio-4-1000.webp 1000w, assets/studio-4.jpg 1500w" sizes="(max-width:759px) 100vw, 90vw" width="1500" height="1125" alt="La cour — terrasse privée avec salon de jardin" loading="lazy" decoding="async"></a>
+          <div class="txt"><h3 data-i18n="cap.yard">La cour</h3><p class="mot" data-i18n="ls.yard">Le café du matin se prend dehors.</p><ul class="eq"><li><span data-i18n="amen.patio">Patio privé avec mobilier</span></li></ul></div>
         </div>
-      </div>
+
+        <div class="savoir"><h3 data-i18n="ls.know">Bon à savoir</h3><ul class="eq"><li><span data-i18n="amen.checkin">Arrivée autonome, 24 h/24</span></li><li><span data-i18n="amen.pets">Animaux acceptés</span></li><li><span data-i18n="amen.parking">Parking payant à proximité</span></li><li><span data-i18n="amen.laundry">Laverie automatique à proximité</span></li><li><span data-i18n="amen.smoke">Détecteur de fumée et de bruit</span></li></ul></div>
+      </section>
+
+      <!-- Le moment fort : on avance vers l'écran et on arrive au lac -->
+      <section class="seance">
+        <div class="salle">
+          <div class="cadre">
+            <div class="chambre chambre-2"><img src="assets/seance/chambre-nuit-1200.webp" srcset="assets/seance/chambre-nuit-800.webp 800w, assets/seance/chambre-nuit-1200.webp 1200w" sizes="max(100vw,86vh)" width="1200" height="1600" loading="lazy" alt=""></div>
+            <div class="ombre s-ici" aria-hidden="true"></div>
+            <div class="s-mot s-ici">
+              <h2 data-i18n="ls.tonight">Ce soir, la séance est à vous.</h2>
+              <p data-i18n="amen.screen">Vidéoprojecteur grand écran, Free TV, Netflix, YouTube, Disney+ et Prime Video</p>
+            </div>
+          </div>
+          <div class="s-lac"><img src="assets/seance/lac-1160.webp" width="1160" height="725" alt="Abbaye d’Hautecombe sur le lac du Bourget" loading="lazy" decoding="async"></div>
+          <div class="s-bas" aria-hidden="true"></div>
+          <div class="s-mot s-fin">
+            <h2 data-i18n="ls.tomorrow">Demain, le lac.</h2>
+            <p data-i18n="cap.hautecombe">Abbaye d’Hautecombe</p>
+          </div>
+        </div>
+      </section>
 
       <!-- Aux alentours — bandeau immersif -->
       <div class="sec sec-aix" id="alentours" data-gallery-section>
@@ -376,6 +336,21 @@
         </div>
       </div>
 
+      <div class="sec sec-logement sec-direct body">
+        <div class="why reveal" style="--i:2">
+          <div class="frond" aria-hidden="true"><svg viewBox="0 0 120 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M60 198 C60 150 58 95 64 8"/><path d="M61 165 C40 158 28 150 20 132"/><path d="M62 150 C84 144 96 136 104 118"/><path d="M60 132 C40 126 30 118 24 100"/><path d="M62 116 C82 110 92 102 98 86"/><path d="M61 98 C43 92 34 84 30 70"/></svg></div>
+          <h3 data-i18n-html="why.h3">Pourquoi réserver <span class="it">en direct</span> ?</h3>
+          <p data-i18n="why.p">En réservant ici, vous payez moins qu’une plateforme — et chaque nuit compte pour votre fidélité : débloquez une réduction sur un prochain séjour.</p>
+          <ul class="pts">
+            <li class="why-loyalty"><b data-i18n="why.loyalty.label">Fidélité</b> <span data-i18n="why.loyalty">−10&nbsp;% offerts après vos nuits en direct</span></li>
+            <li><b>0&nbsp;%</b> <span data-i18n="why.fees">frais de plateforme</span></li>
+            <li><b data-i18n="why.direct.label">Direct</b> <span data-i18n="why.direct">avec l'hôte</span></li>
+            <li><b data-i18n="why.flex.label">Flexible</b> <span data-i18n="why.flex">sur mesure</span></li>
+          </ul>
+          <p class="why-cta"><a href="mon-compte.html" data-i18n="why.loyalty.cta">Voir mon espace fidélité →</a></p>
+        </div>
+      </div>
+
       <div class="sec sec-book body" id="booking">
         <div class="sec-book-head reveal" style="--i:0">
           <div class="section-head"><span class="no">IV</span><span class="kicker" data-i18n="sec.book.kicker">Disponibilités &amp; réservation</span></div>
@@ -410,9 +385,13 @@
 
 </div>
 
-<script src="assets/i18n.js?v=17"></script>
+<div class="ls-colle cache"><span class="ls-prix" data-i18n-html="ep.price">dès <b>54 €</b> / nuit</span><a class="ls-btn" href="#booking" data-i18n="ep.nav.book">Réserver</a></div>
+<noscript><style>.ls-colle.cache{transform:none!important;visibility:visible!important}.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+
+<script src="assets/i18n.js?v=18"></script>
+<script src="assets/seance.js?v=1"></script>
 <script src="assets/reveal.js" defer></script>
-<script src="assets/gallery.js?v=5" defer></script>
+<script src="assets/gallery.js?v=6" defer></script>
 <script src="assets/reviews.js?v=2" defer></script>
 <script src="assets/booking.js?v=15" defer></script>
 </body>
