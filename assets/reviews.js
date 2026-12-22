@@ -35,6 +35,7 @@
   function buildDots() {
     if (!dotsWrap) return;
     dotsWrap.innerHTML = '';
+    if (root.hasAttribute('data-un')) { compter(); return; }
     var pages = maxIndex() + 1;
     if (pages <= 1) {
       dotsWrap.hidden = true;
@@ -57,8 +58,15 @@
     }
   }
 
+  function compter() { if (dotsWrap) dotsWrap.textContent = (index + 1) + ' / ' + n; }
+
   function syncDots() {
     if (!dotsWrap) return;
+    if (root.hasAttribute('data-un')) {
+      compter();
+      viewport.style.height = track.children[index].offsetHeight + 'px'; // un avis court ne laisse pas de vide
+      return;
+    }
     var dots = dotsWrap.querySelectorAll('.reviews-dot');
     for (var i = 0; i < dots.length; i++) {
       var on = i === index;

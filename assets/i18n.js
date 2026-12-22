@@ -400,17 +400,17 @@
       ur: "پالتو جانوروں کی اجازت"
     },
     'amen.parking': {
-      fr: "Parking collectif gratuit de la résidence",
-      en: "Free shared residents' parking",
-      es: "Aparcamiento comunitario gratuito de la residencia",
-      de: "Kostenloser Gemeinschaftsparkplatz der Residenz",
-      zh: "住宅楼免费公共停车位",
-      hi: "इमारत की साझा मुफ़्त पार्किंग",
-      ar: "موقف مشترك مجاني في المبنى",
-      bn: "ভবনের যৌথ বিনামূল্যের পার্কিং",
-      pt: "Estacionamento coletivo gratuito da residência",
-      ru: "Бесплатная общая парковка дома",
-      ur: "عمارت کی مشترکہ مفت پارکنگ"
+      fr: "Parking collectif gratuit, juste devant",
+      en: "Free shared parking right outside",
+      es: "Aparcamiento comunitario gratuito, justo delante",
+      de: "Kostenloser Gemeinschaftsparkplatz direkt vor dem Haus",
+      zh: "门前免费公共停车位",
+      hi: "ठीक सामने मुफ़्त साझा पार्किंग",
+      ar: "موقف مشترك مجاني أمام المبنى مباشرة",
+      bn: "ঠিক সামনে বিনামূল্যের যৌথ পার্কিং",
+      pt: "Estacionamento coletivo gratuito, mesmo em frente",
+      ru: "Бесплатная общая парковка прямо перед домом",
+      ur: "بالکل سامنے مفت مشترکہ پارکنگ"
     },
     'amen.smoke': {
       fr: "Détecteur de fumée et de bruit",
@@ -1705,17 +1705,17 @@
       ur: "بک کریں"
     },
     'ep.price': {
-      fr: "dès <b>54 €</b> / nuit",
-      en: "from <b>€54</b> / night",
-      es: "desde <b>54 €</b> / noche",
-      de: "ab <b>54 €</b> / Nacht",
-      zh: "<b>54 €</b> 起 / 晚",
-      hi: "<b>54 €</b> से / रात",
-      ar: "ابتداءً من <b>54 €</b> / الليلة",
-      bn: "<b>54 €</b> থেকে / রাত",
-      pt: "a partir de <b>54 €</b> / noite",
-      ru: "от <b>54 €</b> / ночь",
-      ur: "<b>54 €</b> سے / رات"
+      fr: "dès <b>58 €</b> / nuit",
+      en: "from <b>€58</b> / night",
+      es: "desde <b>58 €</b> / noche",
+      de: "ab <b>58 €</b> / Nacht",
+      zh: "<b>58 €</b> 起 / 晚",
+      hi: "<b>58 €</b> से / रात",
+      ar: "ابتداءً من <b>58 €</b> / الليلة",
+      bn: "<b>58 €</b> থেকে / রাত",
+      pt: "a partir de <b>58 €</b> / noite",
+      ru: "от <b>58 €</b> / ночь",
+      ur: "<b>58 €</b> سے / رات"
     },
     'ep.carnet': {
       fr: "Carnet de voyage",

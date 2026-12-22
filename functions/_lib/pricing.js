@@ -16,7 +16,7 @@ export function defaults(env = {}) {
     currency: env.CURRENCY || 'eur',
     // Tarifs par durée (ménage inclus). La semaine et la cure sont exprimées en TOTAL
     // (prix pour la durée de référence) → on obtient des totaux ronds exacts aux seuils.
-    nightly_cents: int('NIGHTLY_CENTS', 5400),    // 1–5 nuits : 54 €/nuit (≈ 64 € Airbnb −15,5 %)
+    nightly_cents: int('NIGHTLY_CENTS', 5800),    // 1–5 nuits : 58 €/nuit (moyenne du calendrier Airbnb hors saison)
     week_total_cents: int('WEEK_TOTAL_CENTS', 30000),  // ≥ 7 nuits : 300 € la semaine
     cure_total_cents: int('CURE_TOTAL_CENTS', 75000),  // ≥ 21 nuits : 750 € la cure
     cleaning_cents: int('CLEANING_CENTS', 0),     // ménage inclus
@@ -44,9 +44,19 @@ async function migrateFixedPrice(env) {
     await env.CACHE.put('seed:fixed54', '1');
   } catch (e) { /* non bloquant */ }
 }
+// Une seule fois (déc. 2026) : 54 → 58 €. Le voyageur Airbnb paie le prix du calendrier + 18 % :
+// 58 € reste sous Airbnb toute l'année. Un prix changé à la main dans l'admin n'est pas écrasé.
+async function migratePrice58(env) {
+  try {
+    if (!env.CACHE || (await env.CACHE.get('seed:fixed58'))) return;
+    await env.DB.prepare(`UPDATE settings SET nightly_cents = 5800 WHERE id = 1 AND nightly_cents = 5400`).run();
+    await env.CACHE.put('seed:fixed58', '1');
+  } catch (e) { /* non bloquant */ }
+}
 
 export async function loadSettings(env) {
   await migrateFixedPrice(env);
+  await migratePrice58(env);
   const d = defaults(env);
   try {
     const row = await env.DB.prepare(`SELECT * FROM settings WHERE id = 1`).first();

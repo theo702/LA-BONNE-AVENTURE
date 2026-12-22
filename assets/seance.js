@@ -128,8 +128,8 @@
   /* ---- 5. Comparaison Airbnb / direct : le prix d'ici est redemandé au site ---- */
   function comparer() {
     var c = $('.cmp'); if (!c) return;
-    var du = c.getAttribute('data-du'), airbnb = +c.getAttribute('data-airbnb'), ici = 22100;
-    if (new Date().toISOString().slice(0, 10) >= du) { c.hidden = true; return; } // exemple périmé
+    var du = c.getAttribute('data-du'), airbnb = +c.getAttribute('data-airbnb'), ici = 23400;
+    if (new Date().toISOString().slice(0, 10) >= c.getAttribute('data-fin')) { c.hidden = true; return; } // les prix Airbnb changent le 30/12 : l'exemple s'efface
     function euros(v) { return Math.round(v / 100) + ' €'; }
     function ecrire() {
       var i18n = window.LBA_I18N;

@@ -43,7 +43,7 @@
  "checkinTime": "16:00",
  "checkoutTime": "10:00",
  "petsAllowed": true,
- "priceRange": "À partir de 54 € la nuit",
+ "priceRange": "À partir de 58 € la nuit",
  "knowsLanguage": [
   "fr",
   "en"
@@ -153,7 +153,7 @@
 <link rel="stylesheet" href="assets/booking.css?v=10">
 <link rel="stylesheet" href="assets/epoque.css?v=1">
 <link rel="stylesheet" href="assets/saisons.css?v=1">
-<link rel="stylesheet" href="assets/seance.css?v=3">
+<link rel="stylesheet" href="assets/seance.css?v=4">
 <script src="assets/saisons.js?v=2"></script>
 </head>
 <body class="page-doc page-home theme-epoque theme-seance">
@@ -187,7 +187,7 @@
         <div class="salle-txt">
           <p data-i18n="ls.hero.p">25 m² refaits à neuf, un patio privé et un grand écran au pied du lit. Le lac est à 5 min en voiture.</p>
           <div class="ls-resa">
-            <span class="ls-prix"><span data-i18n-html="ep.price">dès <b>54 €</b> / nuit</span><small data-i18n="ls.extra">ménage et taxe de séjour en plus</small></span>
+            <span class="ls-prix"><span data-i18n-html="ep.price">dès <b>58 €</b> / nuit</span><small data-i18n="ls.extra">ménage et taxe de séjour en plus</small></span>
             <a class="ls-btn" href="#booking" data-i18n="hero.cta.book">Voir les disponibilités</a>
           </div>
         </div>
@@ -228,7 +228,7 @@
           <div class="txt"><h3 data-i18n="cap.yard">La cour</h3><p class="mot" data-i18n="ls.yard">Le café du matin se prend dehors.</p><ul class="eq"><li><span data-i18n="amen.patio">Patio privé avec mobilier</span></li></ul></div>
         </div>
 
-        <div class="savoir"><h3 data-i18n="ls.know">Bon à savoir</h3><ul class="eq"><li><span data-i18n="amen.checkin">Arrivée autonome, 24 h/24</span></li><li><span data-i18n="amen.pets">Animaux acceptés</span></li><li><span data-i18n="amen.parking">Parking collectif gratuit de la résidence</span></li><li><span data-i18n="amen.laundry">Laverie automatique à proximité</span></li><li><span data-i18n="amen.smoke">Détecteur de fumée et de bruit</span></li></ul></div>
+        <div class="savoir"><h3 data-i18n="ls.know">Bon à savoir</h3><ul class="eq"><li><span data-i18n="amen.checkin">Arrivée autonome, 24 h/24</span></li><li><span data-i18n="amen.pets">Animaux acceptés</span></li><li><span data-i18n="amen.parking">Parking collectif gratuit, juste devant</span></li><li><span data-i18n="amen.laundry">Laverie automatique à proximité</span></li><li><span data-i18n="amen.smoke">Détecteur de fumée et de bruit</span></li></ul></div>
       </section>
 
       <!-- Le moment fort : on avance vers l'écran et on arrive au lac -->
@@ -270,40 +270,111 @@
       <!-- Avis : un seul à la fois, en grand (textes inchangés) -->
       <section class="avis" id="avis">
         <h2 data-i18n-html="sec.avis.h2">Ils ont <span class="it">adoré</span></h2>
+        <p class="avis-note"><span data-i18n-html="ls.note"><b>4,75 / 5</b> sur Airbnb, 20 commentaires</span></p>
         <div class="reviews-carousel" data-reviews data-un aria-roledescription="carrousel" aria-label="Avis des voyageurs" data-i18n-aria="sec.avis.carousel">
           <div class="reviews-viewport">
-            <div class="reviews-track">
-                <figure class="review">
-                  <span class="quote-mark" aria-hidden="true">“</span>
-                  <div class="rev-stars" aria-label="5 étoiles sur 5">★★★★★</div>
-                  <blockquote>Très beau studio, bien entretenu et bien placé. Une très bonne réactivité dans nos échanges. Je recommande !</blockquote>
-                  <figcaption><b>Lucile</b><span>août 2026</span></figcaption>
-                </figure>
-                <figure class="review">
-                  <span class="quote-mark" aria-hidden="true">“</span>
-                  <div class="rev-stars" aria-label="5 étoiles sur 5">★★★★★</div>
-                  <blockquote>Logement excellent, très propre et très bien placé. Théo est un hôte très communiquant, je recommande !</blockquote>
-                  <figcaption><b>Loïs</b><span>août 2026</span></figcaption>
-                </figure>
-                <figure class="review">
-                  <span class="quote-mark" aria-hidden="true">“</span>
-                  <div class="rev-stars" aria-label="5 étoiles sur 5">★★★★★</div>
-                  <blockquote>Merci beaucoup pour ce séjour, l’emplacement est parfait et l’appartement agréable !</blockquote>
-                  <figcaption><b>Marie</b><span>juillet 2026</span></figcaption>
-                </figure>
-                <figure class="review">
-                  <span class="quote-mark" aria-hidden="true">“</span>
-                  <div class="rev-stars" aria-label="5 étoiles sur 5">★★★★★</div>
-                  <blockquote>Super logement en plein centre d’Aix-les-Bains, rapport qualité-prix imbattable. Je recommande.</blockquote>
-                  <figcaption><b>Lisa</b><span>juillet 2026</span></figcaption>
-                </figure>
-                <figure class="review">
-                  <span class="quote-mark" aria-hidden="true">“</span>
-                  <div class="rev-stars" aria-label="5 étoiles sur 5">★★★★★</div>
-                  <blockquote>Bel appartement, bien équipé.</blockquote>
-                  <figcaption><b>Roselyne</b><span>juillet 2026</span></figcaption>
-                </figure>
-              </div>
+            <div class="reviews-track"><!-- avis Airbnb, mot pour mot, relevés le 22/12/2026 -->
+              <figure class="review">
+                <div class="rev-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+                <blockquote lang="fr">Jolie studio en centre ville agréable et propre. Je recommande et je reviendrai.</blockquote>
+                <figcaption><b>Kaiss</b><span>décembre 2026</span></figcaption>
+              </figure>
+              <figure class="review moyen">
+                <div class="rev-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+                <blockquote lang="fr">La belle aventure est un excellent compromis entre hébergement et quiétude. Situé en hyper centre d Aix les bains, ce logement est très bien placé. Literie excellente comme le reste de l appartement. Je recommande vivement</blockquote>
+                <figcaption><b>Jérôme</b><span>novembre 2026</span></figcaption>
+              </figure>
+              <figure class="review moyen">
+                <div class="rev-stars" role="img" aria-label="4 étoiles sur 5">★★★★☆</div>
+                <blockquote lang="fr">Ce logement en plein centre ville est très pratique et très propre. L'hôte est très réactif, les consignes sont claires. Le séjour a été agréable. Merci</blockquote>
+                <figcaption><b>Nicolas</b><span>octobre 2026</span></figcaption>
+              </figure>
+              <figure class="review">
+                <div class="rev-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+                <blockquote lang="fr">Super logement bien situé je recommande !!</blockquote>
+                <figcaption><b>Aissatou</b><span>novembre 2026</span></figcaption>
+              </figure>
+              <figure class="review">
+                <div class="rev-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+                <blockquote lang="fr">Logement parfait pour notre déplacement professionnel. Merci pour votre accueil.</blockquote>
+                <figcaption><b>Entreprise DEROUX DAUPHIN</b><span>octobre 2026</span></figcaption>
+              </figure>
+              <figure class="review">
+                <div class="rev-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+                <blockquote lang="fr">Théo est très sympa. Appar très propre et bien placé en centre ville.</blockquote>
+                <figcaption><b>Patricia</b><span>septembre 2026</span></figcaption>
+              </figure>
+              <figure class="review moyen">
+                <div class="rev-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+                <blockquote lang="fr">Très bon séjour au air bnb. Celui ci convient parfaitement aux photos et à la description. Petit plus pour le rétroprojecteur qui n’est pas cité mais qui est top 👌🏼<br>Le logement est très bien entrenu et équipé. Je recommande !</blockquote>
+                <figcaption><b>Cecilia</b><span>septembre 2026</span></figcaption>
+              </figure>
+              <figure class="review moyen">
+                <div class="rev-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+                <blockquote lang="fr">Une très bonne description du lieu et de sa situation géographique. Nous n’avons pas l’occasion de rencontrer Théo, mais tout avait été bien préparé en amont. Je recommande.</blockquote>
+                <figcaption><b>Jocelyne</b><span>septembre 2026</span></figcaption>
+              </figure>
+              <figure class="review">
+                <div class="rev-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+                <blockquote lang="fr">Hôte accueillant, les instructions d'arrivée et de départ sont très claires. Le logement était très agréable et bien situé.</blockquote>
+                <figcaption><b>Florian</b><span>septembre 2026</span></figcaption>
+              </figure>
+              <figure class="review long">
+                <div class="rev-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+                <blockquote lang="fr">Nous avons passé un très bon séjour dans cet appartement ! Il est idéalement situé, en plein centre, avec les thermes accessibles en seulement 10 minutes à pied. C’est vraiment très pratique pour profiter de la ville sans avoir besoin de prendre la voiture.<br>L’appartement était très agréable et nous avons été ravis de notre séjour. Le seul petit bémol concerne l’isolation avec les voisins du dessus, que l’on peut parfois entendre. Mais ce n’est absolument pas de la faute des propriétaires et cela n’a pas gâché notre séjour.<br>Nous recommandons sans hésiter ce logement et reviendrons avec plaisir !</blockquote>
+                <figcaption><b>Clementine</b><span>août 2026</span></figcaption>
+              </figure>
+              <figure class="review">
+                <div class="rev-stars" role="img" aria-label="4 étoiles sur 5">★★★★☆</div>
+                <blockquote lang="fr">Logement propre, très bon emplacement, on peut faire pas mal de choses à pied .</blockquote>
+                <figcaption><b>Fabiana</b><span>août 2026</span></figcaption>
+              </figure>
+              <figure class="review moyen">
+                <div class="rev-stars" role="img" aria-label="4 étoiles sur 5">★★★★☆</div>
+                <blockquote lang="fr">Logement paisible en plein centre ville, très bon rapport qualité prix, il manquer juste qu’elle que ustensiles pour la cuisine, autrement ravis d’avoir passé le séjour dans cette appartement.</blockquote>
+                <figcaption><b>Martin</b><span>août 2026</span></figcaption>
+              </figure>
+              <figure class="review">
+                <div class="rev-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+                <blockquote lang="fr">Conforme à la description !</blockquote>
+                <figcaption><b>Hugo</b><span>août 2026</span></figcaption>
+              </figure>
+              <figure class="review">
+                <div class="rev-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+                <blockquote lang="fr">Très beau studio, bien entretenu et bien placé.<br>Une très bonne réactivité dans nos échanges.<br>Je recommande !</blockquote>
+                <figcaption><b>Lucile</b><span>août 2026</span></figcaption>
+              </figure>
+              <figure class="review">
+                <div class="rev-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+                <blockquote lang="fr">Logement excellent très propre et très bien placé. Théo est un hôte très communiquant je recommande 👍🏻</blockquote>
+                <figcaption><b>Loïs</b><span>août 2026</span></figcaption>
+              </figure>
+              <figure class="review">
+                <div class="rev-stars" role="img" aria-label="4 étoiles sur 5">★★★★☆</div>
+                <blockquote lang="fr">Super logement bien situé et simple d'accès.</blockquote>
+                <figcaption><b>Nausicaa</b><span>juillet 2026</span></figcaption>
+              </figure>
+              <figure class="review">
+                <div class="rev-stars" role="img" aria-label="4 étoiles sur 5">★★★★☆</div>
+                <blockquote lang="fr">un joli studio en plein centre ville</blockquote>
+                <figcaption><b>Pascal</b><span>juillet 2026</span></figcaption>
+              </figure>
+              <figure class="review">
+                <div class="rev-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+                <blockquote lang="fr">Merci beaucoup pour ce séjour, l’emplacement est parfait et l’appartement agréable !</blockquote>
+                <figcaption><b>Marie</b><span>juillet 2026</span></figcaption>
+              </figure>
+              <figure class="review">
+                <div class="rev-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+                <blockquote lang="fr">Super logement en plein centre d’Aix-les-bains, rapport qualité prix imbattable. Je recommande.</blockquote>
+                <figcaption><b>Lisa</b><span>juillet 2026</span></figcaption>
+              </figure>
+              <figure class="review">
+                <div class="rev-stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+                <blockquote lang="fr">Bel appartement,  bien équipé.</blockquote>
+                <figcaption><b>Roselyne</b><span>juillet 2026</span></figcaption>
+              </figure>
+            </div>
           </div>
           <div class="reviews-controls">
             <button type="button" class="reviews-prev" aria-label="Avis précédent" data-i18n-aria="sec.avis.prev">‹</button>
@@ -311,7 +382,6 @@
             <button type="button" class="reviews-next" aria-label="Avis suivant" data-i18n-aria="sec.avis.next">›</button>
           </div>
         </div>
-        <p class="avis-note"><span data-i18n-html="ls.note"><b>4,75 / 5</b> sur Airbnb, 20 commentaires</span></p>
         <p class="avis-note"><a class="avis-google" href="https://g.page/r/CRRMJmt3MQ5bEAE/review" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84C6.71 7.3 9.14 5.38 12 5.38z"/></svg>
               <span data-i18n="sec.avis.google">Laisser un avis Google</span>
@@ -322,11 +392,11 @@
       <section class="direct">
         <h2 data-i18n-html="why.h3">Pourquoi réserver <span class="it">en direct</span> ?</h2>
         <div class="direct-corps">
-          <div class="cmp" data-du="2027-02-02" data-au="2027-02-05" data-airbnb="30300">
+          <div class="cmp" data-du="2027-02-02" data-au="2027-02-05" data-fin="2026-12-30" data-airbnb="30200">
             <p class="cmp-t" data-i18n="ls.cmp.trip">3 nuits à deux, du 2 au 5 février 2027</p>
-            <p class="cmp-l"><span>Airbnb</span><i style="--p:100%"></i><b>303 €</b></p>
-            <p class="cmp-l ici"><span data-i18n="ls.cmp.here">Ici, en direct</span><i style="--p:73%"></i><b class="cmp-prix">221 €</b></p>
-            <p class="cmp-e">82 € de moins</p>
+            <p class="cmp-l"><span>Airbnb</span><i style="--p:100%"></i><b>302 €</b></p>
+            <p class="cmp-l ici"><span data-i18n="ls.cmp.here">Ici, en direct</span><i style="--p:77%"></i><b class="cmp-prix">234 €</b></p>
+            <p class="cmp-e">68 € de moins</p>
             <p class="cmp-n" data-i18n="ls.cmp.note">Prix totaux relevés le 22 décembre 2026, ménage compris. L'écart change selon les dates.</p>
           </div>
           <ul class="atouts">
@@ -365,13 +435,13 @@
 
 </div>
 
-<div class="ls-colle cache"><span class="ls-prix" data-i18n-html="ep.price">dès <b>54 €</b> / nuit</span><a class="ls-btn" href="#booking" data-i18n="ep.nav.book">Réserver</a></div>
+<div class="ls-colle cache"><span class="ls-prix" data-i18n-html="ep.price">dès <b>58 €</b> / nuit</span><a class="ls-btn" href="#booking" data-i18n="ep.nav.book">Réserver</a></div>
 <noscript><style>.ls-colle.cache{transform:none!important;visibility:visible!important}</style></noscript>
 
-<script src="assets/i18n.js?v=19"></script>
-<script src="assets/seance.js?v=2"></script>
+<script src="assets/i18n.js?v=20"></script>
+<script src="assets/seance.js?v=3"></script>
 <script src="assets/gallery.js?v=6" defer></script>
-<script src="assets/reviews.js?v=3" defer></script>
+<script src="assets/reviews.js?v=4" defer></script>
 <script src="assets/booking.js?v=16" defer></script>
 </body>
 </html>
