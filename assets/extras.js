@@ -218,7 +218,7 @@
     var compare = packCompareCents(items, x);
     var node = el('<div class="shop-item reveal in' + (featured ? ' shop-item-pack' : (isCure(x) ? ' shop-item-cure' : '')) + '" style="--i:' + (i + 1) + '">' +
       badgeHtml(x, compare) +
-      (featured ? '<p class="shop-pack-kicker">Les deux pour le prix d\u2019un</p>' : '') +
+      (featured ? '<p class="shop-pack-kicker">Les deux ensemble</p>' : '') +
       '<div class="shop-top"><div class="' + iconClass(x) + '">' + iconFor(x) + '</div><div>' +
       '<h3>' + esc(x.title) + '</h3>' +
       '<p class="desc">' + esc(x.description || '') + '</p>' +
@@ -277,7 +277,7 @@
     var key = 'lba_promo_seen_' + promo.id;
     try { if (sessionStorage.getItem(key)) return; } catch (e) {}
     var hint = promo.kind === 'pack_flex'
-      ? 'Les deux pour le prix d’un · ' + euros(promo.pack_price_cents, CUR)
+      ? 'Les deux ensemble · ' + euros(promo.pack_price_cents, CUR)
       : (promo.percent ? ('−' + Math.round(promo.percent) + ' %') : '');
     var node = el('<div class="bw-modal lba-promo-modal"><div class="bw-modal-card lba-promo-card">' +
       '<button class="bw-modal-x" aria-label="Fermer">&times;</button>' +
