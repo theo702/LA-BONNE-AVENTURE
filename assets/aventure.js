@@ -10,11 +10,12 @@
   function entre(v, a, b) { v = borne((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
 
   /* ---- Dessins ---- */
-  $$('.ds').forEach(function (d) {
+  function poser(d) {
     var x = (window.LBA_DESSINS || {})[d.getAttribute('data-d')]; if (!x) return;
     d.innerHTML = '<svg viewBox="' + x[0] + '" focusable="false">' + x[1] + '</svg>';
     $$('.trait', d).forEach(function (t, i) { t.style.setProperty('--n', i); });
-  });
+  }
+  $$('.ds').forEach(poser);
 
   /* ---- Phrase : chaque mot s'encre au passage ---- */
   var mots = [], P = $('.mots');
@@ -31,14 +32,28 @@
     });
   }
   decouper();
+  // autre langue : la phrase est réécrite avec ses dessins, puis redécoupée
+  var langue = 'fr';
+  function traduire() {
+    var I = window.LBA_I18N; if (!P || !I || I.lang === langue) return; langue = I.lang;
+    var v = {}; ['lit', 'lampe', 'cafe', 'bateau'].forEach(function (d) { v[d] = '<span class="ds" data-d="' + d + '" aria-hidden="true"></span>'; });
+    P.innerHTML = I.t('av.phrase', v); mots = []; $$('.ds', P).forEach(poser); decouper();
+    if (calme.matches) $$('.ds', P).forEach(function (d) { d.classList.add('on'); });
+  }
+  function dire(k, fr) { var I = window.LBA_I18N; return I ? I.t(k) : fr; }
 
   /* ---- Mesures (hors défilement, pour ne jamais faire ramer) ---- */
   var ouv = $('.ouv'), fixe = $('.ouv-fixe'), cine = $('.cine'), cf = $('.cine-fixe'), bal = $('.balade'), ch = $('.chemin'), trace = $('.chemin path');
   var gl = $$('[data-glisse]'), ph = $$('.ph1 img'), salles = $$('.salle'), tons = $$('[data-ton]'), M = {}, W, H;
+  // hors français, la taille des mots géants se cale sur leur largeur réelle
+  var rg = document.createRange();
+  function em(e) { rg.selectNodeContents(e); return rg.getBoundingClientRect().width / parseFloat(getComputedStyle(e).fontSize); }
+  function ajuster() { $$('.salle .geant').forEach(function (e) { e.style.setProperty('--k', Math.max(3.4, em(e) + .03).toFixed(2)); }); var f = $('.fin .geant'); f.style.setProperty('--k', Math.max(3.6, em(f) + .04).toFixed(2)); }
   function haut(e) { var y = 0; while (e) { y += e.offsetTop; e = e.offsetParent; } return y; }
   function mesurer() {
     W = innerWidth; H = fixe ? fixe.offsetHeight : innerHeight;
     salles.forEach(function (s) { s.style.position = 'relative'; s.style.top = '0'; });
+    if (window.LBA_I18N && LBA_I18N.lang !== 'fr') ajuster();
     M.ouv = [haut(ouv), ouv.offsetHeight]; M.cine = [haut(cine), cine.offsetHeight]; M.bal = [haut(bal), bal.offsetHeight]; var rs = $('#booking'); M.resa = rs && [haut(rs), rs.offsetHeight];
     M.gl = gl.map(function (e) { return [haut(e), e.offsetHeight, petit.matches || e.closest('.autour') ? e.offsetWidth : 0]; });
     M.ph = ph.map(function (e) { return [haut(e.parentNode), e.parentNode.offsetHeight]; });
@@ -110,7 +125,7 @@
     }, { rootMargin: '25% 0px' });
     v.forEach(function (f) { io.observe(f); });
     pause.addEventListener('click', function () {
-      arret = !arret; pause.classList.toggle('arret', arret); pause.setAttribute('aria-label', arret ? 'Lancer le film' : 'Mettre le film en pause');
+      arret = !arret; pause.classList.toggle('arret', arret); pause.setAttribute('aria-label', arret ? dire('av.play', 'Lancer le film') : dire('av.pause', 'Mettre le film en pause'));
       v.forEach(function (f) { if (!f.src) return; if (arret) f.pause(); else if (f.__vu) f.play().catch(function () {}); });
     });
   }
@@ -161,7 +176,7 @@
   function refaire() { clearTimeout(t); t = setTimeout(function () { mesurer(); dessiner(); }, 90); }
   addEventListener('resize', function () { if (innerWidth === lw && Math.abs(innerHeight - lh) < 130) return; lw = innerWidth; lh = innerHeight; refaire(); });
   addEventListener('load', refaire); if (document.fonts && document.fonts.ready) document.fonts.ready.then(refaire);
-  document.addEventListener('lba:lang', refaire);
+  document.addEventListener('lba:lang', function () { traduire(); pause.setAttribute('aria-label', dire(arret ? 'av.play' : 'av.pause', 'Mettre le film en pause')); refaire(); });
   if (window.ResizeObserver) { var hb = 0; new ResizeObserver(function () { var h = document.body.offsetHeight; if (Math.abs(h - hb) > 4) { hb = h; refaire(); } }).observe($('#main-scroll')); }
   if (calme.addEventListener) calme.addEventListener('change', function () { location.reload(); });
 })();
