@@ -1,26 +1,28 @@
 /* ==========================================================================
    Thèmes de saison — La Bonne Aventure
    Le site, le livret et l'admin passent tout seuls en mode Noël, Nouvel An,
-   Saint-Valentin, Pâques ou Halloween, puis reviennent comme avant.
+   Saint-Valentin, Pâques, été ou Halloween, puis reviennent comme avant.
 
    ► Pour changer les dates : modifier le tableau SAISONS ci-dessous
      (format "MM-JJ", dates incluses, heure de Paris).
    ► Pour tester une saison n'importe quand : ajouter ?saison=noel à l'adresse
-     (noel, nouvel-an, saint-valentin, paques, halloween, aucune).
+     (noel, nouvel-an, saint-valentin, paques, ete, halloween, aucune).
      ?saison=auto remet le calendrier normal.
    ========================================================================== */
 (function () {
   'use strict';
 
   var SAISONS = [
-    { id: 'nouvel-an',      debut: '01-01', fin: '01-07' },
-    { id: 'saint-valentin', debut: '02-07', fin: '02-15' },
-    { id: 'paques',         paques: [-7, 1] },          // du dimanche des Rameaux au lundi de Pâques
-    { id: 'halloween',      debut: '10-20', fin: '11-01' },
-    { id: 'noel',           debut: '12-01', fin: '12-31' }  // enlevé le 1er janvier
+    { id: 'nouvel-an',      debut: '12-30', fin: '01-31' },  // bonne année jusqu'à fin janvier
+    { id: 'saint-valentin', debut: '02-01', fin: '02-15' },
+    { id: 'paques',         paques: [-14, 1] },              // des deux semaines d'avant au lundi de Pâques
+    { id: 'ete',            debut: '06-21', fin: '08-31' },
+    { id: 'halloween',      debut: '10-15', fin: '11-01' },
+    { id: 'noel',           debut: '12-01', fin: '12-29' }   // enlevé le 30 décembre
   ];
 
   var MOTS = {
+    'ete':            { fr: 'Bel été', en: 'Happy summer', es: 'Feliz verano', de: 'Schönen Sommer', pt: 'Bom verão', ru: 'Хорошего лета', zh: '夏日愉快', ar: 'صيف سعيد', hi: 'गर्मियों की शुभकामनाएँ', bn: 'শুভ গ্রীষ্ম', ur: 'موسمِ گرما مبارک' },
     'noel':           { fr: 'Joyeux Noël', en: 'Merry Christmas', es: 'Feliz Navidad', de: 'Frohe Weihnachten', pt: 'Feliz Natal', ru: 'С Рождеством', zh: '圣诞快乐', ar: 'عيد ميلاد مجيد', hi: 'मेरी क्रिसमस', bn: 'শুভ বড়দিন', ur: 'کرسمس مبارک' },
     'nouvel-an':      { fr: 'Bonne année {Y}', en: 'Happy New Year {Y}', es: 'Feliz año {Y}', de: 'Frohes neues Jahr {Y}', pt: 'Feliz Ano Novo {Y}', ru: 'С Новым {Y} годом', zh: '{Y} 新年快乐', ar: 'سنة سعيدة {Y}', hi: 'नया साल {Y} मुबारक', bn: 'শুভ নববর্ষ {Y}', ur: 'نیا سال {Y} مبارک' },
     'saint-valentin': { fr: 'Joyeuse Saint-Valentin', en: "Happy Valentine's Day", es: 'Feliz San Valentín', de: 'Schönen Valentinstag', pt: 'Feliz Dia dos Namorados', ru: 'С Днём святого Валентина', zh: '情人节快乐', ar: 'عيد حب سعيد', hi: 'हैप्पी वैलेंटाइन डे', bn: 'ভালোবাসা দিবসের শুভেচ্ছা', ur: 'ویلنٹائن ڈے مبارک' },
@@ -91,6 +93,7 @@
     [/logo-navy\.png/, 'logo-navy-']
   ];
   function swapLogos() {
+    if (saison === 'ete') return; // pas de logo d'été
     var imgs = document.querySelectorAll('img');
     for (var i = 0; i < imgs.length; i++) {
       var img = imgs[i], src = img.getAttribute('src') || '';
@@ -108,6 +111,7 @@
     }
   }
   function swapFavicon() {
+    if (saison === 'ete') return;
     var links = document.querySelectorAll('link[rel="icon"]');
     for (var i = 0; i < links.length; i++) links[i].setAttribute('href', root + 'favicon-' + saison + '.png');
   }
@@ -116,7 +120,7 @@
     return MOTS[saison][l] ? l : (l === 'fr' ? 'fr' : 'en');
   }
   function hello() {
-    var txt = MOTS[saison][lang()].replace('{Y}', today.y);
+    var txt = MOTS[saison][lang()].replace('{Y}', today.m === 12 ? today.y + 1 : today.y);
     var els = document.querySelectorAll('[data-saison-hello]');
     for (var i = 0; i < els.length; i++) { els[i].textContent = txt; els[i].hidden = false; }
   }
@@ -137,7 +141,8 @@
     'paques': ['#F4A6C0', '#F2C14E', '#9AD0A0', '#A9C7F0']
   };
   function fx() {
-    if (!fxOn || !document.body) return;
+    if (!fxOn || !document.body || !SHAPES[saison]) return;
+    var hote = document.querySelector('[data-saison-fx]') || document.body; // les pages récentes : seulement dans l'en-tête
     try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
     var n = window.innerWidth < 700 ? 9 : 16;
     var box = document.createElement('div');
@@ -153,7 +158,7 @@
       el.innerHTML = '<i>' + shapes[i % shapes.length] + '</i>';
       box.appendChild(el);
     }
-    document.body.appendChild(box);
+    hote.appendChild(box);
     // On s'arrête au bout d'une minute pour ne pas gêner la lecture
     setTimeout(function () { box.classList.add('saison-fx--fin'); setTimeout(function () { box.remove(); }, 3000); }, 60000);
   }
