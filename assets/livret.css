@@ -292,3 +292,4 @@ h2+.regles{margin-top:30px}
   .js .ds .trait{stroke-dashoffset:0}.js .ds .tache,.js .ds .plein{opacity:1}
 }
 @media print{.guide-chrome,.bot-fab{display:none}}
+@media(min-width:760px) and (max-height:860px){.sceau{display:none}}
