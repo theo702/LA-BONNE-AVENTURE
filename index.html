@@ -145,133 +145,118 @@
 }
 </script>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preload" as="image" type="image/webp" href="assets/seance/chambre-nuit-1200.webp" imagesrcset="assets/seance/chambre-nuit-800.webp 800w, assets/seance/chambre-nuit-1200.webp 1200w" imagesizes="max(100vw,86vh)" fetchpriority="high">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" media="(max-width:759px)" imagesrcset="assets/film/affiche-m-640.avif 640w, assets/film/affiche-m-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" media="(min-width:760px)" imagesrcset="assets/film/affiche-d-1280.avif 1280w, assets/film/affiche-d-1920.avif 1920w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/josefin-sans-latin-wght-normal.woff2" crossorigin>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/site.css?v=34">
 <link rel="stylesheet" href="assets/booking.css?v=12">
-<link rel="stylesheet" href="assets/epoque.css?v=1">
-<link rel="stylesheet" href="assets/saisons.css?v=1">
-<link rel="stylesheet" href="assets/seance.css?v=14">
-<script src="assets/saisons.js?v=2"></script>
+<link rel="stylesheet" href="assets/aventure.css?v=1">
 </head>
-<body class="page-doc page-home theme-epoque theme-seance">
-<div class="app doc">
+<body class="page-doc page-home av">
+<div id="main-scroll">
 
-  <div class="scroll" id="main-scroll">
-    <section class="page active">
+  <header class="barre" id="hero">
+    <a class="barre-nom" href="/" aria-label="La Bonne Aventure, accueil"><svg viewBox="46 16 308 308" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="200" cy="170" r="150"/><circle cx="200" cy="92" r="17"/><path d="M150 96c8-10 20-10 28-2M222 94c8-8 20-8 28 2M120 300c-4-56-6-104-2-150M118 156c-16-10-24-22-26-38M120 168c14-12 20-24 20-40M118 182c-14-8-22-18-26-30M120 196c12-10 18-20 18-32M280 300c4-56 6-104 2-150M282 156c16-10 24-22 26-38M280 168c-14-12-20-24-20-40M282 182c14-8 22-18 26-30M280 196c-12-10-18-20-18-32M156 300V148h88v152M150 148h100M150 210h100M188 300v-52h24v52M150 262h100"/></svg></a>
+    <div class="barre-d">
+      <a class="btn" href="#booking" data-i18n="ep.nav.book">Réserver</a>
+      <button type="button" class="barre-menu" aria-expanded="false" aria-controls="menu"><span class="sr" data-i18n="ls.menu">Menu</span><i></i><i></i></button>
+    </div>
+  </header>
+  <nav class="menu" id="menu" aria-label="Menu">
+    <a href="#logement" data-i18n="ep.nav.studio">Le studio</a>
+    <a href="#alentours" data-i18n="ep.nav.city">La ville</a>
+    <a href="#avis" data-i18n="ep.nav.reviews">Avis</a>
+    <a href="#booking" data-i18n="ep.nav.book">Réserver</a>
+    <a href="mon-compte.html" data-i18n="nav.account">Mon espace</a>
+    <span class="ds menu-d" data-d="cle" aria-hidden="true"></span>
+  </nav>
 
-      <div class="ep-banner"><span class="saison-hello" data-saison-hello hidden></span><span data-i18n="ep.banner">Réservation directe · 0 % de frais</span></div>
-      <header class="ls-bar" id="hero">
-        <a class="ls-nom" href="/"><img src="assets/logo-white.svg" width="38" height="44" alt="">La Bonne Aventure</a>
-        <button type="button" class="ls-menu" aria-expanded="false" aria-controls="ls-nav" data-i18n="ls.menu">Menu</button>
-        <nav class="ls-nav" id="ls-nav" aria-label="Menu">
-          <a href="#logement" data-i18n="ep.nav.studio">Le studio</a>
-          <a href="#alentours" data-i18n="ep.nav.city">La ville</a>
-          <a href="#avis" data-i18n="ep.nav.reviews">Avis</a>
-          <a href="mon-compte.html" data-i18n="nav.account">Mon espace</a>
-          <a class="ls-btn" href="#booking" data-i18n="ep.nav.book">Réserver</a>
-        </nav>
-      </header>
-
-      <!-- Accueil : la chambre le soir, le titre est projeté sur le mur -->
-      <section class="salle accueil">
-        <div class="chambre "><img src="assets/seance/chambre-nuit-1200.webp" srcset="assets/seance/chambre-nuit-800.webp 800w, assets/seance/chambre-nuit-1200.webp 1200w" sizes="max(100vw,86vh)" width="1200" height="1600" fetchpriority="high" alt="La chambre du studio le soir, face au grand écran du vidéoprojecteur">
-          <div class="projo">
-            <h1><span data-i18n="hero.h1.a">Un studio</span> <em data-i18n="hero.h1.b">au cœur d'Aix</em></h1>
-            <p data-i18n="ls.place">Aix-les-Bains, Savoie</p>
-          </div>
+  <!-- Ouverture : le film plein écran, qui se referme en rond sur le nom -->
+  <section class="ouv" data-ton="sombre">
+    <div class="ouv-fixe">
+      <h1 class="titre dessous" aria-label="La Bonne Aventure, studio à Aix-les-Bains"><span class="mot m1"><i style="--i:0">L</i><i style="--i:1">a</i><i class="esp">&nbsp;</i><i style="--i:3">B</i><i style="--i:4">o</i><i style="--i:5">n</i><i style="--i:6">n</i><i style="--i:7">e</i></span> <span class="mot m2"><i style="--i:0">A</i><i class="cr" style="--i:1">v</i><i style="--i:2">e</i><i style="--i:3">n</i><i style="--i:4">t</i><i style="--i:5">u</i><i style="--i:6">r</i><i style="--i:7">e</i></span></h1>
+      <div class="rond">
+        <div class="film">
+          <picture>
+            <source media="(max-width:759px)" type="image/avif" srcset="assets/film/affiche-m-640.avif 640w, assets/film/affiche-m-1080.avif 1080w" sizes="100vw">
+            <source media="(max-width:759px)" srcset="assets/film/affiche-m-640.webp 640w, assets/film/affiche-m-1080.webp 1080w" sizes="100vw">
+            <source type="image/avif" srcset="assets/film/affiche-d-1280.avif 1280w, assets/film/affiche-d-1920.avif 1920w" sizes="100vw">
+            <img src="assets/film/affiche-d-1920.webp" width="1920" height="1080" alt="La cour du studio le soir : la lampe est allumée sur la table, la guirlande brille sur les roseaux" fetchpriority="high">
+          </picture>
+          <video muted loop playsinline preload="none" data-m="assets/film/film-m.mp4" data-d="assets/film/film-d.mp4" aria-hidden="true" tabindex="-1"></video>
         </div>
-        <div class="ombre" aria-hidden="true"></div>
-        <div class="salle-txt">
-          <p data-i18n="ls.hero.p">25 m² refaits à neuf, un patio privé et un grand écran au pied du lit. Le lac est à 5 min en voiture.</p>
-          <div class="ls-resa">
-            <span class="ls-prix"><span data-i18n-html="ep.price">dès <b>58 €</b> / nuit</span><small data-i18n="ls.extra">ménage et taxe de séjour en plus</small></span>
-            <a class="ls-btn" href="#booking" data-i18n="hero.cta.book">Voir les disponibilités</a>
-          </div>
-        </div>
-      </section>
+        <p class="titre dessus" aria-hidden="true"><span class="mot m1"><i style="--i:0">L</i><i style="--i:1">a</i><i class="esp">&nbsp;</i><i style="--i:3">B</i><i style="--i:4">o</i><i style="--i:5">n</i><i style="--i:6">n</i><i style="--i:7">e</i></span> <span class="mot m2"><i style="--i:0">A</i><i class="cr" style="--i:1">v</i><i style="--i:2">e</i><i style="--i:3">n</i><i style="--i:4">t</i><i style="--i:5">u</i><i style="--i:6">r</i><i style="--i:7">e</i></span></p>
+      </div>
+      <div class="ouv-bas">
+        <p><b data-i18n="ls.place">Aix-les-Bains, Savoie</b><span>Un studio et sa cour, en plein centre</span></p>
+        <a class="pastille" href="#booking"><span data-i18n-html="ep.price">dès <b>58 €</b> / nuit</span><em data-i18n="ep.nav.book">Réserver</em></a>
+      </div>
+      <button type="button" class="pause" aria-label="Mettre le film en pause" hidden><i></i><i></i></button>
+    </div>
+  </section>
 
-      <!-- La visite : une photo par pièce, ses équipements dessous -->
-      <section class="visite" id="logement">
-        <div class="vis-intro">
-          <h2 data-i18n-html="sec.logement.h2">Un studio <span class="it">entièrement rénové</span></h2>
-          <p data-i18n="sec.logement.pull">25 m² en plein hypercentre d'Aix-les-Bains, refait à neuf. Lit queen size, kitchenette complète, clim réversible, et un patio privé rien qu'à vous pour le café du matin. Commerces, restaurants et gare à pied — le lac du Bourget à 5 min en voiture.</p>
-        </div>
+  <section class="phrase" data-ton="clair">
+    <p class="mots">25&nbsp;m² refaits à&nbsp;neuf, un&nbsp;lit&nbsp;Queen <span class="ds " data-d="lit" aria-hidden="true"></span> une&nbsp;cour rien qu'à&nbsp;vous <span class="ds " data-d="lampe" aria-hidden="true"></span> le&nbsp;café offert <span class="ds " data-d="cafe" aria-hidden="true"></span> et le&nbsp;lac à&nbsp;5&nbsp;min en&nbsp;voiture. <span class="ds " data-d="bateau" aria-hidden="true"></span></p>
+  </section>
 
-        <div class="piece p-vivre">
-          <div class="txt">
-            <a class="vis-ph detail" style="--lx:70%;--ly:-10%" href="assets/studio-3.jpg" data-lb="Cuisine équipée"><img src="assets/studio-3.jpg" srcset="assets/seance/studio-3-640.webp 640w, assets/seance/studio-3-1000.webp 1000w" sizes="(max-width:899px) 90vw, 27vw" width="1600" height="1200" alt="Cuisine équipée" loading="lazy" decoding="async"></a>
-            <h3 data-i18n="cap.live">Pièce à vivre</h3>
-            <p class="mot" data-i18n="ls.live">Posez vos sacs, le café est offert.</p>
-            <ul class="eq"><li><span data-i18n="amen.coffee">Nespresso et cafetière à filtre, dosettes offertes</span></li><li><span data-i18n="amen.kettle">Bouilloire</span></li><li><span data-i18n="amen.hob">Plaques à induction (2 feux)</span></li><li><span data-i18n="amen.micro">Micro-ondes</span></li><li><span data-i18n="amen.fridge">Réfrigérateur-congélateur</span></li><li><span data-i18n="amen.dishes">Vaisselle, verres et ustensiles</span></li></ul>
-          </div>
-          <a class="vis-ph" style="--lx:66%;--ly:9%" href="assets/studio-2.jpg" data-lb="Pièce à vivre"><img src="assets/studio-2.jpg" srcset="assets/seance/studio-2-640.webp 640w, assets/seance/studio-2-1000.webp 1000w, assets/seance/studio-2-1600.webp 1600w" sizes="(max-width:899px) 100vw, 68vw" width="1600" height="1200" alt="Pièce à vivre et coin repas" loading="lazy" decoding="async"></a>
-        </div>
+  <!-- Pièce par pièce : chaque panneau recouvre le précédent -->
+  <div class="salles" id="logement">
+    <article class="salle s-nuit" data-ton="sombre">
+      <h2 class="geant" data-glisse="-1">Dormir</h2>
+      <figure class="ph1 vis-ph"><img src="assets/film/chambre-2400.webp" srcset="assets/film/chambre-640.webp 640w, assets/film/chambre-1000.webp 1000w, assets/film/chambre-1600.webp 1600w, assets/film/chambre-2400.webp 2400w" sizes="(max-width:899px) 100vw, 62vw" width="3846" height="2796" alt="La chambre : grand lit en rotin, armoire en bois et porte vitrée sur la cour" loading="lazy" decoding="async"></figure>
+      <figure class="ph2"><img src="assets/film/lit.webp" width="720" height="1280" alt="Le lit, le soir, avec la guirlande allumée" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-m="assets/film/lit.mp4" data-d="assets/film/lit.mp4" aria-hidden="true" tabindex="-1"></video></figure>
+      <div class="txt"><p class="mot2" data-i18n="ls.night">Baissez les stores, la ville s'éteint.</p><ul class="eq"><li data-i18n="amen.bed">Lit Queen, matelas neuf</li><li data-i18n="amen.linen">Linge de lit en coton, cintres</li><li data-i18n="amen.blinds">Stores occultants</li><li data-i18n="amen.ac">Clim et chauffage réversibles</li><li data-i18n="amen.wifi">Wi-Fi fibre (38 Mbps)</li></ul><span class="ds d1" data-d="lune" aria-hidden="true"></span></div>
+    </article>
+    <article class="salle s-cuisine" data-ton="sombre">
+      <h2 class="geant" data-glisse="1">Cuisiner</h2>
+      <figure class="ph1 vis-ph"><img src="assets/film/cuisine-2200.webp" srcset="assets/film/cuisine-640.webp 640w, assets/film/cuisine-1000.webp 1000w, assets/film/cuisine-1600.webp 1600w, assets/film/cuisine-2200.webp 2200w" sizes="(max-width:899px) 100vw, 62vw" width="3185" height="2738" alt="La pièce à vivre : cuisine blanche, table haute et ancienne cheminée" loading="lazy" decoding="async"></figure>
+      <figure class="ph2"><img src="assets/film/table-1600.webp" srcset="assets/film/table-640.webp 640w, assets/film/table-1000.webp 1000w, assets/film/table-1600.webp 1600w" sizes="(max-width:899px) 50vw, 26vw" width="3511" height="2721" alt="La table haute devant l'ancienne cheminée" loading="lazy" decoding="async"></figure>
+      <div class="txt"><p class="mot2" data-i18n="ls.live">Posez vos sacs, le café est offert.</p><ul class="eq"><li data-i18n="amen.coffee">Nespresso et cafetière à filtre, dosettes offertes</li><li data-i18n="amen.kettle">Bouilloire</li><li data-i18n="amen.hob">Plaques à induction (2 feux)</li><li data-i18n="amen.micro">Micro-ondes</li><li data-i18n="amen.fridge">Réfrigérateur-congélateur</li><li data-i18n="amen.dishes">Vaisselle, verres et ustensiles</li></ul><span class="ds d1" data-d="cafe" aria-hidden="true"></span></div>
+    </article>
+    <article class="salle s-cour" data-ton="clair">
+      <h2 class="geant" data-glisse="-1">Dehors</h2>
+      <figure class="ph1 vis-ph"><img src="assets/film/cour-2600.webp" srcset="assets/film/cour-640.webp 640w, assets/film/cour-1000.webp 1000w, assets/film/cour-1600.webp 1600w, assets/film/cour-2600.webp 2600w" sizes="(max-width:899px) 100vw, 62vw" width="4032" height="3024" alt="La cour privée le jour : salon de jardin et murs en roseaux" loading="lazy" decoding="async"></figure>
+      <figure class="ph2"><img src="assets/film/eau-1300.webp" srcset="assets/film/eau-640.webp 640w, assets/film/eau-1000.webp 1000w, assets/film/eau-1300.webp 1300w" sizes="(max-width:899px) 50vw, 22vw" width="2370" height="3105" alt="La salle d'eau : vasque et miroir en bois" loading="lazy" decoding="async"></figure>
+      <div class="txt"><p class="mot2" data-i18n="ls.yard">Le café du matin se prend dehors.</p><ul class="eq"><li data-i18n="amen.patio">Patio privé avec mobilier</li><li data-i18n="amen.shower">Douche</li><li data-i18n="amen.hairdryer">Sèche-cheveux</li><li data-i18n="amen.soap">Gel douche, shampoing et savon</li><li data-i18n="amen.parking">Parking collectif gratuit, juste devant</li><li data-i18n="amen.checkin">Arrivée autonome, 24 h/24</li><li data-i18n="amen.pets">Animaux acceptés</li><li data-i18n="amen.laundry">Laverie automatique à proximité</li><li data-i18n="amen.smoke">Détecteur de fumée et de bruit</li></ul><span class="ds d1" data-d="chien" aria-hidden="true"></span></div>
+    </article>
+  </div>
 
-        <div class="piece p-nuit">
-          <a class="vis-ph" style="--lx:71%;--ly:2%" href="assets/studio-1.jpg" data-lb="Le coin nuit"><img src="assets/studio-1.jpg" srcset="assets/seance/studio-1-640.webp 640w, assets/seance/studio-1-1000.webp 1000w, assets/seance/studio-1-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="Chambre — lit double en rotin, linge en coton" loading="lazy" decoding="async" data-saison-noel="assets/saisons/studio-noel.jpg"></a>
-          <div class="txt">
-            <div><h3 data-i18n="cap.night">Le coin nuit</h3><p class="mot" data-i18n="ls.night">Baissez les stores, la ville s'éteint.</p></div>
-            <ul class="eq"><li><span data-i18n="amen.bed">Lit Queen, matelas neuf</span></li><li><span data-i18n="amen.linen">Linge de lit en coton, cintres</span></li><li><span data-i18n="amen.blinds">Stores occultants</span></li><li><span data-i18n="amen.ac">Clim et chauffage réversibles</span></li><li><span data-i18n="amen.wifi">Wi-Fi fibre (38 Mbps)</span></li></ul>
-          </div>
-        </div>
+  <!-- Le soir : l'écran s'allume et éclaire la chambre -->
+  <section class="cine" data-ton="sombre">
+    <div class="cine-fixe">
+      <p class="geant cine-mot" aria-hidden="true">Cinéma</p>
+      <div class="cadre">
+        <img src="assets/film/cine-off.webp" width="900" height="1490" alt="La chambre dans la pénombre, le lit face au mur de projection" loading="lazy" decoding="async">
+        <div class="allume"><img src="assets/film/cine.webp" width="900" height="1490" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-m="assets/film/cine.mp4" data-d="assets/film/cine.mp4" aria-hidden="true" tabindex="-1"></video></div>
+        <p class="geant cine-mot" aria-hidden="true">Cinéma</p>
+      </div>
+      <div class="cine-txt"><h2 data-i18n="ls.tonight">Ce soir, la séance est à vous.</h2><p data-i18n="amen.screen">Vidéoprojecteur grand écran, Free TV, Netflix, YouTube, Disney+ et Prime Video</p></div>
+    </div>
+  </section>
 
-        <div class="piece p-eau">
-          <a class="vis-ph" style="--lx:36%;--ly:2%" href="assets/studio-5.jpg" data-lb="Salle d'eau"><img src="assets/studio-5.jpg" srcset="assets/seance/studio-5-640.webp 640w, assets/seance/studio-5-1000.webp 1000w" sizes="(max-width:759px) 75vw, 430px" width="1200" height="1600" alt="Salle d'eau" loading="lazy" decoding="async"></a>
-          <div class="txt"><h3 data-i18n="cap.bath">Salle d'eau</h3><ul class="eq"><li><span data-i18n="amen.shower">Douche</span></li><li><span data-i18n="amen.hairdryer">Sèche-cheveux</span></li><li><span data-i18n="amen.soap">Gel douche, shampoing et savon</span></li></ul></div>
-        </div>
+  <!-- La ville -->
+  <section class="autour" id="alentours" data-ton="clair">
+    <h2 class="geant" data-glisse="1">Aix-les-Bains</h2>
+    <p class="chapo" data-i18n="sec.aix.lede">Lac du Bourget, abbaye d’Hautecombe, thermes et montagnes — le meilleur d’Aix à portée de main.</p>
+    <div class="balade">
+      <svg class="chemin" viewBox="0 0 1000 2000" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M500 0C500 90 180 110 200 260C220 420 800 380 810 560C820 740 210 700 200 890C190 1080 800 1040 810 1220C820 1400 220 1380 200 1560C186 1700 480 1740 500 2000"/></svg>
+      <ol>
+        <li><span class="ds " data-d="thermes" aria-hidden="true"></span><div><h3 data-i18n="ep.c.spa">Les thermes et les spas</h3><p data-i18n="ep.c.spa.d">à pied</p></div><span class="lune"><img src="assets/seance/ville-thermes-1080.webp" srcset="assets/seance/ville-thermes-640.webp 640w, assets/seance/ville-thermes-1080.webp 1080w" sizes="(max-width:899px) 56vw, 28vw" width="1080" height="720" alt="Un bassin de spa à Aix-les-Bains" loading="lazy" decoding="async"></span></li>
+        <li><span class="ds " data-d="panier" aria-hidden="true"></span><div><h3 data-i18n="ep.c.market">Le marché, mercredi et samedi matin</h3><p>place Clemenceau</p></div></li>
+        <li><span class="ds " data-d="des" aria-hidden="true"></span><div><h3 data-i18n="cap.casino">Casino Grand Cercle</h3><p data-i18n="ep.c.spa.d">à pied</p></div><span class="lune"><img src="assets/seance/ville-casino-1080.webp" srcset="assets/seance/ville-casino-640.webp 640w, assets/seance/ville-casino-1080.webp 1080w" sizes="(max-width:899px) 56vw, 28vw" width="1080" height="787" alt="Casino Grand Cercle d'Aix-les-Bains" loading="lazy" decoding="async"></span></li>
+        <li><span class="ds " data-d="bateau" aria-hidden="true"></span><div><h3 data-i18n="ep.c.lake">Le lac du Bourget</h3><p data-i18n="ep.c.lake.d">5 min en voiture</p></div><span class="lune"><img src="assets/seance/ville-lac-1080.webp" srcset="assets/seance/ville-lac-640.webp 640w, assets/seance/ville-lac-1080.webp 1080w" sizes="(max-width:899px) 56vw, 28vw" width="1080" height="820" alt="Le lac du Bourget vu des hauteurs" loading="lazy" decoding="async"></span></li>
+        <li><span class="ds " data-d="abbaye" aria-hidden="true"></span><div><h3 data-i18n="ep.c.abbey">L'abbaye d'Hautecombe</h3><p data-i18n="ep.c.abbey.d">en bateau</p></div></li>
+        <li><span class="ds " data-d="montagne" aria-hidden="true"></span><div><h3 data-i18n="ep.c.revard">Le Revard, ski et rando</h3><p data-i18n="ls.revard.d">30 min en voiture</p></div><span class="lune"><img src="assets/seance/ville-revard-1080.webp" srcset="assets/seance/ville-revard-640.webp 640w, assets/seance/ville-revard-1080.webp 1080w" sizes="(max-width:899px) 56vw, 28vw" width="1080" height="607" alt="La passerelle du Revard au-dessus du lac" loading="lazy" decoding="async"></span></li>
+      </ol>
+    </div>
+  </section>
 
-        <div class="piece p-cour">
-          <a class="vis-ph" style="--lx:50%;--ly:-30%" href="assets/studio-4.jpg" data-lb="La cour"><img src="assets/studio-4.jpg" srcset="assets/seance/studio-4-640.webp 640w, assets/seance/studio-4-1000.webp 1000w, assets/studio-4.jpg 1500w" sizes="(max-width:759px) 100vw, 90vw" width="1500" height="1125" alt="La cour — terrasse privée avec salon de jardin" loading="lazy" decoding="async"></a>
-          <div class="txt"><h3 data-i18n="cap.yard">La cour</h3><p class="mot" data-i18n="ls.yard">Le café du matin se prend dehors.</p><ul class="eq"><li><span data-i18n="amen.patio">Patio privé avec mobilier</span></li></ul></div>
-        </div>
-
-        <div class="savoir"><h3 data-i18n="ls.know">Bon à savoir</h3><ul class="eq"><li><span data-i18n="amen.checkin">Arrivée autonome, 24 h/24</span></li><li><span data-i18n="amen.pets">Animaux acceptés</span></li><li><span data-i18n="amen.parking">Parking collectif gratuit, juste devant</span></li><li><span data-i18n="amen.laundry">Laverie automatique à proximité</span></li><li><span data-i18n="amen.smoke">Détecteur de fumée et de bruit</span></li></ul></div>
-      </section>
-
-      <!-- Le moment fort : on avance vers l'écran et on arrive au lac -->
-      <section class="seance">
-        <div class="salle">
-          <div class="cadre">
-            <div class="chambre chambre-2"><img src="assets/seance/chambre-nuit-1200.webp" srcset="assets/seance/chambre-nuit-800.webp 800w, assets/seance/chambre-nuit-1200.webp 1200w" sizes="max(100vw,86vh)" width="1200" height="1600" loading="lazy" alt=""></div>
-            <div class="ombre s-ici" aria-hidden="true"></div>
-            <div class="s-mot s-ici">
-              <h2 data-i18n="ls.tonight">Ce soir, la séance est à vous.</h2>
-              <p data-i18n="amen.screen">Vidéoprojecteur grand écran, Free TV, Netflix, YouTube, Disney+ et Prime Video</p>
-            </div>
-          </div>
-          <div class="s-lac"><img src="assets/seance/lac-1160.webp" width="1160" height="725" alt="Abbaye d’Hautecombe sur le lac du Bourget" loading="lazy" decoding="async"></div>
-          <div class="s-bas" aria-hidden="true"></div>
-          <div class="s-mot s-fin">
-            <h2 data-i18n="ls.tomorrow">Demain, le lac.</h2>
-            <p data-i18n="cap.hautecombe">Abbaye d’Hautecombe</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- La ville : un lieu à la fois, avec son trajet -->
-      <section class="ville" id="alentours">
-        <div class="ville-tete">
-          <h2 data-i18n-html="sec.aix.h2">Aix-les-Bains, <span class="it">à vivre</span></h2>
-          <p data-i18n="sec.aix.lede">Lac du Bourget, abbaye d’Hautecombe, thermes et montagnes — le meilleur d’Aix à portée de main.</p>
-        </div>
-        <ul class="lieux">
-          <li class="lieu on"><button type="button"><span class="lieu-n" data-i18n="ep.c.spa">Les thermes et les spas</span><span class="lieu-d" data-i18n="ep.c.spa.d">à pied</span></button><img src="assets/seance/ville-thermes-1080.webp" srcset="assets/seance/ville-thermes-640.webp 640w, assets/seance/ville-thermes-1080.webp 1080w" sizes="(max-width:899px) 84vw, 58vw" width="1080" height="804" alt="Les thermes Chevalley à Aix-les-Bains" loading="lazy" decoding="async"></li>
-          <li class="lieu"><button type="button"><span class="lieu-n" data-i18n="cap.casino">Casino Grand Cercle</span><span class="lieu-d" data-i18n="ep.c.spa.d">à pied</span></button><img src="assets/seance/ville-casino-1080.webp" srcset="assets/seance/ville-casino-640.webp 640w, assets/seance/ville-casino-1080.webp 1080w" sizes="(max-width:899px) 84vw, 58vw" width="1080" height="786" alt="Casino Grand Cercle d'Aix-les-Bains" loading="lazy" decoding="async"></li>
-          <li class="lieu"><button type="button"><span class="lieu-n" data-i18n="ep.c.lake">Le lac du Bourget</span><span class="lieu-d" data-i18n="ep.c.lake.d">5 min en voiture</span></button><img src="assets/seance/ville-lac-1080.webp" srcset="assets/seance/ville-lac-640.webp 640w, assets/seance/ville-lac-1080.webp 1080w" sizes="(max-width:899px) 84vw, 58vw" width="1080" height="820" alt="Le lac du Bourget vu des hauteurs" loading="lazy" decoding="async"></li>
-          <li class="lieu"><button type="button"><span class="lieu-n" data-i18n="ep.c.abbey">L'abbaye d'Hautecombe</span><span class="lieu-d" data-i18n="ep.c.abbey.d">en bateau</span></button><img src="assets/seance/ville-abbaye-1080.webp" srcset="assets/seance/ville-abbaye-640.webp 640w, assets/seance/ville-abbaye-1080.webp 1080w" sizes="(max-width:899px) 84vw, 58vw" width="1080" height="607" alt="Abbaye d’Hautecombe sur le lac du Bourget" loading="lazy" decoding="async"></li>
-          <li class="lieu"><button type="button"><span class="lieu-n" data-i18n="ep.c.revard">Le Revard, ski et rando</span><span class="lieu-d" data-i18n="ls.revard.d">30 min en voiture</span></button><img src="assets/seance/ville-revard-1080.webp" srcset="assets/seance/ville-revard-640.webp 640w, assets/seance/ville-revard-1080.webp 1080w" sizes="(max-width:899px) 84vw, 58vw" width="1080" height="607" alt="La passerelle du Revard au-dessus du lac" loading="lazy" decoding="async"></li>
-        </ul>
-        <p class="marche"><b data-i18n="ep.c.market">Le marché, mercredi et samedi matin</b> <span>place Clemenceau</span></p>
-      </section>
-
-      <!-- Avis : un seul à la fois, en grand (textes inchangés) -->
-      <section class="avis" id="avis">
-        <h2 data-i18n-html="sec.avis.h2">Ils ont <span class="it">adoré</span></h2>
-        <p class="avis-note"><span data-i18n-html="ls.note"><b>4,75 / 5</b> sur Airbnb, 20 commentaires</span></p>
-        <div class="reviews-carousel" data-reviews data-un aria-roledescription="carrousel" aria-label="Avis des voyageurs" data-i18n-aria="sec.avis.carousel">
+  <section class="avis" id="avis" data-ton="clair">
+    <h2 data-i18n-html="sec.avis.h2">Ils ont <span class="it">adoré</span></h2>
+    <p class="av-note"><span class="av-note-n">4,75<span class="ds " data-d="boucle" aria-hidden="true"></span></span><span>sur 5 sur Airbnb,<br>20 commentaires</span></p>
+    <div class="reviews-carousel" data-reviews data-un aria-roledescription="carrousel" aria-label="Avis des voyageurs" data-i18n-aria="sec.avis.carousel">
           <div class="reviews-viewport">
             <div class="reviews-track"><!-- avis Airbnb, mot pour mot, relevés le 22/12/2026 -->
               <figure class="review">
@@ -382,65 +367,57 @@
             <button type="button" class="reviews-next" aria-label="Avis suivant" data-i18n-aria="sec.avis.next">›</button>
           </div>
         </div>
-        <p class="avis-note"><a class="avis-google" href="https://g.page/r/CRRMJmt3MQ5bEAE/review" target="_blank" rel="noopener">
+    <p class="avis-fin"><a class="avis-google" href="https://g.page/r/CRRMJmt3MQ5bEAE/review" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84C6.71 7.3 9.14 5.38 12 5.38z"/></svg>
               <span data-i18n="sec.avis.google">Laisser un avis Google</span>
             </a></p>
-      </section>
+  </section>
 
-      <!-- En direct : la différence en euros -->
-      <section class="direct">
-        <h2 data-i18n-html="why.h3">Pourquoi réserver <span class="it">en direct</span> ?</h2>
-        <div class="direct-corps">
-          <div class="cmp" data-du="2027-02-02" data-au="2027-02-05" data-fin="2026-12-30" data-airbnb="30200">
-            <p class="cmp-t" data-i18n="ls.cmp.trip">3 nuits à deux, du 2 au 5 février 2027</p>
-            <p class="cmp-l"><span>Airbnb</span><i style="--p:100%"></i><b>302 €</b></p>
-            <p class="cmp-l ici"><span data-i18n="ls.cmp.here">Ici, en direct</span><i style="--p:77%"></i><b class="cmp-prix">234 €</b></p>
-            <p class="cmp-e">68 € de moins</p>
-            <p class="cmp-n" data-i18n="ls.cmp.note">Prix totaux relevés le 22 décembre 2026, ménage compris. L'écart change selon les dates.</p>
-          </div>
-          <ul class="atouts">
-            <li><b>0&nbsp;%</b> <span data-i18n="why.fees">frais de plateforme</span></li>
-            <li><b data-i18n="why.direct.label">Direct</b> <span data-i18n="why.direct">avec l'hôte</span></li>
-            <li><b data-i18n="why.loyalty.label">Fidélité</b> <span data-i18n="why.loyalty">−10&nbsp;% offerts après vos nuits en direct</span> <a href="mon-compte.html" data-i18n="why.loyalty.cta">Voir mon espace fidélité →</a></li>
-          </ul>
-        </div>
-      </section>
+  <section class="direct" data-ton="sombre">
+    <h2 data-i18n-html="why.h3">Pourquoi réserver <span class="it">en direct</span> ?</h2>
+    <div class="cmp" data-du="2027-02-02" data-au="2027-02-05" data-fin="2026-12-30" data-airbnb="30200">
+      <p class="cmp-e"><b class="geant"><span class="cmp-n">68</span><small>€</small></b><span>de moins ici que sur Airbnb</span></p>
+      <p class="cmp-l"><span>Airbnb</span><i style="--p:100%"></i><b>302 €</b></p>
+      <p class="cmp-l ici"><span data-i18n="ls.cmp.here">Ici, en direct</span><i style="--p:77%"></i><b class="cmp-prix">234 €</b></p>
+      <p class="cmp-t"><span data-i18n="ls.cmp.trip">3 nuits à deux, du 2 au 5 février 2027</span>. <span data-i18n="ls.cmp.note">Prix totaux relevés le 22 décembre 2026, ménage compris. L'écart change selon les dates.</span></p>
+    </div>
+    <ul class="atouts">
+      <li><b>0&nbsp;%</b><span data-i18n="why.fees">frais de plateforme</span></li>
+      <li><b data-i18n="why.direct.label">Direct</b><span data-i18n="why.direct">avec l'hôte</span></li>
+      <li><b data-i18n="why.loyalty.label">Fidélité</b><span data-i18n="why.loyalty">−10&nbsp;% offerts après vos nuits en direct</span> <a href="mon-compte.html" data-i18n="why.loyalty.cta">Voir mon espace fidélité →</a></li>
+    </ul>
+  </section>
 
-      <!-- Réservation -->
-      <section class="resa" id="booking">
-        <h2 data-i18n-html="sec.book.h2">Choisissez vos <span class="it">dates</span></h2>
-        <div class="resa-carte">
-          <div id="booking-widget">
-            <div class="book-fallback" data-i18n-html="sec.book.fallback">Chargement du calendrier de réservation…<br><small>Si rien ne s'affiche, vérifiez votre connexion ou réessayez.</small></div>
-          </div>
-        </div>
-        <p class="resa-fin" data-i18n="sec.book.fine">Paiement sécurisé par Stripe · confirmation immédiate · taxe de séjour en supplément.</p>
-        <div class="resa-liens">
-          <a class="ls-lien" href="https://wa.me/33650929827" target="_blank" rel="noopener" data-i18n="sec.book.whatsapp">Une question ? Écrivez-moi sur WhatsApp</a>
-          <a class="ls-lien" href="https://www.instagram.com/labonneaventure.aixlesbains/" target="_blank" rel="noopener" data-i18n="sec.book.instagram">Suivez-nous sur Instagram</a>
-        </div>
-        <p class="resa-airbnb" data-i18n-html="sec.book.airbnb">Vous préférez passer par Airbnb&nbsp;? <a href="https://www.airbnb.fr/h/labonneaventure" target="_blank" rel="noopener">Voir l’annonce</a></p>
-      </section>
+  <section class="resa" id="booking" data-ton="clair">
+    <div class="resa-tete"><h2 data-i18n-html="sec.book.h2">Choisissez vos <span class="it">dates</span></h2><span class="ds " data-d="cle" aria-hidden="true"></span></div>
+    <div class="resa-carte">
+      <div id="booking-widget">
+        <div class="book-fallback" data-i18n-html="sec.book.fallback">Chargement du calendrier de réservation…<br><small>Si rien ne s'affiche, vérifiez votre connexion ou réessayez.</small></div>
+      </div>
+    </div>
+    <p class="resa-fin" data-i18n="sec.book.fine">Paiement sécurisé par Stripe · confirmation immédiate · taxe de séjour en supplément.</p>
+    <div class="resa-liens">
+      <a href="https://wa.me/33650929827" target="_blank" rel="noopener" data-i18n="sec.book.whatsapp">Une question ? Écrivez-moi sur WhatsApp</a>
+      <a href="https://www.instagram.com/labonneaventure.aixlesbains/" target="_blank" rel="noopener" data-i18n="sec.book.instagram">Suivez-nous sur Instagram</a>
+    </div>
+    <p class="resa-airbnb" data-i18n-html="sec.book.airbnb">Vous préférez passer par Airbnb&nbsp;? <a href="https://www.airbnb.fr/h/labonneaventure" target="_blank" rel="noopener">Voir l’annonce</a></p>
+  </section>
 
-      <footer class="pied">
-        <span data-i18n="footer.credit">La Bonne Aventure · Aix-les-Bains ·</span>
-        <a href="mon-compte.html" data-i18n="nav.account">Mon espace</a>
-        <a href="sejour-aix-les-bains">Où dormir à Aix-les-Bains ?</a>
-        <a href="mentions-legales.html" data-i18n="nav.legal">Mentions légales</a>
-      </footer>
-
-    </section>
-  </div>
+  <footer class="fin" data-ton="sombre">
+    <img src="assets/film/nuit-2600.webp" srcset="assets/film/nuit-640.webp 640w, assets/film/nuit-1000.webp 1000w, assets/film/nuit-1600.webp 1600w, assets/film/nuit-2600.webp 2600w" sizes="100vw" width="4032" height="3024" alt="La cour du studio, le soir" loading="lazy" decoding="async">
+    <p class="geant" aria-hidden="true">À bientôt</p>
+    <div class="pied">
+      <span data-i18n="footer.credit">La Bonne Aventure · Aix-les-Bains ·</span>
+      <a href="mon-compte.html" data-i18n="nav.account">Mon espace</a>
+      <a href="sejour-aix-les-bains">Où dormir à Aix-les-Bains ?</a>
+      <a href="mentions-legales.html" data-i18n="nav.legal">Mentions légales</a>
+    </div>
+  </footer>
 
 </div>
-
-<div class="ls-colle cache"><span class="ls-prix" data-i18n-html="ep.price">dès <b>58 €</b> / nuit</span><a class="ls-btn" href="#booking" data-i18n="ep.nav.book">Réserver</a></div>
-<noscript><style>.ls-colle.cache{transform:none!important;visibility:visible!important}</style></noscript>
-
 <script src="assets/i18n.js?v=22"></script>
-<script src="assets/seance.js?v=3"></script>
-<script src="assets/gallery.js?v=6" defer></script>
+<script src="assets/dessins.js?v=1" defer></script>
+<script src="assets/aventure.js?v=1" defer></script>
 <script src="assets/reviews.js?v=4" defer></script>
 <script src="assets/booking.js?v=17" defer></script>
 </body>
