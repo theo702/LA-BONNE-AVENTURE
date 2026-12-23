@@ -10,39 +10,30 @@
   gtag('js', new Date());
   gtag('config', 'G-4HX22H9KXF');
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>La Bonne Aventure — Livret d'accueil</title>
 <meta name="description" content="Livret d'accueil La Bonne Aventure à Aix-les-Bains — accès, Wi-Fi, règles, bonnes adresses et urgences.">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/site.css?v=34">
-<link rel="stylesheet" href="assets/guide.css?v=31">
-<style>
-  img.hero-logo{width:128px!important;height:128px!important;max-width:128px!important;max-height:128px!important;object-fit:contain!important}
-  @media(min-width:760px){img.hero-logo{width:156px!important;height:156px!important;max-width:156px!important;max-height:156px!important}}
-  #p-info .tv-steps .step b{font-size:16.5px}
-  #p-info .tv-steps .step span{font-size:15.5px;font-weight:400;line-height:1.55;color:var(--ink)}
-  #p-info .tv-steps .step .num{flex-basis:36px;width:36px;height:36px;font-size:16px}
-</style>
-<link rel="stylesheet" href="assets/saisons.css?v=1">
-<script src="assets/saisons.js?v=1"></script>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/josefin-sans-latin-wght-normal.woff2" crossorigin>
+<link rel="stylesheet" href="assets/livret.css?v=1">
+<meta name="theme-color" content="#10263F">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/saisons.js?v=1" data-fx="off"></script>
 </head>
 <body class="page-guide">
 <div class="app">
 
   <header class="guide-chrome" id="guideChrome">
     <nav class="nav" aria-label="Sections du livret">
-      <button type="button" class="on" data-p="p-home" onclick="go(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-5v-6H10v6H5a1 1 0 01-1-1v-8z"/></svg>Accueil</button>
-      <button type="button" data-p="p-info" onclick="go(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/></svg>Infos</button>
-      <button type="button" data-p="p-rules" onclick="go(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 6h11M8 12h11M8 18h11M5 6h.01M5 12h.01M5 18h.01"/></svg>Règles</button>
-      <button type="button" data-p="p-spots" onclick="go(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Adresses</button>
-      <button type="button" data-p="p-sos" onclick="go(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 4v8M12 16h.01"/><circle cx="12" cy="12" r="8"/></svg>Urgences</button>
-      <button type="button" class="ext-link" onclick="location.href='extras.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l1.6 5.2L19 10l-5.4 1.8L12 17l-1.6-5.2L5 10l5.4-1.8L12 3z"/></svg>Extras</button>
+      <button type="button" class="on" data-p="p-home" onclick="go(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-5v-6H10v6H5a1 1 0 01-1-1v-8z"/></svg><span>Accueil</span></button>
+      <button type="button" data-p="p-info" onclick="go(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/></svg><span>Infos</span></button>
+      <button type="button" data-p="p-rules" onclick="go(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 6h11M8 12h11M8 18h11M5 6h.01M5 12h.01M5 18h.01"/></svg><span>Règles</span></button>
+      <button type="button" data-p="p-spots" onclick="go(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span>Adresses</span></button>
+      <button type="button" data-p="p-sos" onclick="go(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 4v8M12 16h.01"/><circle cx="12" cy="12" r="8"/></svg><span>Urgences</span></button>
+      <button type="button" class="ext-link" onclick="location.href='extras.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l1.6 5.2L19 10l-5.4 1.8L12 17l-1.6-5.2L5 10l5.4-1.8L12 3z"/></svg><span>Extras</span></button>
     </nav>
   </header>
 
@@ -50,392 +41,306 @@
 
     <!-- ACCUEIL -->
     <section class="page active" id="p-home">
-      <div class="hero">
-        <div class="bg"><img src="assets/aix-aerial.jpg" onerror="this.onerror=null;this.src='assets/placeholder.svg'" alt="Aix-les-Bains — lac du Bourget"></div>
-        <div class="wash"></div>
-        <div class="inner">
-          <img class="hero-logo" src="assets/logo-white.png" width="156" height="156" alt="La Bonne Aventure">
-          <div class="saison-chip" data-saison-hello hidden></div>
-          <div class="kick">Maison d'hôtes · Aix-les-Bains</div>
-          <h1>Livret d'<em>accueil</em></h1>
-          <div class="rule"></div>
-          <p>Bienvenue dans votre livret — accès, règles, adresses et urgences, à portée de main.</p>
-          <div class="hero-cta">
-            <button type="button" class="primary" onclick="openBot()">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 21l1.6-4.6A8.5 8.5 0 1121 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
-              Ouvrir l'assistant
-            </button>
-          </div>
+      <div class="ouv">
+        <h1><span class="geant">Livret d'</span><span class="geant">accueil</span></h1>
+        <div class="rond">
+          <picture>
+            <source media="(max-width:759px)" type="image/avif" srcset="assets/film/affiche-m-640.avif 640w, assets/film/affiche-m-1080.avif 1080w" sizes="100vw">
+            <source media="(max-width:759px)" srcset="assets/film/affiche-m-640.webp 640w, assets/film/affiche-m-1080.webp 1080w" sizes="100vw">
+            <source type="image/avif" srcset="assets/film/affiche-d-1280.avif 1280w, assets/film/affiche-d-1920.avif 1920w" sizes="100vw">
+            <img src="assets/film/affiche-d-1920.webp" width="1920" height="1080" alt="La cour du studio le soir" fetchpriority="high">
+          </picture>
+          <video muted loop playsinline preload="none" data-m="assets/film/film-m.mp4" data-d="assets/film/film-d.mp4" aria-hidden="true" tabindex="-1"></video>
+          <span class="sceau" aria-hidden="true"><svg viewBox="46 16 308 308" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="200" cy="170" r="150"/><circle cx="200" cy="92" r="17"/><path d="M150 96c8-10 20-10 28-2M222 94c8-8 20-8 28 2M120 300c-4-56-6-104-2-150M118 156c-16-10-24-22-26-38M120 168c14-12 20-24 20-40M118 182c-14-8-22-18-26-30M120 196c12-10 18-20 18-32M280 300c4-56 6-104 2-150M282 156c16-10 24-22 26-38M280 168c-14-12-20-24-20-40M282 182c14-8 22-18 26-30M280 196c-12-10-18-20-18-32M156 300V148h88v152M150 148h100M150 210h100M188 300v-52h24v52M150 262h100"/></svg></span>
+          <p class="h1" aria-hidden="true"><span class="geant">Livret d'</span><span class="geant">accueil</span></p>
         </div>
-        <a class="scrollcue" href="#guide-welcome" aria-label="Continuer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="ouv-bas">
+          <div class="saison-chip" data-saison-hello hidden></div>
+          <p>Bienvenue dans votre livret — accès, règles, adresses et urgences, à portée de main.</p>
+          <button type="button" class="btn or" onclick="openBot()">Ouvrir l'assistant</button>
+        </div>
       </div>
 
-      <div class="body" id="guide-welcome">
-        <div class="section-head reveal" style="--i:0"><span class="kicker">Le mot de l'hôte</span></div>
-        <p class="pull reveal" style="--i:1"><span class="drop">B</span>ienvenue chez nous. Vous trouverez dans ce livret tout le nécessaire : l'accès au logement, les infos pratiques, les règles de la maison, mes adresses coups de cœur et les numéros utiles.</p>
-        <div class="sign reveal" style="--i:2">— Théo</div>
+      <div class="corps" id="guide-welcome">
+        <div class="ronds">
+          <button type="button" class="r-nuit" onclick="jump('p-info')"><span class="ds " data-d="cle" aria-hidden="true"></span><span>Infos</span></button>
+          <button type="button" class="r-creme" onclick="jump('p-rules')"><span class="ds " data-d="pied" aria-hidden="true"></span><span>Règles</span></button>
+          <button type="button" class="r-lac" onclick="jump('p-spots')"><span class="ds " data-d="montagne" aria-hidden="true"></span><span>Adresses</span></button>
+          <button type="button" class="r-brique" onclick="jump('p-sos')"><span class="ds " data-d="telephone" aria-hidden="true"></span><span>Urgences</span></button>
+        </div>
 
-        <div class="hours reveal" style="--i:3" id="guide-hours">
-          <div><div class="sk">Arrivée</div><div class="sv" id="guide-arrive-time">16:00</div><div class="sx" id="guide-arrive-hint">à partir de</div></div>
-          <div><div class="sk">Départ</div><div class="sv" id="guide-depart-time">10:00</div><div class="sx" id="guide-depart-hint">avant</div></div>
+        <div class="mot">
+          <p><span class="drop">B</span>ienvenue chez nous. Vous trouverez dans ce livret tout le nécessaire : l'accès au logement, les infos pratiques, les règles de la maison, mes adresses coups de cœur et les numéros utiles.</p>
+          <p class="sign">— Théo</p>
+        </div>
+      </div>
+
+      <div class="heures">
+        <div class="hours" id="guide-hours">
+          <div><h2>Arrivée</h2><p class="sx" id="guide-arrive-hint">à partir de</p><p class="sv" id="guide-arrive-time">16:00</p></div>
+          <div><h2>Départ</h2><p class="sx" id="guide-depart-hint">avant</p><p class="sv" id="guide-depart-time">10:00</p></div>
         </div>
         <p class="hours-flex-note" id="guide-hours-note" hidden></p>
-
-        <div class="home-links reveal" style="--i:4">
-          <button type="button" onclick="jump('p-info')"><span class="hl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/></svg></span><span>Infos</span></button>
-          <button type="button" onclick="jump('p-rules')"><span class="hl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 6h11M8 12h11M8 18h11M5 6h.01M5 12h.01M5 18h.01"/></svg></span><span>Règles</span></button>
-          <button type="button" onclick="jump('p-spots')"><span class="hl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span><span>Adresses</span></button>
-          <button type="button" onclick="jump('p-sos')"><span class="hl-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4v8M12 16h.01"/><circle cx="12" cy="12" r="8"/></svg></span><span>Urgences</span></button>
-        </div>
-
-        <a class="guide-upsell reveal" style="--i:4" href="extras.html">
-          <span class="guide-upsell-badge">Dès 10&nbsp;€</span>
-          <div class="guide-upsell-kicker">Extras</div>
+        <a class="plus" href="extras.html">
           <h3>Arrivée dès 12h · Départ jusqu’à 14h</h3>
-          <p>10&nbsp;€ l’un, <b>15&nbsp;€ les deux</b>. Pour une cure&nbsp;: ménage + linge chaque semaine, 45&nbsp;€/sem.</p>
-          <span class="guide-upsell-cta">Voir les extras →</span>
+          <p>15&nbsp;€ l’un, <b>20&nbsp;€ les deux</b>. Pour une cure de plus de 14&nbsp;jours&nbsp;: ménage + linge chaque semaine, 45&nbsp;€/sem.</p>
+          <span class="btn">Voir les extras →</span>
+          <small>Extras réservables en ligne, sous réserve de disponibilité. Paiement sécurisé.</small>
         </a>
+      </div>
 
-        <a class="cta reveal" style="--i:6" onclick="openBot()" href="javascript:void(0)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 21l1.6-4.6A8.5 8.5 0 1121 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
-          Poser une question</a>
-        <a class="cta ghost reveal" style="--i:6;margin-top:10px" href="https://www.instagram.com/labonneaventure.aixlesbains/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-          Votre séjour vous plaît ? Suivez-nous sur Instagram</a>
-        <div class="note reveal" style="--i:7">Extras réservables en ligne, sous réserve de disponibilité. Paiement sécurisé.</div>
-        <div class="note reveal" style="--i:8">L'assistant du livret répond à vos questions à tout moment.</div>
+      <div class="corps fin">
+        <span class="ds " data-d="bulle" aria-hidden="true"></span>
+        <p class="petit">L'assistant du livret répond à vos questions à tout moment.</p>
+        <button type="button" class="btn" onclick="openBot()">Poser une question</button>
+        <a class="lien" href="https://www.instagram.com/labonneaventure.aixlesbains/" target="_blank" rel="noopener">Votre séjour vous plaît ? Suivez-nous sur Instagram</a>
       </div>
     </section>
 
     <!-- INFOS -->
     <section class="page" id="p-info">
-      <div class="body" style="padding-top:30px">
-        <div class="section-head reveal" style="--i:0"><span class="no">01</span><span class="kicker">Infos pratiques</span></div>
-        <h2 class="reveal" style="--i:0">Tout sous la <span class="it">main</span></h2>
+      <header class="tete t-nuit">
+        <p class="geant" aria-hidden="true">Infos</p>
+        <div class="tete-txt"><div><h2>Tout sous la <span class="it">main</span></h2></div><span class="ds " data-d="cle" aria-hidden="true"></span></div>
+      </header>
+      <div class="corps">
+        <h2>Arrivée <span class="it">autonome</span></h2>
+        <p class="lede">En quelques étapes simples, le jour comme le soir. Arrivée à partir de 16h00.</p>
+        <div class="adresse"><h3>Adresse</h3><p>9 rue Claude de Seyssel, 73100 Aix-les-Bains<br>Entrez dans la cour : immeuble n°9 au fond à gauche, appartement au rez-de-chaussée.</p></div>
+        <div class="pas-w"><svg class="fil" aria-hidden="true"><path pathLength="1" d=""/></svg><ol class="pas">
+          <li><span class="num">1</span><div><b>Trouvez l'entrée</b><span>Entrez dans la cour : immeuble n°9 au fond à gauche. L'appartement est au rez-de-chaussée.</span></div></li>
+          <li><span class="num">2</span><div><b>Récupérez les clés</b><span>Boîte à clés dans la boîte aux lettres du bas (3 boîtes blanches empilées, déjà ouverte). Code&nbsp;: <b>2004</b>. Vous y trouverez la clé de la porte et celle du portail. Merci de bien refermer la boîte aux lettres après usage&nbsp;!</span></div></li>
+          <li><span class="num">3</span><div><b>Le portail</b><span>Il est ouvert la plupart du temps. S'il est fermé, ouvrez-le avec la clé du portail — de l'intérieur, il s'ouvre simplement à la poignée.</span></div></li>
+        </ol></div>
+      </div>
 
-        <div class="divider reveal" style="--i:2"><span class="lab">Accès au logement</span><span class="ln"></span></div>
-        <h2 class="reveal" style="--i:2;font-size:26px">Arrivée <span class="it">autonome</span></h2>
-        <p class="lede reveal" style="--i:2">En quelques étapes simples, le jour comme le soir. Arrivée à partir de 16h00.</p>
-
-
-        <div class="info-list reveal" style="--i:2">
-          <div class="row"><div class="tok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 21s7-4.5 7-11a7 7 0 10-14 0c0 6.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><div class="k">Adresse</div><div class="v sm">9 rue Claude de Seyssel, 73100 Aix-les-Bains<br>Entrez dans la cour : immeuble n°9 au fond à gauche, appartement au rez-de-chaussée.</div></div></div>
+      <div class="codes">
+        <div class="code"><h2>Code boîte à clés</h2><p class="chiffres">2004</p><span class="ds " data-d="cle" aria-hidden="true"></span></div>
+        <div class="deux">
+          <div><h3>Les clés</h3><p>Tête ronde&nbsp;: la porte d'entrée<br>Tête triangulaire&nbsp;: le portail</p></div>
+          <div class="wifi"><h3>Wi-Fi</h3><p>Réseau&nbsp;: <b>SFR_LBA</b><br>Mot de passe&nbsp;: <b>LABONNEAVENTURE</b></p><span class="ds " data-d="wifi" aria-hidden="true"></span></div>
         </div>
+        <p class="depart"><b>Au départ</b>, remettez les clés dans la boîte à clés, refermez-la, brouillez les chiffres du code, puis refermez la boîte aux lettres. Merci&nbsp;!</p>
+      </div>
 
-        <div class="path closed reveal" style="--i:3">
-          <div class="steps timeline">
-            <div class="step"><div class="num">1</div><div><b>Trouvez l'entrée</b><span>Entrez dans la cour : immeuble n°9 au fond à gauche. L'appartement est au rez-de-chaussée.</span></div></div>
-            <div class="step"><div class="num">2</div><div><b>Récupérez les clés</b><span>Boîte à clés dans la boîte aux lettres du bas (3 boîtes blanches empilées, déjà ouverte). Code&nbsp;: <b style="font-weight:600">2004</b>. Vous y trouverez la clé de la porte et celle du portail. Merci de bien refermer la boîte aux lettres après usage&nbsp;!</span></div></div>
-            <div class="step"><div class="num">3</div><div><b>Le portail</b><span>Il est ouvert la plupart du temps. S'il est fermé, ouvrez-le avec la clé du portail — de l'intérieur, il s'ouvre simplement à la poignée.</span></div></div>
-          </div>
-        </div>
+      <div class="corps">
+        <h2>Au quotidien</h2>
+        <ul class="ligs">
+          <li><span class="ds " data-d="voiture" aria-hidden="true"></span><div><h3>Parking</h3><p>Parking gratuit de la résidence, juste devant. Sinon, dans les rues à proximité (voir « Se garer en ville » ci-dessous)</p></div></li>
+          <li><span class="ds " data-d="poubelle" aria-hidden="true"></span><div><h3>Poubelles</h3><p>Conteneurs derrière le Monoprix, 179 rue de Genève — pas de tri obligatoire, tout peut aller dans le même sac · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Monoprix%2C%20179%20rue%20de%20Gen%C3%A8ve%2C%2073100%20Aix-les-Bains&amp;travelmode=walking" target="_blank" rel="noopener">itinéraire</a><br>Pour trier : conteneurs emballages, papier et verre à 1 min à pied (environ 60 m) · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=45.69100,5.91274&amp;travelmode=walking" target="_blank" rel="noopener">itinéraire</a><img src="assets/poubelles-monoprix.jpg" alt="Les conteneurs derrière le Monoprix" loading="lazy" width="1140" height="492"></p></div></li>
+          <li><span class="ds " data-d="cafe" aria-hidden="true"></span><div><h3>Côté cuisine</h3><p>Réfrigérateur-congélateur, plaques à induction (2 feux), four à micro-ondes, bouilloire, cafetière Nespresso, vaisselle, verres et nécessaire de cuisine. Si la plaque est verrouillée : appuyez en même temps sur la touche B et sur la touche horloge pour la déverrouiller.</p></div></li>
+          <li><span class="ds " data-d="thermo" aria-hidden="true"></span><div><h3>Confort</h3><p>Climatisation / chauffage réversible (pompe à chaleur), stores occultants, linge de lit en coton, cintres. Gel douche, shampoing et savon fournis</p></div></li>
+          <li><span class="ds " data-d="projo" aria-hidden="true"></span><div><h3>Télé</h3><p>Toutes les chaînes de la TNT avec l'appli Free TV, déjà connectée — mode d'emploi dans « Regarder la télé » ci-dessous</p></div></li>
+          <li><span class="ds " data-d="fleur" aria-hidden="true"></span><div><h3>Extérieur &amp; services</h3><p>Patio / balcon privé avec mobilier, laverie automatique à proximité</p></div></li>
+        </ul>
+      </div>
 
-        <div class="tag reveal" style="--i:3">
-          <div class="lab">Code boîte à clés</div>
-          <div class="net" style="font-size:32px;letter-spacing:.18em;line-height:1.2;font-weight:600">2004</div>
-          <hr class="perf">
-          <div class="pwlab">Les clés</div>
-          <div class="pw" style="font-size:16px;letter-spacing:.02em;line-height:1.5;font-weight:400">Tête ronde&nbsp;: la porte d'entrée<br>Tête triangulaire&nbsp;: le portail</div>
-          <hr class="perf">
-          <div class="pwlab">Wi-Fi</div>
-          <div class="pw" style="font-size:17px;font-weight:400;font-family:'Jost';line-height:1.5">Réseau&nbsp;: <b style="font-weight:600">SFR_LBA</b><br>Mot de passe&nbsp;: <b style="font-weight:600">LABONNEAVENTURE</b></div>
+      <div class="tv">
+        <div class="tv-img"><img src="assets/film/cine.webp" width="900" height="1490" alt="Le vidéoprojecteur allumé au-dessus du lit" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-m="assets/film/cine.mp4" data-d="assets/film/cine.mp4" aria-hidden="true" tabindex="-1"></video></div>
+        <div class="tv-txt">
+          <h2>Regarder la télé</h2>
+          <p class="lede">Toutes les chaînes de la TNT (TF1, France 2, M6…), avec l'appli Free TV déjà connectée. Rien à payer, rien à créer.</p>
+          <div class="pas-w"><svg class="fil" aria-hidden="true"><path pathLength="1" d=""/></svg><ol class="pas">
+          <li><span class="num">1</span><div><b>Allumez le vidéoprojecteur</b><span>Avec sa télécommande.</span></div></li>
+          <li><span class="num">2</span><div><b>Ouvrez Free TV</b><span>Sur l'écran d'accueil du vidéoprojecteur, allez sur Free TV (le rond noir et rouge) et appuyez sur le bouton du milieu.</span></div></li>
+          <li><span class="num">3</span><div><b>Choisissez une chaîne</b><span>Toutes les chaînes s'affichent dans l'ordre : 1, 2, 3… Descendez avec les flèches, puis appuyez sur le bouton du milieu.</span></div></li>
+          <li><span class="num">4</span><div><b>Pour changer de chaîne</b><span>Appuyez sur la flèche retour, à gauche du bouton maison. Vous revenez à la liste des chaînes : choisissez-en une autre.</span></div></li>
+        </ol></div>
+          <p class="petit">En plus : le replay de chaque chaîne et Free Ciné, un catalogue de films et de séries.</p>
         </div>
+      </div>
 
-        <div class="callout reveal" style="--i:4">
-          <div class="ci"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg></div>
-          <p><b>Au départ</b>, remettez les clés dans la boîte à clés, refermez-la, brouillez les chiffres du code, puis refermez la boîte aux lettres. Merci&nbsp;!</p>
-        </div>
+      <div class="corps">
+        <h2>Se garer en ville</h2>
+        <ul class="ligs">
+          <li><span class="ds " data-d="voiture" aria-hidden="true"></span><div><h3>Parking de la résidence, gratuit</h3><p>Juste devant : vous y passez pour rejoindre le logement. Il est partagé entre les résidents.</p></div></li>
+        </ul>
+        <p class="lede">Stationnement en voirie en 2 zones. Les <b>30 premières minutes sont gratuites</b> (1×/demi-journée, à l'horodateur ou via l'appli Flowbird).</p>
+        <ul class="zones"><li class="z-orange"><h3>Zone orange · hyper-centre</h3><p>1 €/h · durée max 2h30</p></li><li class="z-verte"><h3>Zone verte · autour du centre</h3><p>0,50 €/h · durée max 8h</p></li><li class=""><h3>Horaires payants</h3><p>Lun–ven 9h–12h &amp; 14h–19h · samedi 9h–12h</p></li><li class=""><h3>Gratuit</h3><p>12h–14h &amp; 19h–9h chaque jour · samedi après-midi, dimanche &amp; fériés · souvent gratuit en périphérie</p></li></ul>
+        <p class="petit">L'appli <b>Flowbird</b> permet de payer et prolonger depuis le téléphone · <a href="https://www.aixlesbains.fr/mon-quotidien/mobilite-et-transports/en-voiture/stationnement-sur-voirie" target="_blank" rel="noopener">fiche complète de la ville</a></p>
+        <div class="adresse"><h3>Parking de la Chaudanne <span>· couvert, 24h/24</span></h3><p>Place de la Chaudanne, à quelques minutes à pied. Idéal pour stationner à l'abri sans contrainte d'horaire.<br>30 min gratuites · ~0,80 €/h · 18 € la journée · 9 € la nuit</p></div>
+      </div>
 
-        <div class="divider reveal" style="--i:5"><span class="lab">Au quotidien</span><span class="ln"></span></div>
-        <div class="info-list reveal" style="--i:5">
-          <div class="row"><div class="tok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 13l2-7h14l2 7M5 13h14v5a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1H8v1a1 1 0 01-1 1H6a1 1 0 01-1-1v-5z"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/></svg></div><div><div class="k">Parking</div><div class="v sm">Parking gratuit de la résidence, juste devant. Sinon, dans les rues à proximité (voir « Se garer en ville » ci-dessous)</div></div></div>
-          <div class="row"><div class="tok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7h18M3 7l1.5 12a1 1 0 001 1h11a1 1 0 001-1L19 7M9 7V4h6v3"/></svg></div><div><div class="k">Poubelles</div><div class="v sm">Conteneurs derrière le Monoprix, 179 rue de Genève — pas de tri obligatoire, tout peut aller dans le même sac · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Monoprix%2C%20179%20rue%20de%20Gen%C3%A8ve%2C%2073100%20Aix-les-Bains&amp;travelmode=walking" target="_blank" rel="noopener">itinéraire</a><br>Pour trier : conteneurs emballages, papier et verre à 1 min à pied (environ 60 m) · <a href="https://www.google.com/maps/dir/?api=1&amp;destination=45.69100,5.91274&amp;travelmode=walking" target="_blank" rel="noopener">itinéraire</a><img src="assets/poubelles-monoprix.jpg" alt="Les conteneurs derrière le Monoprix" loading="lazy" width="1140" height="492" style="display:block;width:100%;max-width:420px;height:auto;border-radius:12px;margin-top:10px"></div></div></div>
-          <div class="row"><div class="tok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 7h16M7 7V5a1 1 0 011-1h8a1 1 0 011 1v2M6 7l1 13a1 1 0 001 1h8a1 1 0 001-1l1-13"/></svg></div><div><div class="k">Côté cuisine</div><div class="v sm">Réfrigérateur-congélateur, plaques à induction (2 feux), four à micro-ondes, bouilloire, cafetière Nespresso, vaisselle, verres et nécessaire de cuisine. Si la plaque est verrouillée : appuyez en même temps sur la touche B et sur la touche horloge pour la déverrouiller.</div></div></div>
-          <div class="row"><div class="tok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v2m0 14v2M5 12H3m18 0h-2M6 6l1.5 1.5M18 6l-1.5 1.5"/><circle cx="12" cy="12" r="3.5"/></svg></div><div><div class="k">Confort</div><div class="v sm">Climatisation / chauffage réversible (pompe à chaleur), stores occultants, linge de lit en coton, cintres. Gel douche, shampoing et savon fournis</div></div></div>
-          <div class="row"><div class="tok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div><div class="k">Télé</div><div class="v sm">Toutes les chaînes de la TNT avec l'appli Free TV, déjà connectée — mode d'emploi dans « Regarder la télé » ci-dessous</div></div></div>
-          <div class="row"><div class="tok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12h18M3 12a9 9 0 0118 0M3 12a9 9 0 0018 0"/></svg></div><div><div class="k">Extérieur &amp; services</div><div class="v sm">Patio / balcon privé avec mobilier, laverie automatique à proximité</div></div></div>
-        </div>
-
-        <div class="divider reveal" style="--i:6"><span class="lab">Regarder la télé</span><span class="ln"></span></div>
-        <p class="lede reveal" style="--i:6">Toutes les chaînes de la TNT (TF1, France 2, M6…), avec l'appli Free TV déjà connectée. Rien à payer, rien à créer.</p>
-        <div class="path tv-steps reveal" style="--i:6">
-          <div class="steps timeline">
-            <div class="step"><div class="num">1</div><div><b>Allumez le vidéoprojecteur</b><span>Avec sa télécommande.</span></div></div>
-            <div class="step"><div class="num">2</div><div><b>Ouvrez Free TV</b><span>Sur l'écran d'accueil du vidéoprojecteur, allez sur Free TV (le rond noir et rouge) et appuyez sur le bouton du milieu.</span></div></div>
-            <div class="step"><div class="num">3</div><div><b>Choisissez une chaîne</b><span>Toutes les chaînes s'affichent dans l'ordre : 1, 2, 3… Descendez avec les flèches, puis appuyez sur le bouton du milieu.</span></div></div>
-            <div class="step"><div class="num">4</div><div><b>Pour changer de chaîne</b><span>Appuyez sur la flèche retour, à gauche du bouton maison. Vous revenez à la liste des chaînes : choisissez-en une autre.</span></div></div>
-          </div>
-        </div>
-        <p class="note reveal" style="--i:6">En plus : le replay de chaque chaîne et Free Ciné, un catalogue de films et de séries.</p>
-
-        <div class="divider reveal" style="--i:7"><span class="lab">Se garer en ville</span><span class="ln"></span></div>
-        <div class="info-list reveal" style="--i:7">
-          <div class="row"><div class="tok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 17V8h3.5a2.5 2.5 0 010 5H9"/></svg></div><div><div class="k">Parking de la résidence, gratuit</div><div class="v sm">Juste devant : vous y passez pour rejoindre le logement. Il est partagé entre les résidents.</div></div></div>
-        </div>
-        <p class="lede reveal" style="--i:7">Stationnement en voirie en 2 zones. Les <b style="font-weight:600;color:var(--ink)">30 premières minutes sont gratuites</b> (1×/demi-journée, à l'horodateur ou via l'appli Flowbird).</p>
-        <div class="zone-list reveal" style="--i:7">
-          <div class="zone"><span class="zdot" style="background:#d9971a"></span><div><div class="k">Zone orange · hyper-centre</div><div class="v">1 €/h · durée max 2h30</div></div></div>
-          <div class="zone"><span class="zdot" style="background:var(--sage)"></span><div><div class="k">Zone verte · autour du centre</div><div class="v">0,50 €/h · durée max 8h</div></div></div>
-          <div class="zone"><span class="zdot" style="background:#a9760f"></span><div><div class="k">Horaires payants</div><div class="v">Lun–ven 9h–12h &amp; 14h–19h · samedi 9h–12h</div></div></div>
-          <div class="zone"><span class="zdot" style="background:var(--sage-soft)"></span><div><div class="k">Gratuit</div><div class="v" style="font-size:13.5px">12h–14h &amp; 19h–9h chaque jour · samedi après-midi, dimanche &amp; fériés · souvent gratuit en périphérie</div></div></div>
-        </div>
-        <p class="note reveal" style="--i:7">L'appli <b style="font-weight:500">Flowbird</b> permet de payer et prolonger depuis le téléphone · <a href="https://www.aixlesbains.fr/mon-quotidien/mobilite-et-transports/en-voiture/stationnement-sur-voirie" target="_blank" rel="noopener">fiche complète de la ville</a></p>
-
-        <div class="info-list reveal" style="--i:7">
-          <div class="row"><div class="tok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 17V8h3.5a2.5 2.5 0 010 5H9"/></svg></div><div><div class="k">Parking de la Chaudanne <span style="font-weight:400;color:var(--sage)">· couvert, 24h/24</span></div><div class="v sm">Place de la Chaudanne, à quelques minutes à pied. Idéal pour stationner à l'abri sans contrainte d'horaire.<br>30 min gratuites · ~0,80 €/h · 18 € la journée · 9 € la nuit</div></div></div>
-        </div>
-
-        <div class="divider reveal" style="--i:8"><span class="lab">Votre hôte</span><span class="ln"></span></div>
-        <a class="emg host reveal" style="--i:8" onclick="openBot()" href="javascript:void(0)">
-          <div class="big"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 21l1.6-4.6A8.5 8.5 0 1121 11.5z"/></svg></div>
-          <div class="et"><b>Une question ?</b><span>L'assistant du livret vous répond à tout moment</span></div>
-          <div class="go">›</div>
-        </a>
-        <div class="note reveal" style="--i:8">En cas d'urgence, tous les numéros utiles sont dans l'onglet Urgences.</div>
+      <div class="corps fin">
+        <span class="ds " data-d="bulle" aria-hidden="true"></span>
+        <h2>Une question ?</h2>
+        <p class="petit">L'assistant du livret vous répond à tout moment</p>
+        <button type="button" class="btn" onclick="openBot()">Ouvrir l'assistant</button>
+        <p class="petit">En cas d'urgence, tous les numéros utiles sont dans l'onglet Urgences.</p>
       </div>
     </section>
 
     <!-- RÈGLES -->
     <section class="page" id="p-rules">
-      <div class="body" style="padding-top:30px">
-        <div class="section-head reveal" style="--i:0"><span class="no">02</span><span class="kicker">Règles de la maison</span></div>
-        <h2 class="reveal" style="--i:0">Pour le confort <span class="it">de tous</span></h2>
-        <p class="lede reveal" style="--i:0">Quelques règles simples pour que chacun passe un séjour serein.</p>
-
-        <div class="rule-list reveal" style="--i:1">
-          <div class="rule-item"><div class="rdot no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div><b>Pas de bruit</b><span>Merci de préserver la tranquillité du voisinage, surtout en soirée</span></div></div>
-          <div class="rule-item"><div class="rdot no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div><b>Non-fumeur à l'intérieur</b><span>Vous pouvez fumer en terrasse / au jardin</span></div></div>
-          <div class="rule-item"><div class="rdot no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div><b>Pas de fête ni d'événement</b><span>Le logement est en zone résidentielle</span></div></div>
-          <div class="rule-item"><div class="rdot yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Animaux bienvenus</b><span>Vos compagnons sont acceptés — merci d'en prendre soin comme chez vous</span></div></div>
-          <div class="rule-item"><div class="rdot yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Pas de tri sélectif</b><span>Tout va dans le même sac — c'est plus simple&#8239;!</span></div></div>
-          <div class="rule-item"><div class="rdot yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Esprit pieds nus</b><span>Comme à Bali — faites-vous plaisir</span></div></div>
-        </div>
-
-        <div class="callout reveal" style="--i:2">
-          <div class="ci"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18h6M10 21h4M12 2a6 6 0 00-4 10.5c.6.6 1 1.3 1 2.1V15h6v-.4c0-.8.4-1.5 1-2.1A6 6 0 0012 2z"/></svg></div>
-          <p>Un <b>détecteur de bruit</b> (et de fumée) est installé pour la sécurité et le confort de tous. Il mesure uniquement le niveau sonore — jamais de conversation, aucun enregistrement.</p>
-        </div>
-        <div class="callout reveal" style="--i:2">
-          <div class="ci"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></div>
-          <p><b>Le soir</b>, pensez à fermer les stores et les volets : cela réduit le bruit et garde la chambre fraîche et tranquille pour la nuit.</p>
-        </div>
-
-        <div class="divider reveal" style="--i:3"><span class="lab">Avant de partir</span><span class="ln"></span></div>
-
-
-        <div class="rule-list reveal" style="--i:3">
-          <div class="rule-item"><div class="rdot yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Faire la vaisselle</b><span>Lavez-la, séchez-la et rangez-la à sa place</span></div></div>
-          <div class="rule-item"><div class="rdot yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Fermer les volets de la porte d'entrée</b></div></div>
-          <div class="rule-item"><div class="rdot yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Sortir les poubelles</b><span>Les emplacements des conteneurs sont dans Infos pratiques › Poubelles</span></div></div>
-          <div class="rule-item"><div class="rdot yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Fermer le portail commun</b><span>Derrière vous, par courtoisie pour le voisinage</span></div></div>
-          <div class="rule-item"><div class="rdot yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Couper la clim / le chauffage</b><span>C'est la même unité — pensez à bien l'éteindre. Et fermez les fenêtres.</span></div></div>
-          <div class="rule-item"><div class="rdot yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l4 4L19 6"/></svg></div><div><b>Clés dans la boîte</b><span>Comme à votre arrivée</span></div></div>
-        </div>
-        <div class="callout reveal" style="--i:4">
-          <div class="ci"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M6 6v12a2 2 0 002 2h8a2 2 0 002-2V6M9 10h6"/></svg></div>
-          <p><b>Serviettes fournies</b> — elles sont à votre disposition pour tout le séjour. En cas de <b>dégât ou de tache</b> qui les rend inutilisables, une participation de <b>15&nbsp;€</b> par serviette vous sera demandée en dédommagement. Un petit geste : évitez le démaquillant et l'autobronzant dessus&#8239;!</p>
-        </div>
-        <div class="note reveal" style="--i:4">Merci de prendre soin du logement comme s'il était le vôtre.</div>
-
+      <header class="tete t-paille">
+        <p class="geant" aria-hidden="true">Règles</p>
+        <div class="tete-txt"><div><h2>Pour le confort <span class="it">de tous</span></h2><p>Quelques règles simples pour que chacun passe un séjour serein.</p></div><span class="ds " data-d="pied" aria-hidden="true"></span></div>
+      </header>
+      <div class="corps">
+        <ul class="regles">
+          <li><span class=dso><span class="ds " data-d="bruit" aria-hidden="true"></span><span class="ds barre" data-d="barre" aria-hidden="true"></span></span><div><h3>Pas de bruit</h3><p>Merci de préserver la tranquillité du voisinage, surtout en soirée</p></div></li>
+          <li><span class=dso><span class="ds " data-d="cigarette" aria-hidden="true"></span><span class="ds barre" data-d="barre" aria-hidden="true"></span></span><div><h3>Non-fumeur à l'intérieur</h3><p>Vous pouvez fumer en terrasse / au jardin</p></div></li>
+          <li><span class=dso><span class="ds " data-d="ballon" aria-hidden="true"></span><span class="ds barre" data-d="barre" aria-hidden="true"></span></span><div><h3>Pas de fête ni d'événement</h3><p>Le logement est en zone résidentielle</p></div></li>
+          <li><span class="ds " data-d="chien" aria-hidden="true"></span><div><h3>Animaux bienvenus</h3><p>Vos compagnons sont acceptés — merci d'en prendre soin comme chez vous</p></div></li>
+          <li><span class="ds " data-d="sac" aria-hidden="true"></span><div><h3>Pas de tri sélectif</h3><p>Tout va dans le même sac — c'est plus simple&#8239;!</p></div></li>
+          <li><span class="ds " data-d="pied" aria-hidden="true"></span><div><h3>Esprit pieds nus</h3><p>Comme à Bali — faites-vous plaisir</p></div></li>
+        </ul>
+      </div>
+      <div class="nuit2">
+        <div><span class="ds " data-d="bruit" aria-hidden="true"></span><p>Un <b>détecteur de bruit</b> (et de fumée) est installé pour la sécurité et le confort de tous. Il mesure uniquement le niveau sonore — jamais de conversation, aucun enregistrement.</p></div>
+        <div><span class="ds " data-d="lune" aria-hidden="true"></span><p><b>Le soir</b>, pensez à fermer les stores et les volets : cela réduit le bruit et garde la chambre fraîche et tranquille pour la nuit.</p></div>
+      </div>
+      <div class="corps">
+        <h2>Avant de partir</h2>
+        <ul class="regles">
+          <li><span class="ds " data-d="assiette" aria-hidden="true"></span><div><h3>Faire la vaisselle</h3><p>Lavez-la, séchez-la et rangez-la à sa place</p></div></li>
+          <li><span class="ds " data-d="volet" aria-hidden="true"></span><div><h3>Fermer les volets de la porte d'entrée</h3></div></li>
+          <li><span class="ds " data-d="poubelle" aria-hidden="true"></span><div><h3>Sortir les poubelles</h3><p>Les emplacements des conteneurs sont dans Infos pratiques › Poubelles</p></div></li>
+          <li><span class="ds " data-d="portail" aria-hidden="true"></span><div><h3>Fermer le portail commun</h3><p>Derrière vous, par courtoisie pour le voisinage</p></div></li>
+          <li><span class="ds " data-d="thermo" aria-hidden="true"></span><div><h3>Couper la clim / le chauffage</h3><p>C'est la même unité — pensez à bien l'éteindre. Et fermez les fenêtres.</p></div></li>
+          <li><span class="ds " data-d="cle" aria-hidden="true"></span><div><h3>Clés dans la boîte</h3><p>Comme à votre arrivée</p></div></li>
+        </ul>
+        <p class="depart"><b>Serviettes fournies</b> — elles sont à votre disposition pour tout le séjour. En cas de <b>dégât ou de tache</b> qui les rend inutilisables, une participation de <b>15&nbsp;€</b> par serviette vous sera demandée en dédommagement. Un petit geste : évitez le démaquillant et l'autobronzant dessus&#8239;!</p>
+        <p class="petit centre">Merci de prendre soin du logement comme s'il était le vôtre.</p>
       </div>
     </section>
 
     <!-- ADRESSES -->
     <section class="page" id="p-spots">
-      <div class="body spots-page" style="padding-top:30px">
-        <div class="section-head reveal" style="--i:0"><span class="no">03</span><span class="kicker">Nos coups de cœur</span></div>
-        <h2 class="reveal" style="--i:0">Les bonnes <span class="it">adresses</span></h2>
-        <p class="lede reveal" style="--i:0">Six coups de cœur autour du logement et du lac — à découvrir à pied ou en voiture.</p>
-
-        <div class="spots-map reveal" style="--i:1">
-          <div class="map-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Touchez un point pour lancer l’itinéraire</div>
+      <header class="tete t-lac">
+        <p class="geant" aria-hidden="true">Adresses</p>
+        <div class="tete-txt"><div><h2>Les bonnes <span class="it">adresses</span></h2><p>Six coups de cœur autour du logement et du lac — à découvrir à pied ou en voiture.</p></div><span class="ds " data-d="montagne" aria-hidden="true"></span></div>
+      </header>
+      <div class="corps">
+        <div class="carte">
+          <p class="petit">Touchez un point pour lancer l’itinéraire</p>
           <div id="map"></div>
           <div class="legend">
-            <span><i style="background:#d9971a"></i>Restaurant</span>
-            <span><i style="background:#5f8a6a"></i>Activité</span>
-            <span><i style="background:#0f2a4a"></i>Parking</span>
+            <span><i style="background:#E0812B"></i>Restaurant</span>
+            <span><i style="background:#3F7F7C"></i>Activité</span>
+            <span><i style="background:#10263F"></i>Parking</span>
           </div>
         </div>
-
-        <div class="spot-group reveal" style="--i:2">
-          <div class="spot-group-head"><span class="lab">Détente</span><span class="ln"></span></div>
-
-          <article class="spot">
-            <div class="spot-ph"><img src="/assets/spot-chevalley.jpg?v=1" alt="Thermes Chevalley — Aix-les-Bains" loading="lazy" width="800" height="640" decoding="async"></div>
-            <div class="spot-bd">
-              <div class="spot-cat">Spa · vue lac</div>
-              <h3>Spa Thermal Chevalley</h3>
-              <p>Bassins thermaux (34&nbsp;°C), hammams et saunas sur les hauteurs d’Aix — vue sur la ville et le lac.</p>
-              <dl class="spot-facts">
+        <section class="groupe"><h2>Détente</h2>
+          <article class="lieu">
+            <div class="lieu-h"><span class="lune"><img src="/assets/spot-chevalley.jpg?v=1" alt="Thermes Chevalley — Aix-les-Bains" loading="lazy" width="800" height="640" decoding="async"></span><span class="ds " data-d="thermes" aria-hidden="true"></span><div><p class="cat">Spa · vue lac</p><h3>Spa Thermal Chevalley</h3></div></div>
+            <div class="lieu-c"><p>Bassins thermaux (34&nbsp;°C), hammams et saunas sur les hauteurs d’Aix — vue sur la ville et le lac.</p>
+            <dl class="faits">
                 <div><dt>Tarif</dt><dd>≈ 25&nbsp;€ / jour</dd></div>
                 <div><dt>Horaires</dt><dd>7j/7 · 10h–19h</dd></div>
                 <div><dt>Accès</dt><dd>Sans réservation</dd></div>
               </dl>
-              <div class="spot-acts">
-                <a class="spot-btn" href="tel:+33479356866">Appeler</a>
-                <a class="spot-link" href="https://www.valvital.fr/Nos-stations-thermales/Aix-les-Bains-Station-thermale-d-Aix-les-Bains" target="_blank" rel="noopener">Infos &amp; tarifs</a>
-                <a class="spot-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.6930,5.9178" target="_blank" rel="noopener">Itinéraire</a>
-              </div>
-            </div>
+            <div class="acts"><a class="btn" href="tel:+33479356866">Appeler</a>
+                <a class="lien" href="https://www.valvital.fr/Nos-stations-thermales/Aix-les-Bains-Station-thermale-d-Aix-les-Bains" target="_blank" rel="noopener">Infos &amp; tarifs</a>
+                <a class="lien" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.6930,5.9178" target="_blank" rel="noopener">Itinéraire</a></div></div>
           </article>
-
-          <article class="spot">
-            <div class="spot-ph"><img src="/assets/spot-parenthese.jpg?v=1" alt="Spa La Parenthèse — bassin et détente" loading="lazy" width="800" height="640" decoding="async"></div>
-            <div class="spot-bd">
-              <div class="spot-cat">Spa · soins Sothys</div>
-              <h3>Spa La Parenthèse</h3>
-              <p>Aqua-détente, bassin extérieur et massages Sothys en plein centre (16 av. Charles de Gaulle).</p>
-              <dl class="spot-facts">
+          <article class="lieu">
+            <div class="lieu-h"><span class="lune"><img src="/assets/spot-parenthese.jpg?v=1" alt="Spa La Parenthèse — bassin et détente" loading="lazy" width="800" height="640" decoding="async"></span><span class="ds " data-d="fleur" aria-hidden="true"></span><div><p class="cat">Spa · soins Sothys</p><h3>Spa La Parenthèse</h3></div></div>
+            <div class="lieu-c"><p>Aqua-détente, bassin extérieur et massages Sothys en plein centre (16 av. Charles de Gaulle).</p>
+            <dl class="faits">
                 <div><dt>Horaires</dt><dd>Lun–jeu 10h–19h · ven–sam jusqu’à 20h · dim 10h–17h</dd></div>
                 <div><dt>Accès</dt><dd>Réservation conseillée (obligatoire le week-end)</dd></div>
               </dl>
-              <div class="spot-acts">
-                <a class="spot-btn" href="tel:+33479340905">Appeler</a>
-                <a class="spot-link" href="https://www.spa-parenthese-aix-les-bains.com/fr/" target="_blank" rel="noopener">Réserver</a>
-                <a class="spot-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.688858,5.9110198" target="_blank" rel="noopener">Itinéraire</a>
-              </div>
-            </div>
+            <div class="acts"><a class="btn" href="tel:+33479340905">Appeler</a>
+                <a class="lien" href="https://www.spa-parenthese-aix-les-bains.com/fr/" target="_blank" rel="noopener">Réserver</a>
+                <a class="lien" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.688858,5.9110198" target="_blank" rel="noopener">Itinéraire</a></div></div>
           </article>
-        </div>
-
-        <div class="spot-group reveal" style="--i:3">
-          <div class="spot-group-head"><span class="lab">Où manger</span><span class="ln"></span></div>
-
-          <article class="spot">
-            <div class="spot-ph"><img src="/assets/spot-temotions.jpg?v=1" alt="T-EmoTions — restaurant à Aix-les-Bains" loading="lazy" width="800" height="640" decoding="async"></div>
-            <div class="spot-bd">
-              <div class="spot-cat">Burgers · sur place &amp; à emporter</div>
-              <h3>T-EmoTions</h3>
-              <p>Près du Musée Aqualis : burgers maison thématiques — sur place ou à emporter.</p>
-              <dl class="spot-facts">
+        </section>
+        <section class="groupe"><h2>Où manger</h2>
+          <article class="lieu">
+            <div class="lieu-h"><span class="lune"><img src="/assets/spot-temotions.jpg?v=1" alt="T-EmoTions — restaurant à Aix-les-Bains" loading="lazy" width="800" height="640" decoding="async"></span><span class="ds " data-d="burger" aria-hidden="true"></span><div><p class="cat">Burgers · sur place &amp; à emporter</p><h3>T-EmoTions</h3></div></div>
+            <div class="lieu-c"><p>Près du Musée Aqualis : burgers maison thématiques — sur place ou à emporter.</p>
+            <dl class="faits">
                 <div><dt>Budget</dt><dd>€€</dd></div>
                 <div><dt>Plus</dt><dd>Click &amp; collect</dd></div>
               </dl>
-              <div class="spot-acts">
-                <a class="spot-btn" href="tel:+33987494560">Appeler</a>
-                <a class="spot-link" href="https://boutique.t-emotions.fr/" target="_blank" rel="noopener">Commander</a>
-                <a class="spot-link" href="https://www.google.com/maps/place/T-EmoTions/@45.6914829,5.9129504,17z" target="_blank" rel="noopener">Itinéraire</a>
-              </div>
-            </div>
+            <div class="acts"><a class="btn" href="tel:+33987494560">Appeler</a>
+                <a class="lien" href="https://boutique.t-emotions.fr/" target="_blank" rel="noopener">Commander</a>
+                <a class="lien" href="https://www.google.com/maps/place/T-EmoTions/@45.6914829,5.9129504,17z" target="_blank" rel="noopener">Itinéraire</a></div></div>
           </article>
-
-          <article class="spot">
-            <div class="spot-ph"><img src="/assets/spot-okanjou.jpg?v=2" alt="O'Kanjou — restaurant japonais à Aix-les-Bains" loading="lazy" width="1200" height="676" decoding="async"></div>
-            <div class="spot-bd">
-              <div class="spot-cat">Japonais · fusion asiatique</div>
-              <h3>O'Kanjou</h3>
-              <p>Comptoir intimiste en plein centre (25 av. Charles de Gaulle) — ramen, bô bun, pho et gyozas maison. Options végétariennes.</p>
-              <dl class="spot-facts">
+          <article class="lieu">
+            <div class="lieu-h"><span class="lune"><img src="/assets/spot-okanjou.jpg?v=2" alt="O'Kanjou — restaurant japonais à Aix-les-Bains" loading="lazy" width="1200" height="676" decoding="async"></span><span class="ds " data-d="ramen" aria-hidden="true"></span><div><p class="cat">Japonais · fusion asiatique</p><h3>O'Kanjou</h3></div></div>
+            <div class="lieu-c"><p>Comptoir intimiste en plein centre (25 av. Charles de Gaulle) — ramen, bô bun, pho et gyozas maison. Options végétariennes.</p>
+            <dl class="faits">
                 <div><dt>Budget</dt><dd>≈ 15–26&nbsp;€ / pers.</dd></div>
                 <div><dt>Horaires</dt><dd>Lun–mar, jeu–sam midi &amp; soir · dim soir · mer fermé</dd></div>
                 <div><dt>Plus</dt><dd>Sur place &amp; à emporter</dd></div>
               </dl>
-              <div class="spot-acts">
-                <a class="spot-btn" href="tel:+33983913480">Appeler</a>
-                <a class="spot-link" href="https://okanjouaix.com/" target="_blank" rel="noopener">Site web</a>
-                <a class="spot-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.687909,5.91147" target="_blank" rel="noopener">Itinéraire</a>
-              </div>
-            </div>
+            <div class="acts"><a class="btn" href="tel:+33983913480">Appeler</a>
+                <a class="lien" href="https://okanjouaix.com/" target="_blank" rel="noopener">Site web</a>
+                <a class="lien" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.687909,5.91147" target="_blank" rel="noopener">Itinéraire</a></div></div>
           </article>
-        </div>
-
-        <div class="spot-group reveal" style="--i:4">
-          <div class="spot-group-head"><span class="lab">Nature &amp; culture</span><span class="ln"></span></div>
-
-          <article class="spot">
-            <div class="spot-ph"><img src="/assets/spot-revard.jpg?v=1" alt="Belvédère du Mont Revard — vue sur le lac du Bourget" loading="lazy" width="800" height="640" decoding="async"></div>
-            <div class="spot-bd">
-              <div class="spot-cat">Panorama · ~1 530 m</div>
-              <h3>Belvédère du Mont Revard</h3>
-              <p>Le balcon mythique au-dessus du lac — vue à 360° sur le Bourget, les Bauges et la Chartreuse. Magique au coucher du soleil.</p>
-              <dl class="spot-facts">
+        </section>
+        <section class="groupe"><h2>Nature &amp; culture</h2>
+          <article class="lieu">
+            <div class="lieu-h"><span class="lune"><img src="/assets/spot-revard.jpg?v=1" alt="Belvédère du Mont Revard — vue sur le lac du Bourget" loading="lazy" width="800" height="640" decoding="async"></span><span class="ds " data-d="montagne" aria-hidden="true"></span><div><p class="cat">Panorama · ~1 530 m</p><h3>Belvédère du Mont Revard</h3></div></div>
+            <div class="lieu-c"><p>Le balcon mythique au-dessus du lac — vue à 360° sur le Bourget, les Bauges et la Chartreuse. Magique au coucher du soleil.</p>
+            <dl class="faits">
                 <div><dt>Accès</dt><dd>En voiture par la route du Revard</dd></div>
                 <div><dt>Idéal</dt><dd>Coucher de soleil</dd></div>
               </dl>
-              <div class="spot-acts">
-                <a class="spot-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.6647,5.9986" target="_blank" rel="noopener">Itinéraire</a>
-              </div>
-            </div>
+            <div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=45.6647,5.9986" target="_blank" rel="noopener">Itinéraire</a></div></div>
           </article>
-
-          <article class="spot">
-            <div class="spot-ph"><img src="/assets/spot-aqualis.jpg?v=1" alt="Aqualis — emblème du brochet, musée du lac" loading="lazy" width="800" height="640" decoding="async"></div>
-            <div class="spot-bd">
-              <div class="spot-cat">Musée du lac · Petit Port</div>
-              <h3>Aqualis</h3>
-              <p>Centre d’interprétation du lac du Bourget — visite immersive pour comprendre le lac, sa faune et son écosystème. Familles bienvenues.</p>
-              <dl class="spot-facts">
+          <article class="lieu">
+            <div class="lieu-h"><span class="lune"><img src="/assets/spot-aqualis.jpg?v=1" alt="Aqualis — emblème du brochet, musée du lac" loading="lazy" width="800" height="640" decoding="async"></span><span class="ds " data-d="poisson" aria-hidden="true"></span><div><p class="cat">Musée du lac · Petit Port</p><h3>Aqualis</h3></div></div>
+            <div class="lieu-c"><p>Centre d’interprétation du lac du Bourget — visite immersive pour comprendre le lac, sa faune et son écosystème. Familles bienvenues.</p>
+            <dl class="faits">
                 <div><dt>Adresse</dt><dd>52 esplanade Jean Murguet</dd></div>
                 <div><dt>Accès</dt><dd>Réservation recommandée</dd></div>
               </dl>
-              <div class="spot-acts">
-                <a class="spot-btn" href="https://aqualis-lacdubourget.fr/visiter-aqualis" target="_blank" rel="noopener">Réserver</a>
-                <a class="spot-link" href="https://aqualis-lacdubourget.fr/contact" target="_blank" rel="noopener">Horaires</a>
-                <a class="spot-link" href="https://g.page/aqualislacdubourget?gm" target="_blank" rel="noopener">Itinéraire</a>
-              </div>
-            </div>
+            <div class="acts"><a class="btn" href="https://aqualis-lacdubourget.fr/visiter-aqualis" target="_blank" rel="noopener">Réserver</a>
+                <a class="lien" href="https://aqualis-lacdubourget.fr/contact" target="_blank" rel="noopener">Horaires</a>
+                <a class="lien" href="https://g.page/aqualislacdubourget?gm" target="_blank" rel="noopener">Itinéraire</a></div></div>
           </article>
-        </div>
-
-        <p class="spots-note reveal" style="--i:5">Astuce : les points de la carte ouvrent l’itinéraire dans votre application GPS.</p>
+        </section>
+        <p class="petit centre">Astuce : les points de la carte ouvrent l’itinéraire dans votre application GPS.</p>
       </div>
     </section>
 
     <!-- URGENCES -->
     <section class="page" id="p-sos">
-      <div class="body sos" style="padding-top:30px">
-        <div class="section-head reveal" style="--i:0"><span class="no">04</span><span class="kicker">En cas de besoin</span></div>
-        <h2 class="reveal" style="--i:0">Urgences &amp; <span class="it">numéros utiles</span></h2>
-        <p class="lede reveal" style="--i:0">Touchez un numéro pour appeler directement.</p>
-
-        <div class="grid2 sos-nums">
-        <a class="emg red reveal" style="--i:1" href="tel:15"><div class="big">15</div><div class="et"><b>SAMU</b><span>Urgence médicale vitale</span></div></a>
-        <a class="emg red reveal" style="--i:1" href="tel:18"><div class="big">18</div><div class="et"><b>Pompiers</b><span>Incendie, accident, secours</span></div></a>
-        <a class="emg red reveal" style="--i:2" href="tel:17"><div class="big">17</div><div class="et"><b>Police / Gendarmerie</b><span>Forces de l'ordre</span></div></a>
-        <a class="emg reveal" style="--i:2" href="tel:112"><div class="big">112</div><div class="et"><b>Numéro d'urgence européen</b><span>Depuis tout téléphone, partout en Europe</span></div></a>
-        <a class="emg reveal" style="--i:3" href="tel:114"><div class="big">114</div><div class="et"><b>Urgences — sourds &amp; malentendants</b><span>Par SMS ou visio</span></div></a>
+      <header class="tete t-brique">
+        <p class="geant" aria-hidden="true">Urgences</p>
+        <div class="tete-txt"><div><h2>Urgences &amp; <span class="it">numéros utiles</span></h2><p>Touchez un numéro pour appeler directement.</p></div><span class="ds " data-d="telephone" aria-hidden="true"></span></div>
+      </header>
+      <div class="corps">
+        <div class="urg">
+          <a class="rouge" href="tel:15"><strong>15</strong><span><b>SAMU</b><span>Urgence médicale vitale</span></span></a>
+          <a class="rouge" href="tel:18"><strong>18</strong><span><b>Pompiers</b><span>Incendie, accident, secours</span></span></a>
+          <a class="rouge" href="tel:17"><strong>17</strong><span><b>Police / Gendarmerie</b><span>Forces de l'ordre</span></span></a>
+          <a class="" href="tel:112"><strong>112</strong><span><b>Numéro d'urgence européen</b><span>Depuis tout téléphone, partout en Europe</span></span></a>
+          <a class="" href="tel:114"><strong>114</strong><span><b>Urgences — sourds &amp; malentendants</b><span>Par SMS ou visio</span></span></a>
         </div>
-
-        <div class="divider reveal" style="--i:4"><span class="lab">Santé à proximité</span><span class="ln"></span></div>
-        <div class="svc reveal" style="--i:4">
-          <div class="sh"><h4>Hôpital Grand Port — Urgences</h4><div class="sub">49 av. du Grand Port, 73100 Aix-les-Bains · ouvert 24h/24</div></div>
-          <div class="acts"><a class="call" href="tel:0479886111">Appeler</a><a class="site" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hopital+Grand+Port+Aix-les-Bains" target="_blank" rel="noopener">Itinéraire</a></div>
-        </div>
-        <div class="svc reveal" style="--i:5">
-          <div class="sh"><h4>Pharmacie de garde</h4><div class="sub">La pharmacie ouverte la plus proche, jour et nuit</div></div>
-          <div class="acts"><a class="call" href="tel:3237">Appeler le 3237</a><a class="site" href="https://www.aixlesbains.fr/mon-quotidien/solidarite-et-sante/pharmacies-de-garde" target="_blank" rel="noopener">Voir le planning</a></div>
-        </div>
-        <div class="svc reveal" style="--i:6">
-          <div class="sh"><h4>Médecin de garde</h4><div class="sub">Conseil médical non vital (soir, week-end, jours fériés)</div></div>
-          <div class="acts"><a class="call" href="tel:116117">Appeler le 116 117</a></div>
-        </div>
-
-        <div class="divider reveal" style="--i:7"><span class="lab">Défibrillateurs (DAE)</span><span class="ln"></span></div>
-        <div class="defib-map reveal" style="--i:7">
-          <p class="defib-lede">En cas d'arrêt cardiaque, chaque minute compte. La carte officielle recense les défibrillateurs automatiques à proximité — appareils simples d'utilisation, même sans formation.</p>
-          <div class="map-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Touchez un point pour l'itinéraire · géolocalisation possible</div>
+        <section class="sante"><h2>Santé à proximité</h2><span class="ds " data-d="croix" aria-hidden="true"></span>
+        <ul>
+          <li><h3>Hôpital Grand Port — Urgences</h3><p>49 av. du Grand Port, 73100 Aix-les-Bains · ouvert 24h/24</p><div class="acts"><a class="btn" href="tel:0479886111">Appeler</a><a class="lien" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hopital+Grand+Port+Aix-les-Bains" target="_blank" rel="noopener">Itinéraire</a></div></li>
+          <li><h3>Pharmacie de garde</h3><p>La pharmacie ouverte la plus proche, jour et nuit</p><div class="acts"><a class="btn" href="tel:3237">Appeler le 3237</a><a class="lien" href="https://www.aixlesbains.fr/mon-quotidien/solidarite-et-sante/pharmacies-de-garde" target="_blank" rel="noopener">Voir le planning</a></div></li>
+          <li><h3>Médecin de garde</h3><p>Conseil médical non vital (soir, week-end, jours fériés)</p><div class="acts"><a class="btn" href="tel:116117">Appeler le 116 117</a></div></li>
+        </ul></section>
+        <section class="dae"><h2>Défibrillateurs (DAE)</h2><span class="ds " data-d="coeur" aria-hidden="true"></span>
+          <p class="lede">En cas d'arrêt cardiaque, chaque minute compte. La carte officielle recense les défibrillateurs automatiques à proximité — appareils simples d'utilisation, même sans formation.</p>
+          <p class="petit">Touchez un point pour l'itinéraire · géolocalisation possible</p>
           <iframe class="defib-frame" title="Carte des défibrillateurs à proximité" allow="fullscreen; geolocation; clipboard-read; clipboard-write" sandbox="allow-scripts allow-same-origin" scrolling="no" data-src="https://www.defibrillateurs.info/index.php?citycode=73008"></iframe>
-          <p class="defib-open"><a class="defib-open-link" href="https://www.defibrillateurs.info/index.php?citycode=73008" target="_blank" rel="noopener">Ouvrir la carte en plein écran</a></p>
-          <p class="defib-note">Source : <a href="https://www.aixlesbains.fr/mon-quotidien/solidarite-et-sante/defribrillateurs-automatiques" target="_blank" rel="noopener">Ville d'Aix-les-Bains</a> · base nationale Géo'DAE</p>
-        </div>
-
-        <div class="divider reveal" style="--i:8"><span class="lab">Votre hôte</span><span class="ln"></span></div>
-        <a class="emg host reveal" style="--i:8" href="https://wa.me/33650929827" target="_blank" rel="noopener"><div class="big"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 21l2.2-5.3A8.5 8.5 0 1121 11.5z"/></svg></div><div class="et"><b>Contacter Théo</b><span>Pour tout souci dans le logement — réponse par message</span></div></a>
-        <div class="note reveal" style="--i:9">Autres numéros : Enfance en danger 119 · Violences femmes 3919 · Centre antipoison (Lyon) 04 72 11 69 11.</div>
-        <div class="footer-credit reveal" style="--i:9">
-          <span>La Bonne Aventure · Aix-les-Bains · <a href="mentions-legales.html">Mentions légales</a></span>
-        </div>
+          <p><a class="btn clair" href="https://www.defibrillateurs.info/index.php?citycode=73008" target="_blank" rel="noopener">Ouvrir la carte en plein écran</a></p>
+          <p class="petit">Source : <a href="https://www.aixlesbains.fr/mon-quotidien/solidarite-et-sante/defribrillateurs-automatiques" target="_blank" rel="noopener">Ville d'Aix-les-Bains</a> · base nationale Géo'DAE</p>
+        </section>
+      </div>
+      <div class="corps fin">
+        <span class="ds " data-d="bulle" aria-hidden="true"></span>
+        <h2>Votre hôte</h2>
+        <p class="petit">Pour tout souci dans le logement — réponse par message</p>
+        <a class="btn" href="https://wa.me/33650929827" target="_blank" rel="noopener">Contacter Théo</a>
+        <p class="petit">Autres numéros : Enfance en danger 119 · Violences femmes 3919 · Centre antipoison (Lyon) 04 72 11 69 11.</p>
+        <p class="petit">La Bonne Aventure · Aix-les-Bains · <a href="mentions-legales.html">Mentions légales</a></p>
       </div>
     </section>
 
   </div>
 
-  <button type="button" class="bot-fab" onclick="openBot()" aria-label="Poser une question">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 21l1.6-4.6A8.5 8.5 0 1121 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
-  </button>
+  <button type="button" class="bot-fab" onclick="openBot()" aria-label="Poser une question"><span class="ds " data-d="bulle" aria-hidden="true"></span></button>
   <div class="bot-panel" id="botPanel">
     <div class="bot-head">
-      <div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3C8 7 6 12 6 21c6-2 11-7 13-13C16 6 14 5 12 3z"/></svg></div>
+      <div class="av"><span class="ds " data-d="bulle" aria-hidden="true"></span></div>
       <div><h4>Assistant La Bonne Aventure</h4><div class="st">Réponses instantanées 7j/7</div></div>
       <button type="button" class="x" onclick="closeBot()" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
@@ -614,13 +519,13 @@
   function initMap(){
     if(_map){ _map.invalidateSize(); return; }
     var places=[
-      {name:"Spa Thermal Chevalley", cat:"Activité", color:"#5f8a6a", lat:45.6930, lng:5.9178},
-      {name:"T-EmoTions", cat:"Restaurant", color:"#d9971a", lat:45.69148, lng:5.91295},
-      {name:"O'Kanjou", cat:"Restaurant", color:"#d9971a", lat:45.687909, lng:5.91147},
-      {name:"Spa La Parenthèse", cat:"Activité", color:"#5f8a6a", lat:45.688858, lng:5.9110198},
-      {name:"Belvédère du Mont Revard", cat:"Activité", color:"#5f8a6a", lat:45.6647, lng:5.9986},
-      {name:"Aqualis — musée du lac", cat:"Activité", color:"#5f8a6a", lat:45.69265, lng:5.90862},
-      {name:"Parking de la Chaudanne", cat:"Parking", color:"#0f2a4a", lat:45.6889, lng:5.9088}
+      {name:"Spa Thermal Chevalley", cat:"Activité", color:"#3F7F7C", lat:45.6930, lng:5.9178},
+      {name:"T-EmoTions", cat:"Restaurant", color:"#E0812B", lat:45.69148, lng:5.91295},
+      {name:"O'Kanjou", cat:"Restaurant", color:"#E0812B", lat:45.687909, lng:5.91147},
+      {name:"Spa La Parenthèse", cat:"Activité", color:"#3F7F7C", lat:45.688858, lng:5.9110198},
+      {name:"Belvédère du Mont Revard", cat:"Activité", color:"#3F7F7C", lat:45.6647, lng:5.9986},
+      {name:"Aqualis — musée du lac", cat:"Activité", color:"#3F7F7C", lat:45.69265, lng:5.90862},
+      {name:"Parking de la Chaudanne", cat:"Parking", color:"#10263F", lat:45.6889, lng:5.9088}
     ];
     _map=L.map("map",{scrollWheelZoom:false}).setView([45.70,5.92],11);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"&copy; OpenStreetMap"}).addTo(_map);
@@ -692,8 +597,8 @@
 
 
 </script>
-<script src="assets/i18n.js?v=12"></script>
-<script src="assets/i18n-guide-dict.js?v=9"></script>
+<script src="assets/i18n.js?v=23"></script>
+<script src="assets/i18n-guide-dict.js?v=10"></script>
 <script>
 window.BOT_AN_EN = {"Le portail est ouvert la plupart du temps. S'il est fermé, ouvrez-le avec la clé du portail (dans la boîte à clés) ; de l'intérieur, il s'ouvre simplement à la poignée.": "The gate is open most of the time. If it's locked, use the gate key (in the lockbox); from the inside it opens simply with the handle.", "La résidence a un parking collectif gratuit, juste devant : vous y passez pour rejoindre le logement. S'il est plein : stationnement gratuit et payant dans les rues à proximité. Pour du couvert : le Parking de la Chaudanne (souterrain, 24h/24) — 30 min gratuites, ~0,80 €/h, 18 € la journée, 9 € la nuit. En voirie : 30 min gratuites puis zone orange 1 €/h ou zone verte 0,50 €/h (appli Flowbird).": "The residence has a free shared car park right outside: you walk through it to reach the studio. If it's full: free and paid parking on nearby streets. For covered parking: La Chaudanne car park (underground, 24/7) — 30 min free, ~€0.80/h, €18/day, €9/night. On-street: 30 min free then orange zone €1/h or green zone €0.50/h (Flowbird app).", "Oui, les animaux sont les bienvenus ! Merci d'en prendre soin comme si le logement était le vôtre.": "Yes, pets are welcome! Please look after them as if the flat were your own.", "Le logement est non-fumeur à l'intérieur. Vous pouvez fumer en terrasse / au jardin.": "The flat is non-smoking indoors. You may smoke on the terrace / in the garden.", "Merci de préserver le calme, surtout en soirée (zone résidentielle). Un détecteur mesure uniquement le niveau sonore (jamais de conversation). Le soir, pensez à fermer stores et volets pour réduire le bruit.": "Please keep things quiet, especially in the evening (residential area). A detector only measures sound level (never conversations). In the evening, close blinds and shutters to reduce noise.", "Merci de faire la vaisselle : lavez-la, séchez-la et rangez-la à sa place (il n'y a pas de lave-vaisselle).": "Please do the dishes: wash, dry and put them back in their place (there's no dishwasher).", "La climatisation et le chauffage sont assurés par la même unité (pompe à chaleur réversible). Pensez à bien l'éteindre en quittant le logement.": "A/C and heating come from the same unit (reversible heat pump). Remember to switch it off fully when you leave.", "Une cafetière Nespresso est à votre disposition dans la kitchenette. Pour l'utiliser : 1) vérifiez qu'il y a de l'eau dans le réservoir, 2) allumez la machine et attendez que le voyant soit fixe, 3) levez le levier, insérez une capsule, rabaissez le levier, 4) placez votre tasse et appuyez sur le bouton. Jetez la capsule usagée après le café.": "A Nespresso machine is available in the kitchenette. To use it: 1) check there's water in the tank, 2) turn the machine on and wait for a steady light, 3) lift the lever, insert a capsule, lower the lever, 4) place your cup and press the button. Discard the used capsule after your coffee.", "La kitchenette est équipée : réfrigérateur-congélateur, plaques à induction (2 feux), four à micro-ondes, bouilloire, cafetière Nespresso, vaisselle, verres et nécessaire de cuisine. Si la plaque est verrouillée : appuyez en même temps sur B et sur la touche horloge.": "The kitchenette is equipped: fridge-freezer, induction hob (2 rings), microwave, kettle, Nespresso machine, crockery, glasses and kitchen essentials. If the hob is locked: press B and the clock button at the same time to unlock it.", "Les plaques sont à induction (2 feux). Si elles sont verrouillées, appuyez en même temps sur la touche B et sur la touche horloge pour les déverrouiller.": "The hob is induction (2 rings). If it is locked, press the B button and the clock button at the same time to unlock it.", "Oui ! 1) Allumez le vidéoprojecteur. 2) Ouvrez l'appli Free TV (déjà connectée). 3) Choisissez une chaîne dans la liste (1, 2, 3…) et appuyez sur le bouton du milieu. 4) Pour changer de chaîne, appuyez sur la flèche retour, à gauche du bouton maison, et choisissez-en une autre. Vous avez aussi le replay et Free Ciné (films et séries). Tout est expliqué dans l'onglet Infos.": "Yes! 1) Turn on the projector. 2) Open the Free TV app (already signed in). 3) Pick a channel from the list (1, 2, 3…) and press the middle button. 4) To change channel, press the back arrow, to the left of the home button, and pick another one. You also get catch-up and Free Ciné (films and series). It's all explained in the Info tab.", "Deux belles adresses : le Spa Thermal Chevalley (bassins thermaux, vue lac) et le Spa La Parenthèse (16 av. Charles de Gaulle, soins Sothys, aqua-détente). Détails dans l'onglet Adresses.": "Two lovely options: Chevalley Thermal Spa (thermal pools, lake view) and Spa La Parenthèse (16 av. Charles de Gaulle, Sothys treatments, aqua-relaxation). Details in the Spots tab.", "À ne pas manquer : le Belvédère du Mont Revard (panorama à 360°, magique au coucher du soleil). Itinéraire dans l'onglet Adresses.": "Not to be missed: the Mont Revard Belvedere (360° panorama, magical at sunset). Directions in the Spots tab.", "En cas d'urgence : 15 (SAMU), 18 (pompiers), 17 (police), 112 (n° européen). Hôpital Grand Port (urgences 24h/24), pharmacie de garde au 3237. Tout est détaillé dans l'onglet Urgences.": "In an emergency: 15 (ambulance), 18 (fire), 17 (police), 112 (European number). Grand Port Hospital (A&E 24/7), on-call pharmacy at 3237. Everything is detailed in the Emergencies tab.", "L'eau du robinet est potable dans tout le logement (cuisine et salle d'eau).": "Tap water is drinkable throughout the flat (kitchen and bathroom).", "Avec plaisir 🌴 Bon séjour à La Bonne Aventure !": "My pleasure 🌴 Enjoy your stay at La Bonne Aventure!", "Oui ! Un porte-vélo est à votre disposition pour ranger vos vélos. Aix-les-Bains et le lac du Bourget sont parfaits à vélo (véloroute, Bauges). Pensez à un antivol, le porte-vélo n'étant pas dans un local fermé.": "Yes! A bike rack is available to store your bikes. Aix-les-Bains and Lake Bourget are perfect by bike (cycle route, Bauges). Bring a lock, as the rack isn't in a locked room.", "Bonjour et bienvenue à La Bonne Aventure 🌴 Posez-moi votre question : accès, parking, équipements, bonnes adresses…": "Hello and welcome to La Bonne Aventure 🌴 Ask me anything: access, parking, amenities, good spots…", "Il n'y a pas de lave-linge dans le logement, mais plusieurs laveries automatiques se trouvent à proximité.": "There's no washing machine in the flat, but several launderettes are located nearby.", "Oui, un sèche-cheveux est à votre disposition dans le logement.": "Yes, a hairdryer is available in the flat.", "Il n'y a pas de fer à repasser, mais un défroisseur vapeur est à votre disposition pour vos vêtements.": "There's no iron, but a garment steamer is available for your clothes.", "L'accès au logement se fait par quatre petites marches au total. Il n'y a pas d'ascenseur. Le logement n'est pas adapté aux personnes à mobilité réduite.": "Access to the flat is via four small steps in total. There's no lift. The flat isn't suitable for people with reduced mobility.", "Le logement n'est pas adapté pour accueillir des enfants en bas âge — il n'y a pas d'équipement bébé (lit parapluie, chaise haute).": "The flat isn't suitable for hosting young children — there's no baby equipment (travel cot, high chair).", "Rien de particulier à savoir : l'eau chaude est disponible dès le début de votre réservation, dans la cuisine comme dans la salle d'eau.": "Nothing special to know: hot water is available from the start of your booking, in both the kitchen and the bathroom.", "En cas de souci technique dans le logement (électricité, eau, équipement…), le plus simple est de me contacter directement — je vous réponds au plus vite et on règle ça ensemble. Mon contact est dans l'onglet Urgences.": "If there's a technical issue in the flat (electricity, water, equipment…), the simplest is to contact me directly — I'll reply as fast as I can and we'll sort it out together. My contact is in the Emergencies tab.", "Vous êtes en plein centre-ville, donc tout est à portée de main. Un Monoprix se trouve à environ 200 m sur la gauche, et plusieurs boulangeries sont à proximité immédiate.": "You're right in the town centre, so everything is close by. A Monoprix is about 200 m to the left, and several bakeries are right nearby.", "L'arrivée est autonome dès 16h00. Adresse : 9 rue Claude de Seyssel, 73100 Aix-les-Bains — entrez dans la cour, immeuble n°9 au fond à gauche, rez-de-chaussée. Boîte à clés dans la boîte aux lettres du bas (3 boîtes blanches empilées, déjà ouverte). Code : 2004. Vous y trouverez la clé de la porte et celle du portail — pensez à refermer la boîte aux lettres. Au départ, remettez les clés, refermez la boîte à clés, brouillez le code et refermez la boîte aux lettres.": "Self check-in from 4:00 pm. Address: 9 rue Claude de Seyssel, 73100 Aix-les-Bains — enter the courtyard, building no. 9 at the back on the left, ground floor. Lockbox in the lower mailbox (3 stacked white boxes, already open). Code: 2004. You'll find the door key and the gate key there — please close the mailbox after use. On departure, put the keys back, close the lockbox, scramble the code and close the mailbox.", "9 rue Claude de Seyssel, 73100 Aix-les-Bains. Entrez dans la cour : immeuble n°9 au fond à gauche, appartement au rez-de-chaussée. Le détail de l'accès et le code de la boîte à clés sont dans l'onglet Infos.": "9 rue Claude de Seyssel, 73100 Aix-les-Bains. Enter the courtyard: building no. 9 at the back on the left, ground-floor flat. Access details and the lockbox code are in the Info tab.", "Pour une cuisine asiatique en centre-ville : O'Kanjou, 25 av. Charles de Gaulle — ramen, bô bun, pho et gyozas dans un comptoir intimiste. Sur place ou à emporter. Détails dans l'onglet Adresses.": "For Asian food in the town centre: O'Kanjou, 25 av. Charles de Gaulle — ramen, bô bun, pho and gyozas in an intimate counter setting. Dine in or takeaway. Details in the Spots tab.", "Plein de choses à faire autour du logement ! Côté nature : le lac du Bourget (~5 min en voiture) et une belle montée au Mont Revard. Côté détente : les spas thermaux (Chevalley et La Parenthèse). Côté tables : T-EmoTions (snacks maison, poke bowls) et O'Kanjou (cuisine asiatique). Retrouvez tout, avec la carte et les itinéraires, dans l'onglet Adresses.": "Plenty to do around the flat! Nature: Lake Bourget (~5 min by car) and a lovely climb up Mont Revard. Relaxation: the thermal spas (Chevalley and La Parenthèse). Food: T-EmoTions (homemade snacks, poke bowls) and O'Kanjou (Asian cuisine). Find it all, with the map and directions, in the Spots tab.", "Deux adresses sympas : T-EmoTions, près du Musée Aqualis — snacks maison, poke bowls et desserts ; et O'Kanjou (25 av. Charles de Gaulle), comptoir japonais — ramen, bô bun, pho. Tout est sur la carte de l'onglet Adresses.": "Two great picks: T-EmoTions, near the Aqualis museum — homemade snacks, poke bowls and desserts; and O'Kanjou (25 av. Charles de Gaulle), a Japanese counter — ramen, bô bun, pho. All on the map in the Spots tab.", "Le lac du Bourget est à environ 5 minutes en voiture. Pour se baigner : la plage municipale d'Aix-les-Bains (Aqualac), au bord de l'esplanade du lac — idéale aussi pour les balades au bord de l'eau.": "Lake Bourget is about 5 minutes by car. For swimming: Aix-les-Bains' municipal beach (Aqualac), by the lakeside esplanade — also great for walks along the water.", "Le logement dispose du Wi-Fi. Réseau : SFR_LBA — Mot de passe : LABONNEAVENTURE. Connexion fibre (environ 38 Mbps), parfaite pour le télétravail et les visios. Vous retrouvez ces identifiants dans l'onglet Infos.": "The flat has Wi-Fi. Network: SFR_LBA — Password: LABONNEAVENTURE. Fibre connection (about 38 Mbps), great for remote work and video calls. You'll also find these in the Info tab.", "Arrivée à partir de 16h00 et départ avant 10h00. Besoin de plus de flexibilité ? Arrivée dès 12h (15 €), départ jusqu’à 14h (15 €), ou <a href='extras.html'><b>les deux pour 20 €</b></a>.": "Check-in from 4:00 pm and check-out before 10:00 am. Need more flexibility? Arrive from 12:00 (€15), leave as late as 2:00 pm (€15), or <a href='extras.html'><b>both for €20</b></a>.", "L'arrivée se fait à partir de 16h00, en autonomie via la boîte à clés. Vous pouvez arriver plus tôt dès 12h avec l’option <a href='extras.html'>Arrivée anticipée (15 €)</a> — ou le <a href='extras.html'><b>pack arrivée + départ à 20 €</b></a>.": "Check-in is from 4:00 pm, self-service via the lockbox. You can arrive earlier, from 12:00, with the <a href='extras.html'>Early check-in option (€15)</a> — or the <a href='extras.html'><b>check-in + check-out pack for €20</b></a>.", "Le départ se fait avant 10h00. Si vous avez un train plus tard, le <a href='extras.html'>Départ tardif jusqu’à 14h (15 €)</a> — ou le <a href='extras.html'><b>pack à 20 €</b></a>. Avant de partir : vaisselle, poubelles aux conteneurs (emplacements dans Infos pratiques › Poubelles), clim/chauffage off, fenêtres/volets/portail fermés, clés dans la boîte.": "Check-out is before 10:00 am. If your train is later, there's <a href='extras.html'>Late check-out until 2:00 pm (€15)</a> — or the <a href='extras.html'><b>€20 pack</b></a>. Before leaving: dishes, bins to the containers (locations in Practical info › Bins), A/C-heating off, windows/shutters/gate closed, keys in the lockbox.", "Oui ! Arrivée anticipée dès 12h (15 €), départ tardif jusqu’à 14h (15 €), ou <a href='extras.html'><b>les deux pour 20 €</b></a>. Pour une cure : <a href='extras.html'><b>Pack curiste ménage + linge à 45 €/sem.</b></a>": "Yes! Early check-in from 12:00 (€15), late check-out until 2:00 pm (€15), or <a href='extras.html'><b>both for €20</b></a>. For a spa cure: <a href='extras.html'><b>Curist pack — cleaning + linen at €45/week.</b></a>", "Pour les cures et les séjours de plus de 14 jours, le <a href='extras.html'><b>Pack curiste</b></a> inclut un ménage + renouvellement du linge une fois par semaine, à <b>45 €/sem.</b> On compte le nombre de <b>samedis</b> entre votre arrivée et votre départ (1 à 4). Réservation en ligne sous réserve de planning.": "For spa cures and stays of more than 14 days, the <a href='extras.html'><b>Curist pack</b></a> includes cleaning + fresh linen once a week, at <b>€45/week</b>. We count the number of <b>Saturdays</b> between your arrival and departure (1 to 4). Book online, subject to scheduling.", "Les conteneurs sont derrière le Monoprix, 179 rue de Genève : <a href='https://www.google.com/maps/dir/?api=1&destination=Monoprix%2C%20179%20rue%20de%20Gen%C3%A8ve%2C%2073100%20Aix-les-Bains&travelmode=walking' target='_blank'>itinéraire</a>. Pas de tri obligatoire : tout peut aller dans le même sac. Pour trier, des conteneurs emballages, papier et verre sont à 1 min à pied (environ 60 m) : <a href='https://www.google.com/maps/dir/?api=1&destination=45.69100,5.91274&travelmode=walking' target='_blank'>itinéraire</a>.": "The containers are behind the Monoprix, 179 rue de Genève: <a href='https://www.google.com/maps/dir/?api=1&destination=Monoprix%2C%20179%20rue%20de%20Gen%C3%A8ve%2C%2073100%20Aix-les-Bains&travelmode=walking' target='_blank'>directions</a>. No sorting required: everything can go in the same bag. If you'd like to sort, packaging, paper and glass containers are a 1-minute walk away (about 60 m): <a href='https://www.google.com/maps/dir/?api=1&destination=45.69100,5.91274&travelmode=walking' target='_blank'>directions</a>.", "En cas d'arrêt cardiaque : appelez le 15 ou le 112, commencez le massage cardiaque et utilisez un DAE si disponible. La carte des défibrillateurs à proximité est dans l'onglet Urgences.": "In cardiac arrest: call 15 or 112, start chest compressions and use an AED if available. The map of nearby defibrillators is in the Emergencies tab.", "Le logement dispose d'un grand lit Queen size. Le linge de lit (coton) et les serviettes sont fournis, ainsi que gel douche, shampoing et savon. Un sèche-cheveux et un défroisseur sont également à disposition (pas de fer à repasser). Petit rappel : les serviettes sont incluses, mais en cas de dégât ou de tache qui les rend inutilisables, une participation de 15 € par serviette est demandée en dédommagement (évitez le démaquillant et l'autobronzant dessus).": "The flat has a large Queen-size bed. Bed linen (cotton) and towels are provided, along with shower gel, shampoo and soap. A hairdryer and a garment steamer are also available (no iron). Quick reminder: towels are included, but if one is damaged or stained beyond use, a €15 contribution per towel is requested (please avoid make-up remover and self-tanner on them).", "Une caution peut être demandée sous forme de simple empreinte bancaire : rien n'est prélevé à la réservation, et la carte n'est débitée qu'en cas de dégât constaté après le séjour. En prenant soin du logement comme du vôtre, vous n'avez rien à craindre 🌴": "A deposit may be requested as a simple card hold: nothing is charged at booking, and the card is only charged if damage is found after the stay. Treat the flat like your own and you've nothing to worry about 🌴", "Pour me joindre : WhatsApp ou SMS au <a href='https://wa.me/33650929827' target='_blank'>06 50 92 98 27</a>. Je réponds au plus vite. En cas d'urgence vitale, appelez d'abord le 15 ou le 112.": "To reach me: WhatsApp or text <a href='https://wa.me/33650929827' target='_blank'>+33 6 50 92 98 27</a>. I'll reply as fast as I can. In a life-threatening emergency, call 15 or 112 first.", "Netflix, YouTube, Disney+ et Prime Video sont installés sur le vidéoprojecteur. Connectez-vous avec votre propre compte, et pensez à vous déconnecter avant de partir.": "Netflix, YouTube, Disney+ and Prime Video are installed on the projector. Sign in with your own account, and remember to sign out before you leave.", "Le logement est équipé de : lit Queen (matelas neuf), stores occultants, clim et chauffage réversibles, Wi-Fi fibre, vidéoprojecteur avec Free TV et applis (Netflix, YouTube…), kitchenette (frigo-congélateur, induction 2 feux, micro-ondes, bouilloire, Nespresso avec café offert, vaisselle), salle d'eau avec douche, sèche-cheveux, défroisseur, linge de lit et serviettes, gel douche, shampoing et savon, patio privé avec mobilier et porte-vélo.": "The flat comes with: Queen bed (new mattress), blackout blinds, reversible A/C and heating, fibre Wi-Fi, projector with Free TV and apps (Netflix, YouTube…), kitchenette (fridge-freezer, 2-ring induction hob, microwave, kettle, Nespresso with free coffee, crockery), shower room, hairdryer, garment steamer, bed linen and towels, shower gel, shampoo and soap, private patio with furniture and a bike rack.", "Le logement accueille 2 voyageurs maximum, avec un grand lit Queen size (matelas neuf) et des stores occultants pour bien dormir.": "The flat sleeps 2 guests maximum, with a large Queen-size bed (new mattress) and blackout blinds for a good night's sleep.", "Il n'est pas possible de déposer ses bagages avant 16h. Pour arriver plus tôt, réservez l'<a href='extras.html'>Arrivée anticipée dès 12h (15 €)</a> ; pour partir plus tard, le <a href='extras.html'>Départ tardif jusqu'à 14h (15 €)</a>.": "Luggage can't be dropped off before 4:00 pm. To arrive earlier, book <a href='extras.html'>Early check-in from 12:00 (€15)</a>; to leave later, <a href='extras.html'>Late check-out until 2:00 pm (€15)</a>.", "La gare d'Aix-les-Bains-Le Revard est à environ 9 minutes à pied (650 m) : <a href='https://www.google.com/maps/dir/?api=1&origin=9%20rue%20Claude%20de%20Seyssel%2C%2073100%20Aix-les-Bains&destination=Gare%20d%27Aix-les-Bains-Le%20Revard&travelmode=walking' target='_blank'>itinéraire</a>.": "Aix-les-Bains-Le Revard station is about 9 minutes' walk (650 m): <a href='https://www.google.com/maps/dir/?api=1&origin=9%20rue%20Claude%20de%20Seyssel%2C%2073100%20Aix-les-Bains&destination=Gare%20d%27Aix-les-Bains-Le%20Revard&travelmode=walking' target='_blank'>directions</a>.", "Aéroport de Chambéry-Savoie : environ 15 min en voiture. Aéroport de Genève : environ 50 min à 1 h par l'autoroute A41 (péage), selon la circulation. En train, la gare est à 9 min à pied.": "Chambéry-Savoie airport: about 15 min by car. Geneva airport: about 50 min to 1 h via the A41 motorway (toll), depending on traffic. By train, the station is a 9-minute walk.", "Il n'y a pas forcément de condiments fournis, mais les voyageurs en laissent souvent (sel, huile, épices…). Le café Nespresso est offert, et le Monoprix est à 200 m si besoin.": "Condiments aren't always provided, but guests often leave some behind (salt, oil, spices…). Nespresso coffee is on the house, and the Monoprix supermarket is 200 m away if needed.", "Le marché d'Aix-les-Bains a lieu le mercredi et le samedi matin, place Clemenceau, en plein centre : produits frais et petits producteurs.": "The Aix-les-Bains market is on Wednesday and Saturday mornings, place Clemenceau, right in the centre: fresh produce and small local producers.", "S'il pleut : Aqualis, le musée du lac au Petit Port, les spas (Chevalley et La Parenthèse), ou une soirée ciné avec Free TV et Free Ciné sur le vidéoprojecteur 🎬. Détails dans l'onglet Adresses.": "If it rains: Aqualis, the lake museum at Petit Port, the spas (Chevalley and La Parenthèse), or a movie night with Free TV and Free Ciné on the projector 🎬. Details in the Spots tab.", "La station du Revard est à environ 30 minutes en voiture : ski de fond, raquettes, luge et une vue magnifique sur le lac. En hiver, pensez aux équipements neige (pneus hiver ou chaînes).": "Le Revard resort is about 30 minutes by car: cross-country skiing, snowshoeing, sledging and a stunning view over the lake. In winter, bring snow equipment (winter tyres or chains).", "L'Abbaye de Hautecombe se trouve sur l'autre rive du lac. On y va en voiture, ou en bateau depuis le Grand Port d'Aix-les-Bains selon la saison : une très belle sortie.": "Hautecombe Abbey is on the other side of the lake. Get there by car, or by boat from Aix-les-Bains' Grand Port depending on the season: a lovely outing.", "Avec plaisir ! Pour revenir, réservez en direct sur <a href='/' target='_blank'>labonneaventure-aixlesbains.fr</a>, sans frais de plateforme. Pour prolonger, écrivez-moi pour vérifier les disponibilités.": "With pleasure! To come back, book direct on <a href='/' target='_blank'>labonneaventure-aixlesbains.fr</a>, with no platform fees. To extend, message me to check availability.", "Pas de panique : appelez-moi ou écrivez-moi tout de suite au <a href='https://wa.me/33650929827' target='_blank'>06 50 92 98 27</a>, on trouve une solution ensemble.": "Don't panic: call or message me right away on <a href='https://wa.me/33650929827' target='_blank'>+33 6 50 92 98 27</a> and we'll sort it out together."};
 
@@ -771,7 +676,9 @@ window.BOT_AN_EN = {"Le portail est ouvert la plupart du temps. S'il est fermé,
 })();
 </script>
 
-<script src="assets/reveal.js" defer></script>
-<script src="assets/guide-hours.js?v=2" defer></script>
+<script src="assets/dessins.js?v=1" defer></script>
+<script src="assets/dessins-guide.js?v=1" defer></script>
+<script src="assets/livret.js?v=1" defer></script>
+<script src="assets/guide-hours.js?v=3" defer></script>
 </body>
 </html>

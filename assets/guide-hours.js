@@ -14,10 +14,9 @@
     if (!h) return;
     var early = !!h.early;
     var late = !!h.late;
-    arriveEl.textContent = early ? '12:00' : '16:00';
-    departEl.textContent = late ? '14:00' : '10:00';
-    if (arriveHint) arriveHint.textContent = early ? 'dès (option)' : 'à partir de';
-    if (departHint) departHint.textContent = late ? 'jusqu’à (option)' : 'avant';
+    // sans option, on ne touche à rien : la page affiche déjà 16:00 / 10:00, dans la langue du voyageur
+    if (early) { arriveEl.textContent = '12:00'; if (arriveHint) arriveHint.textContent = 'dès (option)'; }
+    if (late) { departEl.textContent = '14:00'; if (departHint) departHint.textContent = 'jusqu’à (option)'; }
     if (box) {
       box.classList.toggle('hours-early', early);
       box.classList.toggle('hours-late', late);
