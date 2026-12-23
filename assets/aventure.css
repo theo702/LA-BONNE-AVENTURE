@@ -34,7 +34,7 @@ html{scroll-behavior:auto}
 /* ---------- Barre et menu ---------- */
 .barre{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(18px,3.6vw,60px);pointer-events:none;color:var(--creme);transition:color .4s}
 .barre>*{pointer-events:auto}
-.barre-nom{transition:opacity .4s,visibility .4s}.barre-nom svg{display:block;width:58px;height:58px}
+.barre-nom{transition:opacity .4s,visibility .4s}.barre-nom svg{display:block;width:84px;height:84px;overflow:visible}html[data-saison] .barre-nom svg{margin:14px 0 -14px 8px}
 html.loin:not(.menu-ouvert) .barre-nom{opacity:0;visibility:hidden}
 .barre-d{display:flex;gap:10px;align-items:center}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:4px 24px 0;border-radius:99px;font-family:var(--geo);font-weight:600;font-size:17px;text-decoration:none;background:var(--creme);transition:background .4s,color .4s,transform .3s var(--doux)}
@@ -281,7 +281,7 @@ html:not(.js) .avis .reviews-track{display:block}html:not(.js) .avis .review{mar
 .pied a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px}
 
 @media(max-width:899px){
-  .barre{padding:12px 20px}.barre-nom svg{width:46px;height:46px}.btn{min-height:46px;padding-inline:20px}.barre-menu{width:46px;height:46px}
+  .barre{padding:12px 20px}.barre-nom svg{width:64px;height:64px}.btn{min-height:46px;padding-inline:20px}.barre-menu{width:46px;height:46px}
   .salle .geant,.fin .geant{--ech:1}
   .ouv{height:210vh;height:210svh}
   .av .titre{top:45%}

@@ -93,7 +93,6 @@
     [/logo-navy\.png/, 'logo-navy-']
   ];
   function swapLogos() {
-    if (saison === 'ete') return; // pas de logo d'été
     var imgs = document.querySelectorAll('img');
     for (var i = 0; i < imgs.length; i++) {
       var img = imgs[i], src = img.getAttribute('src') || '';
@@ -102,7 +101,7 @@
         if (LOGOS[j][0].test(src)) {
           img.setAttribute('data-saison-done', '');
           img.style.objectFit = 'contain';
-          img.setAttribute('src', root + LOGOS[j][1] + saison + '.png');
+          img.setAttribute('src', root + LOGOS[j][1] + saison + '.png?v=2');
           break;
         }
       }
@@ -110,10 +109,18 @@
       if (alt) { img.setAttribute('data-saison-done', ''); img.removeAttribute('srcset'); img.setAttribute('src', alt); }
     }
   }
+  // Le rond dessiné de l'accueil et du livret : même logo, avec le chapeau de la fête
+  function swapSceau() {
+    var els = document.querySelectorAll('[data-sceau]');
+    if (!els.length || !window.fetch) return;
+    fetch(root + 'sceau-' + saison + '.svg?v=1').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+      if (t.slice(0, 4) !== '<svg') return;
+      for (var i = 0; i < els.length; i++) els[i].innerHTML = t;
+    }).catch(function () {});
+  }
   function swapFavicon() {
-    if (saison === 'ete') return;
     var links = document.querySelectorAll('link[rel="icon"]');
-    for (var i = 0; i < links.length; i++) links[i].setAttribute('href', root + 'favicon-' + saison + '.png');
+    for (var i = 0; i < links.length; i++) links[i].setAttribute('href', root + 'favicon-' + saison + '.png?v=2');
   }
   function lang() {
     var l = (html.getAttribute('lang') || 'fr').slice(0, 2).toLowerCase();
@@ -164,7 +171,7 @@
   }
 
   function ready() {
-    swapLogos(); swapFavicon(); hello(); fx();
+    swapLogos(); swapSceau(); swapFavicon(); hello(); fx();
     try { new MutationObserver(hello).observe(html, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
