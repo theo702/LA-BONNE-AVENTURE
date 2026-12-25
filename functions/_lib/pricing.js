@@ -83,6 +83,12 @@ function tierRate(nights, s) {
   return s.nightly_cents;
 }
 
+// Cure : 20 et 21 nuits au même prix (3 semaines), puis une nuit en plus = 1/20 du forfait.
+const CURE_FLAT_NIGHTS = 21;
+const isCure = (nights, s) => !!(s.monthly_min_nights && nights >= s.monthly_min_nights && s.cure_total_cents);
+// Pendant une cure, le forfait passe avant les tarifs événements (Saint-Valentin, Pâques, fêtes…), sauf Musilac.
+const eventBeatsCure = (r) => /^musilac/i.test(r.label || '');
+
 // Libellé du palier appliqué (pour l'affichage du récapitulatif).
 function tierLabel(nights, s) {
   if (s.monthly_min_nights && nights >= s.monthly_min_nights && s.cure_total_cents) return 'tarif cure';
@@ -196,13 +202,15 @@ export function computeQuote(input, ctx) {
   // Forfaits semaine / cure (ménage inclus) inchangés. Sinon : prix fixe par nuit (Airbnb −15,5 %)
   // + 50 € de ménage. Les tarifs événements (ex. Musilac) priment dans tous les cas.
   const tierMode = !!tierLabel(nights, s);
+  const cure = isCure(nights, s);
   const rates = ctx.eventRates || [];
   const special = new Map();
   const byPrice = new Map();
   let minEvent = 0, minLabel = '', tierNights = 0;
   for (let i = 0; i < nights; i++) {
     const day = new Date(Date.parse(checkin) + i * 86400000).toISOString().slice(0, 10);
-    const r = eventRateFor(rates, day);
+    const ev = eventRateFor(rates, day);
+    const r = ev && cure && !eventBeatsCure(ev) ? null : ev;
     if (!r) {
       if (tierMode) tierNights++;
       else { const p = s.nightly_cents; byPrice.set(p, (byPrice.get(p) || 0) + 1); }
@@ -214,7 +222,9 @@ export function computeQuote(input, ctx) {
   }
   if (minEvent && nights < minEvent) return { ok: false, error: 'min', message: `Séjour minimum de ${minEvent} nuits pendant ${minLabel.split(' ·')[0]}.` };
   const specialNights = [...special.values()].reduce((a, x) => a + x.n, 0);
-  const tierCents = Math.round(tierNights * rate);
+  const tierCents = cure && tierNights >= s.monthly_min_nights
+    ? Math.round(s.cure_total_cents + Math.max(0, tierNights - Math.max(CURE_FLAT_NIGHTS, s.monthly_min_nights)) * rate)
+    : Math.round(tierNights * rate);
   const mirrorCents = [...byPrice.entries()].reduce((a, [p, n]) => a + p * n, 0);
   const lodging = tierCents + mirrorCents + [...special.values()].reduce((a, x) => a + x.n * x.cents, 0);
   const nightlyEq = lodging / nights; // taux/nuit effectif (pour la taxe de séjour)

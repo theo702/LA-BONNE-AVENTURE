@@ -209,6 +209,13 @@ html:not(.js) .avis .reviews-track{display:block}html:not(.js) .avis .review{mar
 .resa-tete{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,34px);text-align:center}
 .resa-tete h2{font-size:clamp(36px,4.8vw,76px)!important;font-weight:600!important;letter-spacing:-.045em!important;line-height:.94!important}
 .resa-tete .ds{width:clamp(72px,7.4vw,116px);flex:none}
+.cure{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3.4vw,56px);align-items:center;max-width:1120px;margin:clamp(30px,4vw,60px) auto 0;padding:clamp(22px,2.6vw,38px) clamp(22px,3vw,46px);background:#fff;border-radius:28px}
+.cure p,.cure h3{margin:0}
+.cure-p .geant{display:block;font-size:clamp(76px,9vw,140px);line-height:.9;color:var(--nuit);font-variant-numeric:tabular-nums;padding-top:.1em}
+.cure-p small{font-size:.6em;margin-left:.06em}
+.cure h3{font-family:var(--geo);font-weight:600;font-size:clamp(25px,2.2vw,34px);letter-spacing:-.03em;line-height:1.1;margin-bottom:10px}
+.cure .cure-n{margin-top:8px;font-size:16px;color:#4A5468}
+@media(max-width:700px){.cure{grid-template-columns:1fr;gap:12px}}
 .resa-carte{margin:clamp(30px,4vw,64px) auto 0;max-width:1120px}
 #booking-widget{min-height:560px}
 .resa .bw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr);column-gap:clamp(36px,6vw,96px);align-content:start;color:var(--nuit)}

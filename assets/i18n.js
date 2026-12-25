@@ -1704,6 +1704,45 @@
       ru: "Забронировать",
       ur: "بک کریں"
     },
+    'cure.h': {
+      fr: "Vous venez en cure ?",
+      en: "Coming for a spa cure?",
+      es: "¿Viene a una cura termal?",
+      de: "Kommen Sie zur Thermalkur?",
+      zh: "来做温泉疗养吗？",
+      hi: "क्या आप थर्मल क्योर के लिए आ रहे हैं?",
+      ar: "هل أنتم قادمون للعلاج بالمياه الحرارية؟",
+      bn: "থার্মাল চিকিৎসার জন্য আসছেন?",
+      pt: "Vem fazer uma cura termal?",
+      ru: "Едете на термальное лечение?",
+      ur: "کیا آپ تھرمل علاج کے لیے آ رہے ہیں؟"
+    },
+    'cure.d': {
+      fr: "Tarif curiste : les 3 semaines (20 ou 21 nuits), ménage de fin de séjour compris, pour 1 ou 2 personnes. Le studio est à 10 minutes à pied des thermes Chevalley.",
+      en: "Spa cure rate: 3 weeks (20 or 21 nights), final cleaning included, for 1 or 2 people. The studio is a 10-minute walk from the Chevalley thermal baths.",
+      es: "Tarifa de cura: 3 semanas (20 o 21 noches), limpieza final incluida, para 1 o 2 personas. El estudio está a 10 minutos a pie de las termas Chevalley.",
+      de: "Kurtarif: 3 Wochen (20 oder 21 Nächte), Endreinigung inklusive, für 1 oder 2 Personen. Das Studio liegt 10 Gehminuten von den Chevalley-Thermen entfernt.",
+      zh: "疗养价：3周（20或21晚），含退房清洁，1至2人。公寓步行10分钟可到Chevalley温泉。",
+      hi: "क्योर दर: 3 सप्ताह (20 या 21 रातें), अंतिम सफ़ाई शामिल, 1 या 2 लोगों के लिए। स्टूडियो शेवाले थर्मल बाथ से 10 मिनट की पैदल दूरी पर है।",
+      ar: "سعر العلاج: 3 أسابيع (20 أو 21 ليلة)، شامل التنظيف النهائي، لشخص أو شخصين. يبعد الاستوديو 10 دقائق سيرًا عن حمامات شيفالي.",
+      bn: "চিকিৎসার মূল্য: ৩ সপ্তাহ (২০ বা ২১ রাত), শেষ পরিচ্ছন্নতা সহ, ১ বা ২ জনের জন্য। স্টুডিও থেকে শেভালে থার্মাল বাথ হেঁটে ১০ মিনিট।",
+      pt: "Tarifa de cura: 3 semanas (20 ou 21 noites), limpeza final incluída, para 1 ou 2 pessoas. O estúdio fica a 10 minutos a pé das termas Chevalley.",
+      ru: "Тариф для лечения: 3 недели (20 или 21 ночь), финальная уборка включена, для 1–2 человек. Студия в 10 минутах пешком от терм Шевалле.",
+      ur: "علاج کا نرخ: 3 ہفتے (20 یا 21 راتیں)، آخری صفائی شامل، 1 یا 2 افراد کے لیے۔ اسٹوڈیو شیوالے تھرمل باتھ سے 10 منٹ کی پیدل دوری پر ہے۔"
+    },
+    'cure.n': {
+      fr: "Il s'applique tout seul dès que vous choisissez 20 nuits dans le calendrier. Taxe de séjour en plus. Dates de Musilac à part.",
+      en: "It applies automatically once you pick 20 nights in the calendar. Tourist tax extra. Musilac dates excluded.",
+      es: "Se aplica automáticamente al elegir 20 noches en el calendario. Tasa turística aparte. Fechas de Musilac excluidas.",
+      de: "Gilt automatisch, sobald Sie 20 Nächte im Kalender wählen. Kurtaxe zusätzlich. Musilac-Termine ausgenommen.",
+      zh: "在日历中选择20晚后自动适用。旅游税另计。Musilac音乐节日期除外。",
+      hi: "कैलेंडर में 20 रातें चुनते ही यह अपने आप लागू होता है। पर्यटक कर अलग। Musilac की तारीखें शामिल नहीं।",
+      ar: "يُطبَّق تلقائيًا عند اختيار 20 ليلة في التقويم. الضريبة السياحية إضافية. باستثناء تواريخ Musilac.",
+      bn: "ক্যালেন্ডারে ২০ রাত বাছলেই এটি নিজে থেকে প্রযোজ্য হয়। পর্যটন কর আলাদা। Musilac-এর তারিখ বাদে।",
+      pt: "Aplica-se automaticamente ao escolher 20 noites no calendário. Taxa turística à parte. Datas do Musilac excluídas.",
+      ru: "Применяется автоматически при выборе 20 ночей в календаре. Туристический сбор отдельно. Кроме дат Musilac.",
+      ur: "کیلنڈر میں 20 راتیں منتخب کرتے ہی خود بخود لاگو ہوتا ہے۔ سیاحتی ٹیکس الگ۔ Musilac کی تاریخیں شامل نہیں۔"
+    },
     'ep.price': {
       fr: "dès <b>58 €</b> / nuit",
       en: "from <b>€58</b> / night",

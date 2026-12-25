@@ -333,7 +333,7 @@
       var rate = cfg.nightlyCents, tag = null, lines = [], lodging = 0, clean = 0;
       if(cfg.monthlyMinNights && n >= cfg.monthlyMinNights && cfg.cureTotalCents){ rate = cfg.cureTotalCents/cfg.monthlyMinNights; tag = 'tarif cure'; }
       else if(cfg.weeklyMinNights && n >= cfg.weeklyMinNights && cfg.weekTotalCents){ rate = cfg.weekTotalCents/cfg.weeklyMinNights; tag = 'tarif semaine'; }
-      if(tag){ lodging = Math.round(n*rate); lines.push({label:n+' nuits · '+tag, cents:lodging}); }
+      if(tag){ lodging = tag==='tarif cure' ? Math.round(cfg.cureTotalCents + Math.max(0, n-Math.max(21,cfg.monthlyMinNights))*rate) : Math.round(n*rate); lines.push({label:n+' nuits · '+tag, cents:lodging}); }
       else {
         // prix du site = prix Airbnb du jour −15,5 % (+ 50 € de ménage)
         var groups = {}, d0 = new Date(state.checkin+'T00:00:00Z');
@@ -436,6 +436,7 @@
         var cfg = normalizeCfg(raw);
         if(!cfg) throw new Error('bad_payload');
         state.cfg = cfg;
+        if(cfg.cureTotalCents) document.querySelectorAll('[data-cure-prix]').forEach(function(e){ e.textContent = Math.round(cfg.cureTotalCents/100); });
         state.blockedNights = buildBlockedSet(cfg.blocked);
         if(!state.view){
           state.view = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1));
