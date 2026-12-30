@@ -494,9 +494,9 @@
       pt: "Loiças, copos e utensílios", ru: "Посуда, стаканы и утварь", ur: "برتن، گلاس اور اوزار"
     },
     'amen.soap': {
-      fr: "Gel douche, shampoing et savon", en: "Shower gel, shampoo and soap", es: "Gel de ducha, champú y jabón", de: "Duschgel, Shampoo und Seife",
-      zh: "沐浴露、洗发水和香皂", hi: "शावर जेल, शैम्पू और साबुन", ar: "جل استحمام وشامبو وصابون", bn: "শাওয়ার জেল, শ্যাম্পু ও সাবান",
-      pt: "Gel de banho, champô e sabonete", ru: "Гель для душа, шампунь и мыло", ur: "شاور جیل، شیمپو اور صابن"
+      fr: "Savon pour les mains", en: "Hand soap", es: "Jabón de manos", de: "Handseife",
+      zh: "洗手液", hi: "हाथ धोने का साबुन", ar: "صابون لليدين", bn: "হাত ধোয়ার সাবান",
+      pt: "Sabonete para as mãos", ru: "Мыло для рук", ur: "ہاتھ دھونے کا صابن"
     },
     'amen.laundry': {
       fr: "Laverie automatique à proximité", en: "Laundrette nearby", es: "Lavandería automática cerca", de: "Waschsalon in der Nähe",
