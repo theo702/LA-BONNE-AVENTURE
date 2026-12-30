@@ -146,6 +146,9 @@
     setStock(j);
   }
   function setStock(j) {
+    // Produits qui viennent de passer sous leur seuil : petite secousse, une seule fois.
+    const wasLow = new Map(stock.items.map((x) => [x.id, x.low]));
+    stock.fresh = new Set((j.items || []).filter((x) => x.low && wasLow.get(x.id) === false).map((x) => x.id));
     stock.items = j.items || []; stock.moves = j.moves || []; stock.token = j.menage_token || null; stock.email = j.alert_email || null; stock.loaded = true;
     if (stock.pick && !stock.items.some((x) => x.id === stock.pick)) stock.pick = null;
     renderStock(); renderHomeLow(); renderStockForm();
@@ -171,6 +174,10 @@
     sel.value = String(values.includes(val) ? val : values[0]);
   }
   const range = (a, b) => { const r = []; for (let i = a; i <= b; i++) r.push(i); return r; };
+  // Grandes quantités comptées à l'unité (capsules, dosettes…).
+  const THRESHOLDS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 50, 75, 100];
+  const ADD_QTY = [40, 50, 60, 80, 100, 150, 200];
+  const word = (pack) => (pack > 1 ? 'paquet' : 'unité');
   const withValue = (list, v) => (list.includes(v) ? list : list.concat([v]).sort((x, y) => x - y));
 
   function renderHomeLow() {
@@ -178,7 +185,7 @@
     const low = stock.items.filter((x) => x.low);
     box.hidden = !low.length;
     list.innerHTML = low.map((x) => '<div class="low-row"><span><b>' + esc(x.name) + '</b><em>' +
-      (x.qty === 0 ? 'plus rien' : 'reste ' + x.qty + ' · ' + unitTxt(x)) + '</em></span><i class="' + (x.qty === 0 ? 'urg' : '') + '">' + (x.qty === 0 ? 'urgent' : 'bientôt') + '</i></div>').join('');
+      (x.qty === 0 ? 'plus rien' : 'reste ' + x.qty + ' · ' + unitTxt(x)) + '</em></span><i class="' + (x.qty === 0 ? 'urg' : '') + '">' + (x.qty === 0 ? 'urgent' : 'à racheter') + '</i></div>').join('');
   }
 
   // Formulaire « Ajouter au stock » : récents en ajout rapide + menus déroulants.
@@ -198,9 +205,9 @@
     f.dataset.pick = String(stock.pick);
     if (!keep) {
       const pack = it ? packOf(it) : 1;
-      fillSelect(f.elements['packs'], range(it ? 1 : 0, 30), (v) => (v === 0 ? 'Aucun pour l’instant' : plural(v, 'paquet')), 1);
+      fillSelect(f.elements['packs'], range(it ? 1 : 0, 30).concat(ADD_QTY), (v) => (v === 0 ? 'Aucun pour l’instant' : plural(v, it ? word(pack) : 'paquet')), 1);
       fillSelect(f.elements['pack_size'], withValue(PACK_SIZES, pack), (v) => (v === 1 ? '1 (à l’unité)' : v + ' unités'), pack);
-      fillSelect(f.elements['threshold'], withValue(range(0, 10), it ? it.threshold : 1), (v) => plural(v, 'paquet'), it ? it.threshold : 1);
+      fillSelect(f.elements['threshold'], withValue(THRESHOLDS, it ? it.threshold : 1), (v) => plural(v, it ? word(pack) : 'paquet'), it ? it.threshold : 1);
       if (it) { name.value = it.name; name.readOnly = true; } else if (name.readOnly) { name.value = ''; name.readOnly = false; }
     }
     f.classList.toggle('picked', !!it);
@@ -232,13 +239,13 @@
           return '<form class="st-item st-edit" data-id="' + x.id + '">' +
             '<label>Produit<input name="name" value="' + esc(x.name) + '" maxlength="60" required></label>' +
             '<div class="st-edit-row"><label>Unités dans un paquet<select name="pack_size">' + opt(PACK_SIZES, pack, (v) => (v === 1 ? '1 (à l’unité)' : v + ' unités')) + '</select></label>' +
-            '<label>Alerte quand il reste<select name="threshold">' + opt(range(0, 10), x.threshold, (v) => plural(v, 'paquet')) + '</select></label></div>' +
-            '<label>Paquets en stock (correction)<input name="qty" type="number" min="0" inputmode="numeric" value="' + x.qty + '"></label>' +
+            '<label>Alerte quand il reste<select name="threshold">' + opt(THRESHOLDS, x.threshold, (v) => plural(v, word(pack))) + '</select></label></div>' +
+            '<label>' + (pack > 1 ? 'Paquets' : 'Unités') + ' en stock (correction)<input name="qty" type="number" min="0" inputmode="numeric" value="' + x.qty + '"></label>' +
             '<div class="st-edit-acts"><button type="submit" class="adm-btn">Enregistrer</button>' +
             '<button type="button" class="adm-ghost" data-st="cancel">Annuler</button>' +
             '<button type="button" class="st-del" data-st="del" data-id="' + x.id + '">Supprimer</button></div></form>';
         }
-        return '<div class="st-item' + (x.low ? ' low' : '') + (x.qty === 0 ? ' empty' : '') + '">' +
+        return '<div class="st-item' + (x.low ? ' low' : '') + (stock.fresh && stock.fresh.has(x.id) ? ' just-low' : '') + (x.qty === 0 ? ' empty' : '') + '">' +
           '<button type="button" class="st-main" data-st="edit" data-id="' + x.id + '"><b>' + esc(x.name) + '</b>' +
           '<span>' + unitTxt(x) + ' · alerte à ' + x.threshold + '</span>' +
           (x.low ? '<i>' + (x.qty === 0 ? 'à racheter vite' : 'à racheter') + '</i>' : '') + '</button>' +

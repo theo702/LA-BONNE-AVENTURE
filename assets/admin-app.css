@@ -384,3 +384,16 @@
 }
 .adm-top-title em,.h-sec i,.h-sec-l i,.up-body i,.st-main i,.low-row i{font-style:normal}
 .h-sec i,.h-sec-l i{font-size:17px;padding-top:.15em}
+
+/* Sous le seuil d'alerte : rouge, avec une pulsation douce */
+.st-item.low{background:#FDEEEB;animation:stLow 2.4s ease-in-out infinite}
+.st-item.low::before,.low-card::before{background:#B3261E}
+.st-item.low .st-main i,.low-row i,.low-row i.urg{color:#B3261E}
+.st-item.low .st-qty b{color:#B3261E;animation:stBeat 2.4s ease-in-out infinite}
+.st-item.just-low{animation:stShake .5s ease-in-out,stLow 2.4s ease-in-out .5s infinite}
+.low-row i{animation:stFade 2.4s ease-in-out infinite}
+@keyframes stLow{0%,100%{box-shadow:inset 0 0 0 1px rgba(179,38,30,.28)}50%{box-shadow:inset 0 0 0 2px rgba(179,38,30,.85)}}
+@keyframes stBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes stFade{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes stShake{0%,100%{transform:none}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.st-item.low,.st-item.low .st-qty b,.low-row i{animation:none}}
