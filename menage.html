@@ -174,7 +174,7 @@
     if (last && !n && items.some(function (x) { return last[x.id] > 0 && x.qty > 0; })) h += '<button type="button" class="again" id="again">↺ Comme la dernière fois</button>';
     h += items.map(function (x) {
       var c = counts[x.id] || 0, cls = 'srow' + (x.low ? ' low' : '') + (x.qty === 0 ? ' empty' : '');
-      return '<div class="' + cls + '"><div class="sname"><b>' + esc(x.name) + '</b><span>' + (x.unit ? esc(x.unit) + ' · ' : '') + 'reste <strong>' + x.qty + '</strong></span></div>' +
+      return '<div class="' + cls + '"><div class="sname"><b>' + esc(x.name) + '</b><span>' + 'reste <strong>' + x.qty + '</strong></span></div>' +
         '<div class="stp"><button type="button" class="mn" data-id="' + x.id + '" aria-label="Moins"' + (c ? '' : ' disabled') + '>−</button>' +
         '<input class="nb' + (c ? ' on' : '') + '" data-id="' + x.id + '" type="number" inputmode="numeric" min="0" max="' + x.qty + '" value="' + c + '" aria-label="' + esc(x.name) + '">' +
         '<button type="button" class="pl" data-id="' + x.id + '" aria-label="Plus"' + (c >= x.qty ? ' disabled' : '') + '>+</button></div></div>';

@@ -24,14 +24,14 @@ export async function ensureStockSchema(env) {
     qty_after INTEGER NOT NULL,
     who TEXT NOT NULL DEFAULT 'hote',
     created_at TEXT NOT NULL)`);
-  // Nombre d'unités dans un paquet (ex. 6 rouleaux). Le stock se compte en paquets.
   await run(`ALTER TABLE stock_items ADD COLUMN pack_size INTEGER NOT NULL DEFAULT 1`);
-}
-
-// « paquet de 6 » / « à l'unité » — affiché partout (admin, page ménage, mail).
-export function packLabel(n) {
-  const k = Math.round(Number(n) || 1);
-  return k > 1 ? 'paquet de ' + k : 'à l’unité';
+  // Tout se compte à l'unité : les anciens « paquets de N » sont convertis une seule fois
+  // (3 paquets de 6 → 18), ensuite pack_size vaut 1 et ces requêtes ne touchent plus rien.
+  await run(`UPDATE stock_items SET pack_size = CAST(substr(unit, 11) AS INTEGER)
+    WHERE pack_size <= 1 AND unit LIKE 'paquet de %' AND CAST(substr(unit, 11) AS INTEGER) > 1`);
+  await run(`UPDATE stock_items SET qty = qty * pack_size, threshold = threshold * pack_size, pack_size = 1, unit = ''
+    WHERE pack_size > 1`);
+  await run(`UPDATE stock_items SET unit = '' WHERE unit <> ''`);
 }
 
 const clampInt = (v, min, max) => Math.max(min, Math.min(max, Math.round(Number(v) || 0)));
@@ -40,10 +40,10 @@ const cleanText = (v, max) => String(v == null ? '' : v).replace(/\s+/g, ' ').tr
 export async function listStock(env) {
   await ensureStockSchema(env);
   // last_added : dernière fois que l'hôte a ajouté du stock (sert aux « récents »).
-  const r = await env.DB.prepare(`SELECT i.id, i.name, i.unit, i.qty, i.threshold, i.position, i.pack_size, i.created_at,
+  const r = await env.DB.prepare(`SELECT i.id, i.name, i.qty, i.threshold, i.position, i.created_at,
       COALESCE((SELECT MAX(m.created_at) FROM stock_moves m WHERE m.item_id = i.id AND m.who = 'hote' AND m.delta > 0), i.created_at) AS last_added
     FROM stock_items i ORDER BY i.position, i.name COLLATE NOCASE`).all();
-  return (r.results || []).map((x) => ({ ...x, pack_size: x.pack_size || 1, low: x.qty <= x.threshold }));
+  return (r.results || []).map((x) => ({ ...x, low: x.qty <= x.threshold }));
 }
 
 export async function listMoves(env, limit = 30) {
@@ -54,7 +54,7 @@ export async function listMoves(env, limit = 30) {
 
 export async function getItem(env, id) {
   await ensureStockSchema(env);
-  return env.DB.prepare(`SELECT id, name, unit, qty, threshold, pack_size FROM stock_items WHERE id = ?`).bind(id).first();
+  return env.DB.prepare(`SELECT id, name, qty, threshold FROM stock_items WHERE id = ?`).bind(id).first();
 }
 
 export async function createItem(env, b) {
@@ -63,13 +63,11 @@ export async function createItem(env, b) {
   if (!name) return { error: 'Nom du produit requis.' };
   const dup = await env.DB.prepare(`SELECT id FROM stock_items WHERE name = ? COLLATE NOCASE`).bind(name).first();
   if (dup) return { error: '« ' + name + ' » existe déjà : touchez-le dans les récents pour en rajouter.' };
-  const pack = clampInt(b.pack_size || 1, 1, 500);
-  const unit = packLabel(pack);
   const qty = clampInt(b.qty, 0, 9999);
   const threshold = clampInt(b.threshold, 0, 999);
   const pos = await env.DB.prepare(`SELECT COALESCE(MAX(position), 0) + 1 AS p FROM stock_items`).first();
-  const r = await env.DB.prepare(`INSERT INTO stock_items (name, unit, qty, threshold, position, created_at, pack_size) VALUES (?, ?, ?, ?, ?, ?, ?)`)
-    .bind(name, unit, 0, threshold, (pos && pos.p) || 0, new Date().toISOString(), pack).run();
+  const r = await env.DB.prepare(`INSERT INTO stock_items (name, qty, threshold, position, created_at) VALUES (?, ?, ?, ?, ?)`)
+    .bind(name, 0, threshold, (pos && pos.p) || 0, new Date().toISOString()).run();
   const id = r.meta && r.meta.last_row_id;
   if (id && qty > 0) await applyDelta(env, id, qty, 'hote', { noAlert: true });
   return { id };
@@ -80,10 +78,8 @@ export async function updateItem(env, id, b) {
   if (!it) return { error: 'Produit introuvable.' };
   const name = b.name != null ? cleanText(b.name, 60) : it.name;
   if (!name) return { error: 'Nom du produit requis.' };
-  const pack = b.pack_size != null && b.pack_size !== '' ? clampInt(b.pack_size, 1, 500) : (it.pack_size || 1);
-  const unit = b.pack_size != null && b.pack_size !== '' ? packLabel(pack) : (b.unit != null ? cleanText(b.unit, 60) : it.unit);
   const threshold = b.threshold != null && b.threshold !== '' ? clampInt(b.threshold, 0, 999) : it.threshold;
-  await env.DB.prepare(`UPDATE stock_items SET name = ?, unit = ?, threshold = ?, pack_size = ? WHERE id = ?`).bind(name, unit, threshold, pack, id).run();
+  await env.DB.prepare(`UPDATE stock_items SET name = ?, threshold = ? WHERE id = ?`).bind(name, threshold, id).run();
   if (b.qty != null && b.qty !== '') {
     const q = clampInt(b.qty, 0, 9999);
     if (q !== it.qty) await applyDelta(env, id, q - it.qty, 'hote');
@@ -91,21 +87,15 @@ export async function updateItem(env, id, b) {
   return { ok: true };
 }
 
-// Réassort après les courses : +N paquets (et taille du paquet si elle a changé).
+// Réassort après les courses : +N unités.
 export async function restockItem(env, id, b) {
   const it = await getItem(env, id);
   if (!it) return { error: 'Produit introuvable.' };
-  const packs = clampInt(b.packs, 1, 999);
-  if (b.pack_size != null && b.pack_size !== '') {
-    const pack = clampInt(b.pack_size, 1, 500);
-    if (pack !== (it.pack_size || 1)) {
-      await env.DB.prepare(`UPDATE stock_items SET pack_size = ?, unit = ? WHERE id = ?`).bind(pack, packLabel(pack), id).run();
-    }
-  }
+  const add = clampInt(b.add, 1, 9999);
   if (b.threshold != null && b.threshold !== '') {
     await env.DB.prepare(`UPDATE stock_items SET threshold = ? WHERE id = ?`).bind(clampInt(b.threshold, 0, 999), id).run();
   }
-  return applyDelta(env, id, packs, 'hote');
+  return applyDelta(env, id, add, 'hote');
 }
 
 export async function deleteItem(env, id) {
@@ -127,7 +117,7 @@ export async function applyDelta(env, id, delta, who, opts = {}) {
   const out = await env.DB.batch([
     env.DB.prepare(`UPDATE stock_items SET qty = ? WHERE id = ?`).bind(after, id),
     env.DB.prepare(`INSERT INTO stock_moves (item_id, item_name, delta, qty_after, who, created_at) VALUES (?, ?, ?, ?, ?, ?)`)
-      .bind(id, it.name + (it.unit ? ' (' + it.unit + ')' : ''), real, after, who === 'menage' ? 'menage' : 'hote', new Date().toISOString()),
+      .bind(id, it.name, real, after, who === 'menage' ? 'menage' : 'hote', new Date().toISOString()),
   ]);
   const crossed = it.qty > it.threshold && after <= it.threshold;
   if (crossed && !opts.noAlert) {

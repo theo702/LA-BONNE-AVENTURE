@@ -194,9 +194,8 @@
             </div>
             <label class="st-name">Produit<input name="name" type="text" placeholder="Nouveau produit (ex. Papier toilette)" maxlength="60" autocomplete="off"></label>
             <div class="st-sel-grid">
-              <label>Nombre de paquets<select name="packs"></select></label>
-              <label>Unités dans un paquet<select name="pack_size"></select></label>
-              <label>M’alerter quand il reste<select name="threshold"></select></label>
+              <label>Quantité à ajouter<input name="add" type="number" inputmode="numeric" min="0" max="9999" value="1"></label>
+              <label>M’alerter quand il reste<input name="threshold" type="number" inputmode="numeric" min="0" max="999" value="1"></label>
             </div>
             <p class="st-preview" id="stockPreview"></p>
             <div class="adm-actions"><button type="submit" class="adm-btn" id="stockSubmit">Ajouter au stock</button><span class="adm-msg" id="stockMsg"></span></div>

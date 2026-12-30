@@ -425,14 +425,13 @@ export async function confirmAndNotify(env, bookingId, stripeInfo) {
 // Stock bas : un produit vient de passer sous son seuil d'alerte.
 export async function sendStockAlert(env, item, who) {
   if (!env.HOST_EMAIL) return { ok: false, message: 'HOST_EMAIL manquant.' };
-  const unit = item.unit ? ' · ' + escH(item.unit) : '';
   const html = layout({
     audience: 'team',
     preheader: item.qty === 0 ? `Plus de ${item.name} au studio.` : `Il reste ${item.qty} ${item.name}.`,
     kicker: 'Stock bas',
     title: escH(item.name),
     body: details([
-      ['Il reste', item.qty === 0 ? `<span style="color:${C.no}">plus rien</span>` : item.qty + unit],
+      ['Il reste', item.qty === 0 ? `<span style="color:${C.no}">plus rien</span>` : item.qty],
       ['Seuil d’alerte', escH(item.threshold)],
       ['Signalé par', who === 'menage' ? 'votre femme de ménage' : 'vous'],
     ]) + P('Pensez à en racheter. Une fois les courses faites, ajoutez-les dans votre stock.') +

@@ -346,7 +346,7 @@
 .st-recent .st-new{justify-content:center;border-style:dashed;color:var(--navy);font-size:13px;font-weight:600}
 .st-name{margin-bottom:12px}
 #stockForm.picked .st-name input{background:#FBF3E4;color:var(--navy);font-weight:600}
-.st-sel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st-sel-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .adm-app .st-sel-grid select,.st-edit select{
   -webkit-appearance:none;appearance:none;width:100%;box-sizing:border-box;margin-top:6px;
   padding:11px 34px 11px 12px;border:1px solid #E3DCCA;border-radius:10px;
@@ -355,7 +355,7 @@
 }
 .st-preview{margin:14px 0 0;padding:11px 14px;border-radius:12px;background:#F7F2E7;font-size:13.5px;line-height:1.45;color:var(--ink)}
 .st-preview:empty{display:none}
-@media (max-width:899px){.st-sel-grid{grid-template-columns:1fr 1fr}.st-sel-grid label:last-child{grid-column:1 / -1}}
+@media (max-width:899px){.st-sel-grid{gap:8px}}
 
 /* Transitions plus fluides entre onglets */
 .adm-app .adm-panel.on{animation:admFade .3s ease}

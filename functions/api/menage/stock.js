@@ -3,7 +3,7 @@
 import { listStock, applyDelta, undoMenageMove, checkMenageToken } from '../../_lib/stock.js';
 
 const deny = () => Response.json({ ok: false, error: 'auth', message: 'Lien invalide ou expiré. Demandez un nouveau lien.' }, { status: 401 });
-const pub = (items) => items.map((x) => ({ id: x.id, name: x.name, unit: x.unit, qty: x.qty, low: x.low }));
+const pub = (items) => items.map((x) => ({ id: x.id, name: x.name, qty: x.qty, low: x.low }));
 
 export async function onRequestGet({ request, env }) {
   if (!(await checkMenageToken(env, request.headers.get('x-menage-key')))) return deny();
