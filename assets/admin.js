@@ -384,7 +384,7 @@
     let occ = 0;
     for (let d = 1; d <= days; d++) {
       const ds = y + '-' + pad2(m + 1) + '-' + pad2(d);
-      if (cal.booked.has(ds) || cal.external.has(ds)) occ++;
+      if (cal.booked.has(ds) || cal.stayed.has(ds)) occ++;
     }
     const kN = $('#kNights'); if (kN) kN.textContent = occ;
     const kNs = $('#kNightsSub'); if (kNs) kNs.textContent = 'sur ' + days + ' en ' + CAL_MONTHS[m];
@@ -1250,6 +1250,9 @@
     cal.data = j;
     cal.booked = nightsSet(j.bookings);
     cal.external = nightsSet(j.external);
+    // Vrais séjours Airbnb, passés compris (Airbnb retire les séjours terminés de son flux).
+    cal.stayed = nightsSet((j.external || []).filter((r) => !r.blocked));
+    (j.pastNights || []).forEach((n) => { cal.stayed.add(n); cal.external.add(n); });
     cal.blocked = nightsSet(j.blocks);
     cal.bookByNight = {};
     (j.bookings || []).forEach((b) => { let d = parseD(b.from); const e = parseD(b.to); let g = 0; while (d < e && g < 1200) { cal.bookByNight[ymd(d)] = b; d = new Date(d.getTime() + 86400000); g++; } });

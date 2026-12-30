@@ -202,3 +202,6 @@ CREATE TABLE IF NOT EXISTS extra_promotions (
   created_at       TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_extra_promos_range ON extra_promotions(valid_from, valid_to);
+
+-- ---------- Nuits Airbnb passées (taux d'occupation de l'admin) ----------
+CREATE TABLE IF NOT EXISTS external_nights (night TEXT PRIMARY KEY);

@@ -3,6 +3,7 @@
 import { loadSettings } from '../../_lib/pricing.js';
 import {
   listCalendarBookings, listBlocks, blockDate, unblockDate, blockRange, unblockRange,
+  ensurePricingSchema, listExternalNights,
 } from '../../_lib/db.js';
 import { fetchExternalRanges } from '../../_lib/ical.js';
 
@@ -18,8 +19,12 @@ export async function onRequestGet({ env }) {
     ]);
   } catch (e) { /* on ne casse pas le calendrier si une source échoue */ }
 
+  await ensurePricingSchema(env).catch(() => {});
+  const pastNights = await listExternalNights(env, new Date().toISOString().slice(0, 8) + '01');
+
   return Response.json({
     ok: true,
+    pastNights,
     minNights: s.min_nights,
     currency: s.currency,
     bookings: bookings.map((b) => ({ id: b.id, from: b.checkin, to: b.checkout, guest: b.guest_name, status: b.status })),

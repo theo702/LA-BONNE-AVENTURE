@@ -105,6 +105,26 @@ export function parseSources(raw) {
   return (raw || '').split(/[\n,]+/).map((u) => u.trim()).filter(Boolean).map(parseSourceEntry);
 }
 
+// Mémorise les nuits déjà passées (ou en cours) des vrais séjours externes : Airbnb retire un
+// séjour de son flux dès qu'il est terminé. Sert uniquement aux statistiques de l'admin ;
+// une erreur ici ne doit jamais gêner la lecture des disponibilités.
+export async function recordExternalNights(env, ranges, today = new Date().toISOString().slice(0, 10)) {
+  try {
+    const nights = new Set();
+    for (const r of ranges || []) {
+      if (!r || r.blocked || !r.from || !r.to) continue;
+      let d = r.from;
+      for (let g = 0; d < r.to && d <= today && g < 400; g++) {
+        nights.add(d);
+        d = new Date(Date.parse(d) + 86400000).toISOString().slice(0, 10);
+      }
+    }
+    if (!nights.size) return;
+    await env.DB.prepare(`INSERT OR IGNORE INTO external_nights (night) SELECT value FROM json_each(?1)`)
+      .bind(JSON.stringify([...nights])).run();
+  } catch (e) { /* pas bloquant */ }
+}
+
 // Récupère les plages occupées depuis les calendriers externes (Airbnb, Booking…).
 // Sources = secret `AIRBNB_ICAL_URL` (entrées « url » ou « nom=url ») + table D1 `ical_sources`
 // (gérée depuis l'admin). Chaque plage est étiquetée par sa source (`source`).
@@ -145,6 +165,8 @@ export async function fetchExternalRanges(env, { bypassCache = false } = {}) {
     }
     return [];
   }
+
+  await recordExternalNights(env, ranges);
 
   if (env.CACHE) {
     await env.CACHE.put(CACHE_KEY, JSON.stringify({ fetchedAt: Date.now(), ranges }), {

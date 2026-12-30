@@ -610,6 +610,13 @@ export async function ensurePricingSchema(env) {
   // Sources iCal à importer (calendriers des autres plateformes), gérées depuis l'admin.
   await run(`CREATE TABLE IF NOT EXISTS ical_sources (
     id INTEGER PRIMARY KEY AUTOINCREMENT, label TEXT NOT NULL, url TEXT NOT NULL, created_at TEXT NOT NULL)`);
+  // Nuits Airbnb passées, gardées pour le taux d'occupation (voir recordExternalNights).
+  await run(`CREATE TABLE IF NOT EXISTS external_nights (night TEXT PRIMARY KEY)`);
+  // Reprise de décembre 2026, relevée dans le calendrier Airbnb le 30/12/2026.
+  await run(`INSERT OR IGNORE INTO external_nights (night) VALUES
+    ('2026-12-01'),('2026-12-02'),('2026-12-03'),('2026-12-04'),('2026-12-05'),('2026-12-06'),('2026-12-07'),
+    ('2026-12-08'),('2026-12-09'),('2026-12-10'),('2026-12-12'),('2026-12-18'),('2026-12-19'),('2026-12-20'),
+    ('2026-12-24'),('2026-12-25'),('2026-12-26'),('2026-12-27'),('2026-12-28'),('2026-12-29')`);
   // Espace voyageur : connexion par lien magique + programme fidélité.
   await run(`CREATE TABLE IF NOT EXISTS magic_links (
     token TEXT PRIMARY KEY, email TEXT NOT NULL, expires_at TEXT NOT NULL,
@@ -838,6 +845,14 @@ export async function createIcalSource(env, s) {
 }
 export async function deleteIcalSource(env, id) {
   await env.DB.prepare(`DELETE FROM ical_sources WHERE id = ?1`).bind(id).run();
+}
+
+// Nuits externes déjà passées, depuis une date (statistiques de l'admin).
+export async function listExternalNights(env, from) {
+  try {
+    const { results } = await env.DB.prepare(`SELECT night FROM external_nights WHERE night >= ?1 ORDER BY night`).bind(from).all();
+    return (results || []).map((r) => r.night);
+  } catch (e) { return []; }
 }
 
 // ---------- Prestations ménage (un séjour confirmé = un ménage à payer) ----------
