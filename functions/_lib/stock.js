@@ -32,6 +32,13 @@ export async function ensureStockSchema(env) {
   await run(`UPDATE stock_items SET qty = qty * pack_size, threshold = threshold * pack_size, pack_size = 1, unit = ''
     WHERE pack_size > 1`);
   await run(`UPDATE stock_items SET unit = '' WHERE unit <> ''`);
+  // L'historique ne garde que les gestes de Morgane. La date du dernier ajout (« récents »)
+  // vit donc sur le produit, reprise une fois depuis l'ancien historique.
+  await run(`ALTER TABLE stock_items ADD COLUMN last_added TEXT`);
+  await run(`UPDATE stock_items SET last_added = COALESCE((SELECT MAX(m.created_at) FROM stock_moves m
+    WHERE m.item_id = stock_items.id AND m.who = 'hote' AND m.delta > 0), created_at) WHERE last_added IS NULL`);
+  // Demandé par Théo le 01/01/2027 : ses propres réglages du jour sont effacés de l'historique.
+  await run(`DELETE FROM stock_moves WHERE who = 'hote' AND created_at >= '2026-12-31T23:00' AND created_at < '2027-01-01T23:00'`);
 }
 
 const clampInt = (v, min, max) => Math.max(min, Math.min(max, Math.round(Number(v) || 0)));
@@ -40,15 +47,14 @@ const cleanText = (v, max) => String(v == null ? '' : v).replace(/\s+/g, ' ').tr
 export async function listStock(env) {
   await ensureStockSchema(env);
   // last_added : dernière fois que l'hôte a ajouté du stock (sert aux « récents »).
-  const r = await env.DB.prepare(`SELECT i.id, i.name, i.qty, i.threshold, i.position, i.created_at,
-      COALESCE((SELECT MAX(m.created_at) FROM stock_moves m WHERE m.item_id = i.id AND m.who = 'hote' AND m.delta > 0), i.created_at) AS last_added
+  const r = await env.DB.prepare(`SELECT i.id, i.name, i.qty, i.threshold, i.position, i.created_at, i.last_added
     FROM stock_items i ORDER BY i.position, i.name COLLATE NOCASE`).all();
   return (r.results || []).map((x) => ({ ...x, low: x.qty <= x.threshold }));
 }
 
 export async function listMoves(env, limit = 30) {
   await ensureStockSchema(env);
-  const r = await env.DB.prepare(`SELECT id, item_id, item_name, delta, qty_after, who, created_at FROM stock_moves ORDER BY id DESC LIMIT ?`).bind(limit).all();
+  const r = await env.DB.prepare(`SELECT id, item_id, item_name, delta, qty_after, who, created_at FROM stock_moves WHERE who = 'menage' ORDER BY id DESC LIMIT ?`).bind(limit).all();
   return r.results || [];
 }
 
@@ -104,7 +110,7 @@ export async function deleteItem(env, id) {
   return { ok: true };
 }
 
-// Ajoute (+) ou retire (−) des unités, garde une trace, et prévient l'hôte si le produit
+// Ajoute (+) ou retire (−) des unités (trace gardée pour Morgane seulement) et prévient l'hôte si le produit
 // vient de passer sous son seuil d'alerte (une seule fois, au moment où il le franchit).
 export async function applyDelta(env, id, delta, who, opts = {}) {
   const it = await getItem(env, id);
@@ -114,10 +120,14 @@ export async function applyDelta(env, id, delta, who, opts = {}) {
   const after = Math.max(0, it.qty + d);
   const real = after - it.qty;
   if (!real) return { item: it };
-  const out = await env.DB.batch([
+  const byHost = who !== 'menage';
+  const now = new Date().toISOString();
+  const out = await env.DB.batch(byHost ? [
+    env.DB.prepare(`UPDATE stock_items SET qty = ?, last_added = CASE WHEN ? > 0 THEN ? ELSE last_added END WHERE id = ?`).bind(after, real, now, id),
+  ] : [
     env.DB.prepare(`UPDATE stock_items SET qty = ? WHERE id = ?`).bind(after, id),
     env.DB.prepare(`INSERT INTO stock_moves (item_id, item_name, delta, qty_after, who, created_at) VALUES (?, ?, ?, ?, ?, ?)`)
-      .bind(id, it.name, real, after, who === 'menage' ? 'menage' : 'hote', new Date().toISOString()),
+      .bind(id, it.name, real, after, 'menage', now),
   ]);
   const crossed = it.qty > it.threshold && after <= it.threshold;
   if (crossed && !opts.noAlert) {

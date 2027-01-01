@@ -389,14 +389,13 @@
 .st-item.low{background:#FDEEEB;animation:stLow 2.4s ease-in-out infinite}
 .st-item.low::before,.low-card::before{background:#B3261E}
 .st-item.low .st-main i,.low-row i,.low-row i.urg{color:#B3261E}
-.st-item.low .st-qty b{color:#B3261E;animation:stBeat 2.4s ease-in-out infinite}
+.st-item.low .st-num{border-color:#E9B7B2;color:#B3261E}
 .st-item.just-low{animation:stShake .5s ease-in-out,stLow 2.4s ease-in-out .5s infinite}
 .low-row i{animation:stFade 2.4s ease-in-out infinite}
 @keyframes stLow{0%,100%{box-shadow:inset 0 0 0 1px rgba(179,38,30,.28)}50%{box-shadow:inset 0 0 0 2px rgba(179,38,30,.85)}}
-@keyframes stBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
 @keyframes stFade{0%,100%{opacity:1}50%{opacity:.55}}
 @keyframes stShake{0%,100%{transform:none}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
-@media (prefers-reduced-motion:reduce){.st-item.low,.st-item.low .st-qty b,.low-row i{animation:none}}
+@media (prefers-reduced-motion:reduce){.st-item.low,.low-row i{animation:none}}
 
 /* Part de Morgane sur les extras */
 .pm-card{margin-bottom:26px;padding:18px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);max-width:640px;box-sizing:border-box}
@@ -422,3 +421,8 @@
 /* Pas de zoom dans l'app : ni à deux doigts, ni au double appui, ni en tapant dans un champ */
 html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .adm-login-card input,.adm-app .adm-presta-bar select,.adm-app .st-sel-grid select,.st-edit select{font-size:16px}
+
+/* Quantité : se tape directement */
+.st-num{width:66px;height:44px;box-sizing:border-box;padding:0;border:1px solid #E3DCCA;border-radius:12px;background:#fff;text-align:center;font:600 22px 'Josefin Sans','Jost',sans-serif;color:var(--ink);-moz-appearance:textfield;appearance:textfield}
+.st-num::-webkit-outer-spin-button,.st-num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.st-num:focus{outline:2px solid var(--navy);outline-offset:1px}

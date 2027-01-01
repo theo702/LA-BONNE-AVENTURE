@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/favicon.png?v=2">
 <link rel="stylesheet" href="assets/admin.css?v=13">
-<link rel="stylesheet" href="assets/admin-app.css?v=7">
+<link rel="stylesheet" href="assets/admin-app.css?v=8">
 <style>
   img.adm-logo{width:96px!important;height:96px!important;max-width:96px!important;max-height:96px!important;object-fit:contain!important}
 </style>
@@ -205,7 +205,7 @@
         <div class="h-sec"><i>02</i><span>Accès femme de ménage</span></div>
         <div class="st-access" id="stockAccess"></div>
 
-        <div class="h-sec"><i>03</i><span>Historique</span></div>
+        <div class="h-sec"><i>03</i><span>Ce que Morgane a utilisé</span></div>
         <div class="st-moves" id="stockMoves"></div>
       </section>
 
@@ -310,6 +310,7 @@
           <label>Usages max<input name="max_uses" type="number" min="0" value="0" title="0 = illimité"></label>
           <button type="submit" class="adm-btn">Ajouter</button>
         </form>
+        <p class="adm-hint">Un code s’efface tout seul quand sa période est passée.</p>
         <p class="adm-hint">Les dates portent sur les <b>nuits du séjour</b>, comme une réservation : « du 12/02 au 15/02 » = nuits du 12, 13 et 14. Le client peut réserver quand il veut. Si son séjour déborde, seules les nuits comprises dans la période sont remisées.</p>
         <div id="promoMsg" class="adm-msg"></div>
         <div class="adm-card">
@@ -458,6 +459,6 @@
     </div>
   </div>
 
-<script src="assets/admin.js?v=36" defer></script>
+<script src="assets/admin.js?v=37" defer></script>
 </body>
 </html>

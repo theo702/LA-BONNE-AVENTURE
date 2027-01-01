@@ -209,8 +209,30 @@
     }
   }
 
+  // − et + : le chiffre bouge tout de suite, un seul envoi part quand on arrête de toucher.
+  const taps = {};
+  function stockTap(id, d) {
+    const inp = $('.st-num[data-id="' + id + '"]'); if (!inp) return;
+    const next = Math.max(0, Math.min(9999, (Math.round(Number(inp.value)) || 0) + d));
+    inp.value = next;
+    const t = taps[id] || (taps[id] = {});
+    clearTimeout(t.timer);
+    t.timer = setTimeout(() => stockFlush(id), 700);
+  }
+  async function stockFlush(id) {
+    if (taps[id]) clearTimeout(taps[id].timer);
+    delete taps[id];
+    const inp = $('.st-num[data-id="' + id + '"]'), it = stock.items.find((x) => x.id === id);
+    if (!inp || !it) return;
+    const q = inp.value.trim() === '' ? it.qty : Math.max(0, Math.min(9999, Math.round(Number(inp.value)) || 0));
+    if (q === it.qty) { inp.value = it.qty; return; }
+    if (!(await stockPost({ action: 'adjust', id, delta: q - it.qty }))) renderStock();
+  }
   function renderStock() {
     const list = $('#stockList'); if (!list) return;
+    // Quelqu'un est en train de taper une quantité : on attend qu'il ait fini.
+    if (document.activeElement && document.activeElement.classList.contains('st-num')) { stock.late = true; return; }
+    stock.late = false;
     if (!stock.items.length) {
       list.innerHTML = '<div class="up-empty">Aucun produit pour l’instant. Ajoutez votre premier produit juste en dessous.</div>';
       const d = $('#stockAdd'); if (d) d.open = true;
@@ -230,7 +252,7 @@
           '<span>alerte à ' + x.threshold + '</span>' +
           (x.low ? '<i>' + (x.qty === 0 ? 'à racheter vite' : 'à racheter') + '</i>' : '') + '</button>' +
           '<div class="st-qty"><button type="button" data-st="minus" data-id="' + x.id + '" aria-label="Retirer 1">−</button>' +
-          '<b>' + x.qty + '</b>' +
+          '<input class="st-num" type="number" inputmode="numeric" min="0" max="9999" value="' + x.qty + '" data-id="' + x.id + '" aria-label="Quantité de ' + esc(x.name) + '">' +
           '<button type="button" data-st="plus" data-id="' + x.id + '" aria-label="Ajouter 1">+</button></div></div>';
       }).join('');
     }
@@ -259,7 +281,7 @@
         const d = new Date(m.created_at);
         const when = pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1) + ' ' + pad2(d.getHours()) + 'h' + pad2(d.getMinutes());
         return '<div class="st-move"><span class="st-when">' + when + '</span><span class="st-what"><b>' + (m.delta > 0 ? '+' : '−') + Math.abs(m.delta) + '</b> ' + esc(m.item_name) +
-          '<em>' + (m.who === 'menage' ? 'Ménage' : 'Vous') + ' · reste ' + m.qty_after + '</em></span></div>';
+          '<em>reste ' + m.qty_after + '</em></span></div>';
       }).join('') : '<div class="up-empty">Rien pour l’instant.</div>';
     }
   }
@@ -276,7 +298,7 @@
     const id = Number(b.dataset.id) || 0, act = b.dataset.st;
     if (act === 'edit') { stock.editing = id; renderStock(); return; }
     if (act === 'cancel') { stock.editing = null; renderStock(); return; }
-    if (act === 'minus' || act === 'plus') { b.disabled = true; await stockPost({ action: 'adjust', id, delta: act === 'plus' ? 1 : -1 }); return; }
+    if (act === 'minus' || act === 'plus') { stockTap(id, act === 'plus' ? 1 : -1); return; }
     if (act === 'del') {
       const it = stock.items.find((x) => x.id === id);
       if (!confirm('Supprimer « ' + (it ? it.name : 'ce produit') + ' » du stock ?')) return;
@@ -293,6 +315,14 @@
       if (!confirm('Couper l’accès de votre femme de ménage ? Son lien ne marchera plus.')) return;
       await stockPost({ action: 'revoke' }); return;
     }
+  });
+  // Toucher le chiffre : il est sélectionné, on tape le nouveau, « OK » ou toucher ailleurs enregistre.
+  document.addEventListener('focusin', (e) => { if (e.target.classList.contains('st-num')) setTimeout(() => e.target.select(), 0); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList.contains('st-num')) { e.preventDefault(); e.target.blur(); } });
+  document.addEventListener('focusout', (e) => {
+    if (!e.target.classList.contains('st-num')) return;
+    const id = Number(e.target.dataset.id);
+    setTimeout(() => { if (!taps[id]) stockFlush(id); if (stock.late) renderStock(); }, 0);
   });
   document.addEventListener('input', (e) => {
     const f = $('#stockForm'); if (!f || !f.contains(e.target)) return;

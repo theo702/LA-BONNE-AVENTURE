@@ -550,6 +550,9 @@ export async function updateSettings(env, s) {
 }
 
 export async function listPromos(env) {
+  // Un code dont la période est passée ne sert plus à rien : il s'efface tout seul, le lendemain.
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris' }).format(new Date());
+  await env.DB.prepare(`DELETE FROM promo_codes WHERE valid_to IS NOT NULL AND valid_to <> '' AND valid_to < ?1`).bind(today).run();
   const { results } = await env.DB.prepare(`SELECT * FROM promo_codes ORDER BY created_at DESC`).all();
   return results || [];
 }
