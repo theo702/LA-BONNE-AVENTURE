@@ -418,3 +418,7 @@
 .pm-more form{padding-bottom:14px}
 .pm-card .adm-hint{margin:12px 0 0}
 .pm-more .adm-actions{margin-top:14px}
+
+/* Pas de zoom dans l'app : ni à deux doigts, ni au double appui, ni en tapant dans un champ */
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.adm-login-card input,.adm-app .adm-presta-bar select,.adm-app .st-sel-grid select,.st-edit select{font-size:16px}

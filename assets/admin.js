@@ -2,6 +2,10 @@
 (function () {
   'use strict';
 
+  // iPhone ignore « user-scalable=no » : on bloque aussi le geste à deux doigts.
+  ['gesturestart', 'gesturechange'].forEach((n) => document.addEventListener(n, (e) => e.preventDefault(), { passive: false }));
+  document.addEventListener('touchmove', (e) => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
+
   const $ = (s, r) => (r || document).querySelector(s);
   const euro = (c) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'eur' }).format((c || 0) / 100);
   const cents = (v) => Math.round((parseFloat(v) || 0) * 100);
