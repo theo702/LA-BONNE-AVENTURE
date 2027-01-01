@@ -397,3 +397,24 @@
 @keyframes stFade{0%,100%{opacity:1}50%{opacity:.55}}
 @keyframes stShake{0%,100%{transform:none}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.st-item.low,.st-item.low .st-qty b,.low-row i{animation:none}}
+
+/* Part de Morgane sur les extras */
+.pm-card{margin-bottom:26px;padding:18px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);max-width:640px;box-sizing:border-box}
+.pm-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pm-top span,.pm-top em{display:block;font-size:13px;font-style:normal;color:var(--mute)}
+.pm-top b{display:block;margin:2px 0;font-size:34px;line-height:1.1;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
+.pm-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #F0ECE1}
+#pmList{margin-top:14px}
+.pm-row input{width:22px;height:22px;flex:0 0 auto;margin:0;accent-color:var(--navy)}
+.pm-what{flex:1;min-width:0}
+.pm-what b,.pm-sum b{display:block;font-size:15px;font-weight:600}
+.pm-what span,.pm-sum span{display:block;font-size:13px;color:var(--mute)}
+.pm-what i{display:inline-block;margin:4px 8px 0 0;font-style:normal;font-size:12px;font-weight:600;color:var(--gold-ink)}
+.pm-sum{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pm-row.off .pm-what b,.pm-row.off .pm-sum{opacity:.45;text-decoration:line-through}
+.pm-link{padding:6px 0 0;border:0;background:none;font:500 13px 'Jost',sans-serif;color:#9A3412;cursor:pointer}
+.pm-more{border-top:1px solid #F0ECE1}
+.pm-more summary{padding:13px 0;font-size:14px;font-weight:600;color:var(--navy);cursor:pointer}
+.pm-more form{padding-bottom:14px}
+.pm-card .adm-hint{margin:12px 0 0}
+.pm-more .adm-actions{margin-top:14px}

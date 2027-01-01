@@ -132,7 +132,7 @@
     const h = (location.hash || '').replace('#', '');
     goTab(h ? 't-' + h : 't-home');
     if (h && h !== 'stock' && h !== 'home') loadStock();
-    loadBookings(); loadSettings(); loadStripeStatus(); loadPromos(); loadEvents(); loadExtras(); loadCalendar(); loadSync();
+    loadBookings(); loadSettings(); loadStripeStatus(); loadPromos(); loadEvents(); loadExtras(); loadPm(); loadCalendar(); loadSync();
   }
 
 
@@ -951,6 +951,59 @@
     msg('#prestaRateMsg', status === 200 ? 'Tarif enregistré ✓' : 'Erreur', status !== 200);
     loadPrestations();
   });
+
+  // ---------- Part de Morgane sur les extras ----------
+  const PM_KIND = { early_checkin: 'Arrivée à 12h', late_checkout: 'Départ à 14h', both: 'Arrivée 12h + départ 14h' };
+  let pmLines = [];
+  const pmDueLines = () => pmLines.filter((l) => l.done && !l.paid && !l.upcoming);
+  function pmRow(l) {
+    const info = [isoToDmy(l.date), l.guest, l.withStay ? 'payé avec le séjour, tarif actuel' : ''].filter(Boolean).map(esc).join(' · ');
+    const act = l.paid ? '<button type="button" class="pm-link" data-pm="unpay">Annuler</button>'
+      : (l.manual ? '<button type="button" class="pm-link" data-pm="delete">Supprimer</button>' : '');
+    return '<div class="pm-row' + (l.done ? '' : ' off') + '" data-id="' + esc(l.id) + '">' +
+      (l.paid ? '' : '<input type="checkbox" data-pm="done"' + (l.done ? ' checked' : '') + ' aria-label="Fait par Morgane">') +
+      '<div class="pm-what"><b>' + PM_KIND[l.kind] + '</b><span>' + info + '</span>' + (l.upcoming && !l.paid ? '<i>à venir</i>' : '') + act + '</div>' +
+      '<div class="pm-sum"><b>' + euro(l.share) + '</b><span>sur ' + euro(l.amount) + '</span></div></div>';
+  }
+  function renderPm(j) {
+    pmLines = j.lines || [];
+    const open = pmLines.filter((l) => !l.paid), paid = pmLines.filter((l) => l.paid);
+    $('#pmDue').textContent = euro(j.due_cents);
+    $('#pmSub').textContent = j.due_count ? j.due_count + (j.due_count > 1 ? ' extras faits' : ' extra fait') : 'Rien à payer pour l’instant';
+    $('#pmPay').hidden = !j.due_count;
+    $('#pmList').innerHTML = open.map(pmRow).join('');
+    $('#pmPaidBox').hidden = !paid.length;
+    $('#pmPaid').innerHTML = paid.map(pmRow).join('');
+  }
+  async function pmSend(body) {
+    const { status, j } = body ? await api('part-menage', { method: 'POST', body: JSON.stringify(body) }) : await api('part-menage');
+    if (status === 200 && j.ok) { renderPm(j); return ''; }
+    return j.message || 'Erreur, réessayez.';
+  }
+  async function loadPm() { const e = await pmSend(); if (e) { $('#pmDue').textContent = '–'; $('#pmSub').textContent = e; } }
+  if ($('#pmList')) {
+    $('.pm-card').addEventListener('click', async (e) => {
+      const b = e.target.closest('button[data-pm]'); if (!b) return;
+      if (b.dataset.pm === 'delete' && !confirm('Supprimer cet extra ?')) return;
+      const err = await pmSend({ action: b.dataset.pm, id: b.closest('.pm-row').dataset.id }); if (err) alert(err);
+    });
+    $('.pm-card').addEventListener('change', async (e) => {
+      if (e.target.dataset.pm !== 'done') return;
+      const err = await pmSend({ action: 'done', id: e.target.closest('.pm-row').dataset.id, done: e.target.checked });
+      if (err) { e.target.checked = !e.target.checked; alert(err); }
+    });
+    $('#pmPay').addEventListener('click', async () => {
+      if (!confirm('Marquer ' + $('#pmDue').textContent + ' comme payé à Morgane ?')) return;
+      const err = await pmSend({ action: 'pay', ids: pmDueLines().map((l) => l.id) }); if (err) alert(err);
+    });
+    $('#pmForm').kind.addEventListener('change', (e) => { $('#pmForm').price.value = e.target.value === 'both' ? 20 : 15; });
+    $('#pmForm').addEventListener('submit', async (e) => {
+      e.preventDefault(); const f = e.target;
+      const err = await pmSend({ action: 'add', kind: f.kind.value, date: f.date.value, amount_cents: cents(f.price.value), guest: f.guest.value });
+      msg('#pmMsg', err || 'Ajouté ✓', !!err);
+      if (!err) { f.guest.value = ''; f.date.value = ''; }
+    });
+  }
 
   // ---------- Synchronisation des calendriers ----------
   function syncLinkRow(title, url) {

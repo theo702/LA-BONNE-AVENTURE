@@ -205,3 +205,9 @@ CREATE INDEX IF NOT EXISTS idx_extra_promos_range ON extra_promotions(valid_from
 
 -- ---------- Nuits Airbnb passées (taux d'occupation de l'admin) ----------
 CREATE TABLE IF NOT EXISTS external_nights (night TEXT PRIMARY KEY);
+
+-- ---------- Part de Morgane sur les extras (35 %) : lignes saisies à la main + état fait / payé ----------
+CREATE TABLE IF NOT EXISTS cleaner_share (
+  id TEXT PRIMARY KEY, service_date TEXT, kind TEXT, guest TEXT, amount_cents INTEGER,
+  done INTEGER NOT NULL DEFAULT 1, paid_at TEXT, paid_cents INTEGER, created_at TEXT NOT NULL
+);

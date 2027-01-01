@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/favicon.png?v=2">
 <link rel="stylesheet" href="assets/admin.css?v=13">
-<link rel="stylesheet" href="assets/admin-app.css?v=5">
+<link rel="stylesheet" href="assets/admin-app.css?v=6">
 <style>
   img.adm-logo{width:96px!important;height:96px!important;max-width:96px!important;max-height:96px!important;object-fit:contain!important}
 </style>
@@ -345,6 +345,28 @@
           <h2>Extras</h2>
           <p class="adm-lede">Options payantes (arrivée anticipée, départ tardif…). Anti-rotation automatique si besoin.</p>
         </header>
+        <h3 class="adm-subhead">Ce que je dois à Morgane</h3>
+        <div class="pm-card">
+          <div class="pm-top">
+            <div><span>À payer</span><b id="pmDue">…</b><em id="pmSub"></em></div>
+            <button type="button" class="adm-btn" id="pmPay" hidden>Marquer payé</button>
+          </div>
+          <div id="pmList"></div>
+          <details class="pm-more"><summary>Ajouter un extra vendu sur Airbnb</summary>
+            <form id="pmForm" class="adm-form">
+              <div class="adm-grid">
+                <label>Extra<select name="kind"><option value="early_checkin">Arrivée à 12h</option><option value="late_checkout">Départ à 14h</option><option value="both">Les deux</option></select></label>
+                <label>Date<input name="date" type="date" required></label>
+                <label>Prix payé (€)<input name="price" type="number" inputmode="decimal" step="0.01" min="0" value="15" required></label>
+                <label>Voyageur<input name="guest" type="text" maxlength="60" placeholder="Prénom"></label>
+              </div>
+              <div class="adm-actions"><button type="submit" class="adm-btn">Ajouter</button><span class="adm-msg" id="pmMsg"></span></div>
+            </form>
+          </details>
+          <details class="pm-more" id="pmPaidBox" hidden><summary>Déjà payé</summary><div id="pmPaid"></div></details>
+          <p class="adm-hint">35 % du prix des arrivées anticipées et départs tardifs, depuis le 1er janvier 2027. Le ménage supplémentaire n’est pas compté. Décochez une ligne si ce n’est pas Morgane qui l’a fait.</p>
+        </div>
+
         <form id="extraForm" class="adm-form adm-form-card">
           <input type="hidden" name="id">
           <div class="adm-grid">
@@ -436,6 +458,6 @@
     </div>
   </div>
 
-<script src="assets/admin.js?v=34" defer></script>
+<script src="assets/admin.js?v=35" defer></script>
 </body>
 </html>
